@@ -1,0 +1,153 @@
+'use client'
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { indianAirports, internationalAirports } from '@/data/airports'
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [lostFoundOpen, setLostFoundOpen] = useState(false)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setMobileOpen(false)
+    setLostFoundOpen(false)
+  }, [pathname])
+
+  const navLinkClass = (href: string) => {
+    const isActive = pathname === href || (href !== '/' && pathname.startsWith(href))
+    return `text-sm font-semibold transition-colors duration-150 ${isActive ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600'}`
+  }
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white shadow-sm'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2 flex-shrink-0">
+            <img src="/logo.svg" alt="ParcelGo Global" className="h-16 w-auto max-w-[200px]" />
+          </Link>
+
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-6">
+            <Link href="/" className={navLinkClass('/')}>Home</Link>
+            <Link href="/about" className={navLinkClass('/about')}>About</Link>
+            <Link href="/services" className={navLinkClass('/services')}>Services</Link>
+
+            {/* Lost and Found Dropdown */}
+            <div className="nav-dropdown relative">
+              <button className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors duration-150">
+                Lost & Found
+                <i className="fas fa-chevron-down text-[10px] mt-0.5" />
+              </button>
+              <div className="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3">
+                <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 w-[560px] grid grid-cols-2 gap-3">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-2">🇮🇳 Indian Airports</p>
+                    {indianAirports.map(a => (
+                      <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                        <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">{a.iata}</span>
+                        {a.city}
+                      </Link>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-2">🌍 International</p>
+                    {internationalAirports.map(a => (
+                      <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                        <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{a.iata}</span>
+                        {a.city}
+                      </Link>
+                    ))}
+                    <Link href="/airports" className="flex items-center gap-1 px-2 py-2 mt-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                      View All 17 Airports →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <Link href="/partner-with-us" className={navLinkClass('/partner-with-us')}>Partner With Us</Link>
+            <Link href="/faq" className={navLinkClass('/faq')}>FAQs</Link>
+            <Link href="/blog" className={navLinkClass('/blog')}>Blog</Link>
+            <Link href="/contact" className={navLinkClass('/contact')}>Contact Us</Link>
+
+            <a href="https://wa.me/918976323555?text=Hello%2C%20I%20need%20help%20with%20a%20lost%20item%20or%20shipment" target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-sm py-2 px-4">
+              <i className="fab fa-whatsapp text-base" /> WhatsApp
+            </a>
+          </div>
+
+          {/* Mobile hamburger */}
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Toggle menu">
+            <span className={`block w-6 h-0.5 bg-slate-800 transition-all duration-200 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-slate-800 transition-all duration-200 ${mobileOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-slate-800 transition-all duration-200 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-slate-100 shadow-xl max-h-[80vh] overflow-y-auto">
+          <div className="px-4 py-4 space-y-1">
+            <MobileLink href="/" label="Home" pathname={pathname} />
+            <MobileLink href="/about" label="About" pathname={pathname} />
+            <MobileLink href="/services" label="Services" pathname={pathname} />
+            <div>
+              <button onClick={() => setLostFoundOpen(!lostFoundOpen)} className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">
+                Lost & Found
+                <i className={`fas fa-chevron-down text-xs transition-transform ${lostFoundOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {lostFoundOpen && (
+                <div className="ml-4 mt-1 space-y-0.5">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-3 py-1">Indian Airports</p>
+                  {indianAirports.map(a => (
+                    <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 py-2 px-3 text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
+                      <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">{a.iata}</span>
+                      {a.city}
+                    </Link>
+                  ))}
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-3 py-1 mt-2">International</p>
+                  {internationalAirports.map(a => (
+                    <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 py-2 px-3 text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
+                      <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{a.iata}</span>
+                      {a.city}
+                    </Link>
+                  ))}
+                  <Link href="/airports" className="flex items-center gap-1 py-2 px-3 text-sm font-semibold text-blue-600 hover:text-blue-800 rounded-lg">
+                    View All 17 Airports →
+                  </Link>
+                </div>
+              )}
+            </div>
+            <MobileLink href="/partner-with-us" label="Partner With Us" pathname={pathname} />
+            <MobileLink href="/faq" label="FAQs" pathname={pathname} />
+            <MobileLink href="/blog" label="Blog" pathname={pathname} />
+            <MobileLink href="/contact" label="Contact Us" pathname={pathname} />
+            <div className="pt-3">
+              <a href="https://wa.me/918976323555?text=Hello%2C%20I%20need%20help%20with%20a%20lost%20item%20or%20shipment" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-3 px-4 rounded-xl w-full text-sm">
+                <i className="fab fa-whatsapp text-base" /> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  )
+}
+
+function MobileLink({ href, label, pathname }: { href: string; label: string; pathname: string }) {
+  const isActive = pathname === href || (href !== '/' && pathname.startsWith(href))
+  return (
+    <Link href={href} className={`block py-2.5 px-3 text-sm font-semibold rounded-lg transition-colors ${isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50 hover:text-blue-600'}`}>
+      {label}
+    </Link>
+  )
+}

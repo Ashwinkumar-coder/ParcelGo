@@ -1,7 +1,203 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  trailingSlash: false,
 
-export default nextConfig;
+  /**
+   * 301 Permanent Redirects — old React/Vite .html URLs → new Next.js clean URLs
+   *
+   * These are the 23 pages stuck as "Page with redirect" in Google Search Console.
+   * 301 redirects tell Google to permanently transfer ranking authority (link juice)
+   * from the old URLs to the new ones.
+   *
+   * NEVER change these to 302 (temporary) — that prevents PageRank transfer.
+   */
+  async redirects() {
+    return [
+      // ─── Airport Pages (old .html → new clean slug) ─────────────────────────
+      {
+        source: '/airports/lost-found-mumbai-airport.html',
+        destination: '/airports/mumbai',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-delhi-airport.html',
+        destination: '/airports/delhi',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-bangalore-airport.html',
+        destination: '/airports/bangalore',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-hyderabad-airport.html',
+        destination: '/airports/hyderabad',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-chennai-airport.html',
+        destination: '/airports/chennai',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-kolkata-airport.html',
+        destination: '/airports/kolkata',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-goa-airport.html',
+        destination: '/airports/goa',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-kochi-airport.html',
+        destination: '/airports/kochi',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-pune-airport.html',
+        destination: '/airports/pune',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-ahmedabad-airport.html',
+        destination: '/airports/ahmedabad',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-dubai-airport.html',
+        destination: '/airports/dubai',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-london-heathrow-airport.html',
+        destination: '/airports/london-heathrow',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-paris-cdg-airport.html',
+        destination: '/airports/paris-cdg',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-singapore-airport.html',
+        destination: '/airports/singapore',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-singapore-changi-airport.html',
+        destination: '/airports/singapore',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-hong-kong-airport.html',
+        destination: '/airports/hong-kong',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-frankfurt-airport.html',
+        destination: '/airports/frankfurt',
+        permanent: true,
+      },
+      {
+        source: '/airports/lost-found-amsterdam-airport.html',
+        destination: '/airports/amsterdam',
+        permanent: true,
+      },
+
+      // ─── Blog Pages (old .html → new clean slug) ─────────────────────────────
+      {
+        source: '/blog/airport-lost-items-recovery.html',
+        destination: '/blog/airport-lost-items-recovery',
+        permanent: true,
+      },
+      {
+        source: '/blog/delhi-airport-lost-and-found-guide.html',
+        destination: '/blog/delhi-airport-lost-and-found-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/mumbai-airport-lost-and-found.html',
+        destination: '/blog/mumbai-airport-lost-and-found',
+        permanent: true,
+      },
+      {
+        source: '/blog/bangalore-airport-lost-and-found.html',
+        destination: '/blog/bangalore-airport-lost-and-found',
+        permanent: true,
+      },
+      {
+        source: '/blog/hyderabad-airport-lost-and-found.html',
+        destination: '/blog/hyderabad-airport-lost-and-found',
+        permanent: true,
+      },
+      {
+        source: '/blog/lost-passport-at-airport.html',
+        destination: '/blog/lost-passport-at-airport',
+        permanent: true,
+      },
+
+      // ─── Other legacy pages ───────────────────────────────────────────────────
+      {
+        source: '/about.html',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/contact.html',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/services.html',
+        destination: '/services',
+        permanent: true,
+      },
+      {
+        source: '/faq.html',
+        destination: '/faq',
+        permanent: true,
+      },
+      {
+        source: '/partner-with-us.html',
+        destination: '/partner-with-us',
+        permanent: true,
+      },
+      {
+        source: '/privacy-policy.html',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/terms-of-use.html',
+        destination: '/terms-of-use',
+        permanent: true,
+      },
+      {
+        source: '/cookie-policy.html',
+        destination: '/cookie-policy',
+        permanent: true,
+      },
+      {
+        source: '/airports.html',
+        destination: '/airports',
+        permanent: true,
+      },
+      {
+        source: '/blog.html',
+        destination: '/blog',
+        permanent: true,
+      },
+      // ─── Catch-all: any remaining .html page (strips the extension) ──────────
+      // This handles any .html URL not explicitly listed above
+      {
+        source: '/:path*.html',
+        destination: '/:path*',
+        permanent: true,
+      },
+    ]
+  },
+}
+
+export default nextConfig
