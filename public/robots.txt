@@ -6,6 +6,10 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+# OAI-SearchBot
+User-agent: OAI-SearchBot
+Allow: /
+
 # ClaudeBot
 User-agent: ClaudeBot
 Allow: /
@@ -16,6 +20,18 @@ Allow: /
 
 # Googlebot
 User-agent: Googlebot
+Allow: /
+
+# Bingbot
+User-agent: Bingbot
+Allow: /
+
+# Applebot
+User-agent: Applebot
+Allow: /
+
+# cohere-ai
+User-agent: cohere-ai
 Allow: /
 
 # Host

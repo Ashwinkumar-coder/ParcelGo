@@ -6,13 +6,13 @@ module.exports = {
     policies: [
       { userAgent: '*', allow: '/' },
       { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
       { userAgent: 'ClaudeBot', allow: '/' },
       { userAgent: 'PerplexityBot', allow: '/' },
       { userAgent: 'Googlebot', allow: '/' },
-    ],
-    // Explicitly add sitemap URL so Google always finds it
-    additionalSitemaps: [
-      'https://parcelgoglobal.com/sitemap.xml',
+      { userAgent: 'Bingbot', allow: '/' },
+      { userAgent: 'Applebot', allow: '/' },
+      { userAgent: 'cohere-ai', allow: '/' },
     ],
   },
   changefreq: 'weekly',
@@ -63,6 +63,7 @@ module.exports = {
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/bangalore-airport-lost-and-found'),
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/hyderabad-airport-lost-and-found'),
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/lost-passport-at-airport'),
+    await config.transform({ ...config, priority: 0.85, changefreq: 'monthly' }, '/blog/airport-authorization-letter-guide'),
 
     // Business / conversion pages
     await config.transform({ ...config, priority: 0.7, changefreq: 'monthly' }, '/about'),
