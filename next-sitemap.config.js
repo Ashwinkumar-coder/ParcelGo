@@ -63,8 +63,6 @@ module.exports = {
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/bangalore-airport-lost-and-found'),
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/hyderabad-airport-lost-and-found'),
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/lost-passport-at-airport'),
-    await config.transform({ ...config, priority: 0.85, changefreq: 'monthly' }, '/blog/airport-authorization-letter-guide'),
-
     // Business / conversion pages
     await config.transform({ ...config, priority: 0.7, changefreq: 'monthly' }, '/about'),
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/services'),
