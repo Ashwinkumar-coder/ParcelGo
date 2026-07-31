@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Recovery & Delivery | ParcelGo Global</title>
+  <meta name="description" content="Book lost item recovery from any airport. ParcelGo Global collects from the airport lost & found counter and delivers to your door, worldwide." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/index-temp.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BBUlqdSg.css">
+<style>
+html.embed-mode .header,
+html.embed-mode .hero-strip,
+html.embed-mode .footer,
+html.embed-mode .wa-float,
+html.embed-mode #sidebar-col {
+  display: none !important;
+}
+html.embed-mode .main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+html.embed-mode .progress-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e2e8f0;
+}
+html.embed-mode #form-col {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+html.embed-mode body {
+  background: #fff !important;
+}
+</style>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get("embed")==="true"){
+    document.documentElement.classList.add("embed-mode");
+  }
+})();
+</script>
+</head>
+<body>
+
+  <!-- SPINNER OVERLAY -->
+  <div class="spinner-overlay" id="spinner">
+    <div class="spinner-box">
+      <div class="spinner"></div>
+      <p id="spinner-text">Processing your request...</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="https://www.parcelgoglobal.com" class="logo">
+      ParcelGo
+      <span>Global</span>
+    </a>
+    <div class="header-right">
+      <a href="https://wa.me/918976323555" class="header-help" target="_blank">💬 Need help?</a>
+      <div class="header-badge">🔒 Secure Booking</div>
+    </div>
+  </header>
+
+  <!-- PROGRESS STEPS -->
+  <div class="progress-wrapper">
+    <div class="progress-inner">
+      <div class="step-item active" id="prog-1">
+        <div class="step-circle"><span>1</span></div>
+        <div class="step-label">Route</div>
+      </div>
+      <div class="step-item" id="prog-2">
+        <div class="step-circle"><span>2</span></div>
+        <div class="step-label">Item</div>
+      </div>
+      <div class="step-item" id="prog-3">
+        <div class="step-circle"><span>3</span></div>
+        <div class="step-label">Contact</div>
+      </div>
+      <div class="step-item" id="prog-4">
+        <div class="step-circle"><span>4</span></div>
+        <div class="step-label">Review & Pay</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO STRIP -->
+  <div class="hero-strip">
+    <div class="hero-strip-inner">
+      <div>
+        <h1>Lost Item Recovery & Delivery</h1>
+        <p>We collect from the airport counter — and deliver to your door, anywhere in the world.</p>
+      </div>
+      <div class="trust-pills">
+        <div class="trust-pill">✈️ All major airports</div>
+        <div class="trust-pill">🌍 190+ countries</div>
+        <div class="trust-pill">📦 Doorstep delivery</div>
+        <div class="trust-pill">🔒 Insured shipments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main">
+
+    <!-- FORM COLUMN -->
+    <div id="form-col">
+      <div class="form-slides" id="form-slides">
+
+      <!-- STEP 1: ROUTE -->
+      <div class="card form-step active" id="step-1">
+        <div class="card-header">
+          <div class="card-header-icon">✈️</div>
+          <div>
+            <h2>Pickup Airport & Delivery Address</h2>
+            <p>Where was the item found, and where should we deliver it?</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="info-banner">
+            <div class="icon">ℹ️</div>
+            <div>Our agent collects from the <strong>airport lost &amp; found counter</strong> on your behalf and ships directly to your address. Please ensure your delivery address is complete and accurate — we attempt delivery once.</div>
+          </div>
+
+          <!-- Origin Airport -->
+          <div class="field-group">
+            <label>Pickup Airport <span class="req">*</span> <span class="hint">— where the item was found / reported</span></label>
+            <div class="airport-search-wrap">
+              <input type="text" id="origin-input" placeholder="Type airport name, city or IATA code…" autocomplete="off" />
+              <input type="hidden" id="origin-code" />
+              <input type="hidden" id="origin-country" value="" />
+              <div class="airport-dropdown" id="origin-dropdown"></div>
+            </div>
+            <div id="origin-selected" class="selected-airport" style="display:none;">
+              <span class="sel-code" id="sel-code"></span>
+              <div><div class="sel-name" id="sel-name"></div></div>
+              <span class="sel-change" id="btn-change-origin">✕ Change</span>
+            </div>
+            <div class="field-error" id="err-origin">Please select a pickup airport.</div>
+          </div>
+
+          <!-- Destination Country + ZIP -->
+          <div class="field-row cols-2">
+            <div>
+              <label>Destination Country <span class="req">*</span></label>
+              <select id="dest-country">
+                <option value="">Select country…</option>
+                <optgroup label="Popular">
+                  <option value="IN">🇮🇳 India</option>
+                  <option value="AE">🇦🇪 UAE</option>
+                  <option value="SG">🇸🇬 Singapore</option>
+                  <option value="US">🇺🇸 United States</option>
+                  <option value="GB">🇬🇧 United Kingdom</option>
+                  <option value="AU">🇦🇺 Australia</option>
+                  <option value="CA">🇨🇦 Canada</option>
+                  <option value="JP">🇯🇵 Japan</option>
+                  <option value="KR">🇰🇷 South Korea</option>
+                </optgroup>
+                <optgroup label="Europe">
+                  <option value="DE">🇩🇪 Germany</option>
+                  <option value="FR">🇫🇷 France</option>
+                  <option value="NL">🇳🇱 Netherlands</option>
+                  <option value="IT">🇮🇹 Italy</option>
+                  <option value="ES">🇪🇸 Spain</option>
+                  <option value="CH">🇨🇭 Switzerland</option>
+                </optgroup>
+                <optgroup label="Asia Pacific">
+                  <option value="TH">🇹🇭 Thailand</option>
+                  <option value="MY">🇲🇾 Malaysia</option>
+                  <option value="HK">🇭🇰 Hong Kong</option>
+                  <option value="NZ">🇳🇿 New Zealand</option>
+                </optgroup>
+                <optgroup label="Middle East & Africa">
+                  <option value="QA">🇶🇦 Qatar</option>
+                  <option value="SA">🇸🇦 Saudi Arabia</option>
+                  <option value="ZA">🇿🇦 South Africa</option>
+                </optgroup>
+                <option value="OTHER">🌍 Other</option>
+              </select>
+              <div class="field-error" id="err-dest-country">Please select destination country.</div>
+            </div>
+            <div>
+              <label>PIN / ZIP Code <span class="req">*</span></label>
+              <input type="text" id="dest-zip" placeholder="e.g. 400001 or 10001" maxlength="12" />
+              <div class="field-error" id="err-zip">Please enter a valid PIN/ZIP code.</div>
+            </div>
+          </div>
+
+          <!-- Full delivery address -->
+          <div class="field-group">
+            <label>Full Delivery Address <span class="req">*</span></label>
+            <textarea id="dest-address" placeholder="House / Flat No., Building name, Street, Area, City, State…"></textarea>
+            <div class="field-error" id="err-address">Please enter the complete delivery address.</div>
+          </div>
+
+          <!-- Route type indicator -->
+          <div class="route-indicator" id="route-indicator">
+            <div class="ri-label">Shipment type detected:</div>
+            <span class="route-badge" id="route-badge"></span>
+            <div class="ri-pricing" id="route-pricing-hint"></div>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button class="btn btn-primary" id="btn-step1-next">Item Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: ITEM DETAILS -->
+      <div class="card form-step" id="step-2">
+        <div class="card-header">
+          <div class="card-header-icon">📦</div>
+          <div>
+            <h2>Item Details &amp; Dimensions</h2>
+            <p>Describe the item, its weight and dimensions for accurate pricing</p>
+          </div>
+        </div>
+        <div class="card-body">
+
+          <!-- Category -->
+          <div class="field-group">
+            <label>Item Category <span class="req">*</span></label>
+            <div class="pill-group" id="category-group">
+              <label class="pill"><input type="radio" name="cat" value="Electronics" />📱 Electronics</label>
+              <label class="pill"><input type="radio" name="cat" value="Documents" />📄 Documents</label>
+              <label class="pill"><input type="radio" name="cat" value="Luggage" />🧳 Luggage / Bag</label>
+              <label class="pill"><input type="radio" name="cat" value="Jewellery" />💍 Jewellery</label>
+              <label class="pill"><input type="radio" name="cat" value="Watch" />⌚ Watch</label>
+              <label class="pill"><input type="radio" name="cat" value="Camera" />📷 Camera</label>
+              <label class="pill"><input type="radio" name="cat" value="Clothing" />👕 Clothing</label>
+              <label class="pill"><input type="radio" name="cat" value="Keys" />🗝️ Keys</label>
+              <label class="pill"><input type="radio" name="cat" value="Other" />📦 Other</label>
+            </div>
+            <div class="field-error" id="err-category">Please select an item category.</div>
+          </div>
+
+          <!-- Item description -->
+          <div class="field-group">
+            <label>Item Description <span class="req">*</span> <span class="hint">— brand, colour, model if known</span></label>
+            <input type="text" id="item-desc" placeholder="e.g. Black Apple MacBook Pro 14-inch in grey sleeve" />
+            <div class="field-error" id="err-item-desc">Please describe the item.</div>
+          </div>
+
+          <!-- Value + Actual Weight -->
+          <div class="field-row cols-2">
+            <div>
+              <label>Declared Value (₹) <span class="req">*</span> <span class="hint">for customs & insurance</span></label>
+              <input type="number" id="item-value" placeholder="e.g. 85000" min="1" />
+              <div class="field-error" id="err-value">Please enter the item's declared value.</div>
+            </div>
+            <div>
+              <label>Actual Weight (kg) <span class="req">*</span></label>
+              <input type="number" id="item-weight" placeholder="e.g. 1.5" min="0.1" step="0.1" />
+              <div class="field-error" id="err-weight">Please enter the actual weight.</div>
+            </div>
+          </div>
+
+          <div class="section-divider"><span>Dimensions &amp; Volumetric Weight</span></div>
+
+          <!-- Dimensions -->
+          <div class="field-row cols-3">
+            <div>
+              <label>Length (cm) <span class="req">*</span></label>
+              <input type="number" id="dim-l" placeholder="L" min="0.1" step="0.1" />
+            </div>
+            <div>
+              <label>Breadth (cm) <span class="req">*</span></label>
+              <input type="number" id="dim-b" placeholder="B" min="0.1" step="0.1" />
+            </div>
+            <div>
+              <label>Height (cm) <span class="req">*</span></label>
+              <input type="number" id="dim-h" placeholder="H" min="0.1" step="0.1" />
+            </div>
+          </div>
+          <div class="field-error" id="err-dims" style="margin-top:-10px;margin-bottom:12px;">Please enter all three dimensions (L × B × H).</div>
+
+          <!-- Volumetric result -->
+          <div class="vol-box" id="vol-box" style="display:none;">
+            <div>
+              <div class="vol-label">Volumetric Weight <span style="font-size:10px;">(L×B×H÷5000)</span></div>
+              <div class="vol-value" id="vol-display">—</div>
+              <div class="vol-note" id="vol-formula">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="vol-label" style="margin-bottom:4px;">Chargeable Weight</div>
+              <div class="vol-value" id="chargeable-display" style="color:var(--gold);">—</div>
+              <div style="margin-top:6px;"><span class="chargeable-tag" id="chargeable-tag">Higher of the two</span></div>
+            </div>
+          </div>
+
+          <div class="section-divider" style="margin-top:20px;"><span>Airport Reference</span></div>
+
+          <!-- Reference number -->
+          <div class="ref-toggle-row">
+            <div class="ref-toggle-text">
+              <strong>Has a reference / claim number been issued?</strong>
+              <span>By the airport lost &amp; found counter or airline</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="ref-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="ref-field" style="display:none;">
+            <label>Reference / Claim Number <span class="hint">— as printed on the receipt</span></label>
+            <input type="text" id="ref-number" placeholder="e.g. DEL-LF-2024-08734 or AIR-BOM-00291" />
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-ghost" id="btn-step2-back">← Back</button>
+            <button class="btn btn-primary" id="btn-step2-next">Contact Details →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: CONTACT -->
+      <div class="card form-step" id="step-3">
+        <div class="card-header">
+          <div class="card-header-icon">👤</div>
+          <div>
+            <h2>Your Contact Details</h2>
+            <p>For booking confirmation, invoice and delivery coordination</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="field-row cols-2">
+            <div>
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" id="first-name" placeholder="Raj" autocomplete="given-name" />
+              <div class="field-error" id="err-fname">Please enter your first name.</div>
+            </div>
+            <div>
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="last-name" placeholder="Sharma" autocomplete="family-name" />
+              <div class="field-error" id="err-lname">Please enter your last name.</div>
+            </div>
+          </div>
+
+          <div class="field-row cols-2">
+            <div>
+              <label>Email Address <span class="req">*</span> <span class="hint">— confirmation &amp; invoice</span></label>
+              <input type="email" id="email" placeholder="raj@example.com" autocomplete="email" />
+              <div class="field-error" id="err-email">Please enter a valid email address.</div>
+            </div>
+            <div>
+              <label>WhatsApp Number <span class="req">*</span> <span class="hint">— with country code</span></label>
+              <input type="tel" id="whatsapp" placeholder="+91 98765 43210" autocomplete="tel" />
+              <div class="field-error" id="err-wa">Please enter your WhatsApp number.</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Alternate / Recipient Phone <span class="hint">(optional — if different from above)</span></label>
+            <input type="tel" id="alt-phone" placeholder="+91 98765 43210" />
+          </div>
+
+          <div class="field-group">
+            <label>Special Delivery Instructions <span class="hint">(optional)</span></label>
+            <textarea id="instructions" placeholder="e.g. Fragile — handle with care. Call before delivery. Leave at reception if unavailable."></textarea>
+          </div>
+
+          <div class="info-banner" style="margin-top:4px;">
+            <div class="icon">📲</div>
+            <div>
+              <strong>You'll receive:</strong><br />
+              📧 Email with booking confirmation + payment invoice PDF<br />
+              💬 WhatsApp messages at booking, item pickup from airport, and out-for-delivery
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-ghost" id="btn-step3-back">← Back</button>
+            <button class="btn btn-primary" id="btn-step3-next">Review &amp; Pay →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: REVIEW & PAY -->
+      <div class="card form-step" id="step-4">
+        <div class="card-header">
+          <div class="card-header-icon">✅</div>
+          <div>
+            <h2>Review &amp; Confirm</h2>
+            <p>Please verify all details before proceeding to payment</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="summary-block">
+            <h4>📍 Shipment Route</h4>
+            <div class="summary-row"><span>Pickup Airport</span><span class="val" id="sum-origin">—</span></div>
+            <div class="summary-row"><span>Destination Country</span><span class="val" id="sum-dest-country">—</span></div>
+            <div class="summary-row"><span>Delivery Address</span><span class="val" id="sum-address">—</span></div>
+            <div class="summary-row"><span>PIN / ZIP</span><span class="val" id="sum-zip">—</span></div>
+            <div class="summary-row"><span>Shipment Type</span><span class="val" id="sum-route-type">—</span></div>
+          </div>
+
+          <div class="summary-block">
+            <h4>📦 Item</h4>
+            <div class="summary-row"><span>Category</span><span class="val" id="sum-category">—</span></div>
+            <div class="summary-row"><span>Description</span><span class="val" id="sum-desc">—</span></div>
+            <div class="summary-row"><span>Declared Value</span><span class="val" id="sum-value">—</span></div>
+            <div class="summary-row"><span>Actual Weight</span><span class="val" id="sum-weight">—</span></div>
+            <div class="summary-row"><span>Dimensions (L×B×H)</span><span class="val" id="sum-dims">—</span></div>
+            <div class="summary-row"><span>Volumetric Weight</span><span class="val" id="sum-vol">—</span></div>
+            <div class="summary-row"><span>Chargeable Weight</span><span class="val" id="sum-chargeable" style="color:var(--gold);font-weight:700;">—</span></div>
+            <div class="summary-row"><span>Airport Reference</span><span class="val" id="sum-ref">—</span></div>
+          </div>
+
+          <div class="summary-block">
+            <h4>👤 Contact</h4>
+            <div class="summary-row"><span>Name</span><span class="val" id="sum-name">—</span></div>
+            <div class="summary-row"><span>Email</span><span class="val" id="sum-email">—</span></div>
+            <div class="summary-row"><span>WhatsApp</span><span class="val" id="sum-wa">—</span></div>
+          </div>
+
+          <div class="summary-block" style="border-color:var(--gold);background:var(--gold-pale);">
+            <h4 style="color:var(--navy);">💰 Price Breakdown</h4>
+            <div class="summary-row"><span>Base freight</span><span class="val" id="sum-base">—</span></div>
+            <div class="summary-row"><span>Additional weight charges</span><span class="val" id="sum-addl">—</span></div>
+            <div class="summary-row"><span>Subtotal</span><span class="val" id="sum-sub">—</span></div>
+            <div class="summary-row"><span>GST @ 18%</span><span class="val" id="sum-gst">—</span></div>
+            <div class="summary-row"><span>Platform fee @ 4%</span><span class="val" id="sum-platform">—</span></div>
+            <div class="summary-row" style="font-size:14px;font-weight:700;padding-top:8px;border-top:1px solid rgba(201,168,76,0.4);margin-top:4px;">
+              <span style="color:var(--navy);">Total Payable</span>
+              <span class="val" id="sum-total" style="color:var(--navy);font-size:16px;font-weight:700;">—</span>
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <div style="margin-bottom:20px;">
+            <label class="terms-row">
+              <input type="checkbox" id="terms-check" />
+              I confirm all details above are accurate. I agree to ParcelGo Global's
+              <a href="./terms.html" target="_blank">Terms of Service</a> and
+              <a href="./privacy.html" target="_blank">Privacy Policy</a>.
+              I understand that delivery is attempted once and a re-delivery fee may apply.
+            </label>
+            <div class="field-error" id="err-terms">Please accept the terms &amp; conditions to proceed.</div>
+          </div>
+
+          <button class="btn btn-pay" id="pay-btn">
+            🔒 Pay Securely — <span id="pay-btn-amount">₹0</span>
+          </button>
+          <div class="rzp-note">
+            Powered by <span class="rzp-badge">RAZORPAY</span> &nbsp;•&nbsp; 256-bit SSL encrypted &nbsp;•&nbsp; UPI / Cards / NetBanking / Wallets
+          </div>
+
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--grey-border);">
+            <button class="btn btn-ghost" id="btn-step4-back" style="font-size:12px;height:36px;">← Edit details</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- SUCCESS SCREEN -->
+      <div class="card" id="success-screen" style="display:none;">
+        <div class="success-check">✓</div>
+        <h2>Booking Confirmed!</h2>
+        <p class="sub">Your lost item recovery order has been placed successfully.<br />Here is your order reference:</p>
+        <div class="order-ref-box">
+          <div class="order-ref-label">Order Reference</div>
+          <div class="order-ref-num" id="order-ref-display">PGG-00000000</div>
+        </div>
+        <p style="font-size:12.5px;color:var(--grey-text);margin-top:8px;">
+          📧 Confirmation + invoice sent to <strong id="confirm-email">your email</strong><br />
+          💬 WhatsApp sent to <strong id="confirm-wa">your number</strong>
+        </p>
+        <div class="success-steps">
+          <h4>What happens next</h4>
+          <div class="next-step"><div class="ns-dot">1</div><div>Our airport agent verifies your claim with the <strong>Lost &amp; Found counter</strong> and arranges collection.</div></div>
+          <div class="next-step"><div class="ns-dot">2</div><div>Item is packaged, documented, and handed to our courier partner with tracking assigned.</div></div>
+          <div class="next-step"><div class="ns-dot">3</div><div>You receive a <strong>live tracking link on WhatsApp</strong> once the shipment is in transit.</div></div>
+          <div class="next-step"><div class="ns-dot">4</div><div>Item delivered to your specified address. Signature required on delivery.</div></div>
+        </div>
+        <div class="success-contact">
+          <span>Questions? We're here.</span>
+          <div>
+            <a href="https://wa.me/918976323555" target="_blank">💬 +91 89763 23555</a>
+            <a href="mailto:corporate@parcelgoglobal.com" style="font-size:11.5px;color:rgba(201,168,76,0.7);">corporate@parcelgoglobal.com</a>
+          </div>
+        </div>
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grey-border);">
+          <button class="btn btn-primary" id="btn-success-back" style="width: 100%;">
+            ← Book Another Recovery
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /form-col -->
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar-col">
+
+      <!-- Price estimator card -->
+      <div class="price-card">
+        <div class="price-card-header">🧾 Price Estimate</div>
+        <div class="price-lines">
+          <div class="price-line"><span>Base freight</span><span class="amount" id="p-base">—</span></div>
+          <div class="price-line"><span>Additional weight</span><span class="amount" id="p-addl">—</span></div>
+          <div class="price-line"><span>Subtotal</span><span class="amount" id="p-sub">—</span></div>
+          <div class="price-line"><span>GST @ 18%</span><span class="amount" id="p-gst">—</span></div>
+          <div class="price-line"><span>Platform fee @ 4%</span><span class="amount" id="p-platform">—</span></div>
+        </div>
+        <div class="price-total">
+          <div class="label">Total Payable<small>Incl. all taxes &amp; fees</small></div>
+          <div class="total" id="p-total">₹—</div>
+        </div>
+        <div class="price-note">
+          Chargeable weight = max(actual, volumetric). Price updates live as you enter dimensions and select destination. GST @ 18% + platform fee @ 4% applied on freight subtotal.
+        </div>
+        <div class="secure-badges">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Razorpay secured payment
+        </div>
+      </div>
+
+      <!-- Tariff reference -->
+      <div class="tariff-card">
+        <div class="tc-head">Tariff Reference</div>
+        <div class="tariff-row">
+          <div class="tr-title">🇮🇳 Domestic (within India)</div>
+          <div class="tr-detail">₹3,000 up to 3 kg<br />+₹500 per additional kg</div>
+        </div>
+        <div class="tariff-row">
+          <div class="tr-title">✈️ International (from India)</div>
+          <div class="tr-detail">₹6,500 first kg<br />+₹2,500 per additional kg</div>
+        </div>
+        <div class="tariff-row">
+          <div class="tr-title">🌍 Cross-Border</div>
+          <div class="tr-detail">₹15,000 first kg<br />+₹4,500 per additional kg</div>
+          <div class="tr-note">e.g. Singapore→Japan, France→Australia</div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--grey-border);font-size:11px;color:var(--grey-text);line-height:1.6;">
+          All prices in INR. GST @18% + platform fee @4% additional. Chargeable weight = higher of actual vs volumetric (L×B×H÷5000).
+        </div>
+      </div>
+
+      <!-- Help card -->
+      <div class="help-card">
+        <p>Need help placing your order?</p>
+        <a href="https://wa.me/918976323555" target="_blank">💬 WhatsApp Us</a>
+        <a href="mailto:corporate@parcelgoglobal.com">✉️ Email Support</a>
+        <small>+91 89763 23555 | Mon–Sat 9am–7pm IST</small>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /main -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        ParcelGo
+        <span>Global</span>
+      </div>
+      <div class="footer-links">
+        <a href="./terms.html" target="_blank">Terms of Service</a>
+        <a href="./privacy.html" target="_blank">Privacy Policy</a>
+        <a href="mailto:corporate@parcelgoglobal.com">Support</a>
+      </div>
+      <div class="footer-copy">
+        © 2025 Neelam Integrated Business Solutions Pvt. Ltd. &nbsp;|&nbsp; ParcelGo Global™ &nbsp;|&nbsp; CIN: [XXXXXXXXXXXXXXXXX] &nbsp;|&nbsp; GST: [XXXXXXXXXXXXXXXXX]<br />
+        Registered Office: Mumbai, India &nbsp;•&nbsp; <a href="mailto:corporate@parcelgoglobal.com" style="color:rgba(255,255,255,0.4);">corporate@parcelgoglobal.com</a> &nbsp;•&nbsp; +91 89763 23555
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WA BUTTON -->
+  <a href="https://wa.me/918976323555" class="wa-float" target="_blank" title="WhatsApp Support">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- RAZORPAY SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- CLIENT SCRIPTS -->
+</body>
+</html>

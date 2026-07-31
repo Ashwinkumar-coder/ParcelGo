@@ -191,10 +191,18 @@ const nextConfig: NextConfig = {
       },
       // ─── Catch-all: any remaining .html page (strips the extension) ──────────
       // This handles any .html URL not explicitly listed above
-      {
+      /* {
         source: '/:path*.html',
         destination: '/:path*',
         permanent: true,
+      }, */
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/order-embed-ready',
+        destination: '/order-embed-ready.html',
       },
     ]
   },

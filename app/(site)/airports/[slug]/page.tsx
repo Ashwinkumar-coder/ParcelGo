@@ -53,6 +53,19 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
         areaServed: airport.schema.areaServed,
       },
       {
+        '@type': 'LocalBusiness',
+        '@id': `${airport.canonical}#localbusiness`,
+        name: `ParcelGo Global ${airport.city} Airport Lost & Found Recovery`,
+        image: 'https://parcelgoglobal.com/logo.svg',
+        telephone: '+91-89763-23555',
+        url: airport.canonical,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: airport.city,
+          addressCountry: airport.country === 'India' ? 'IN' : airport.country,
+        },
+      },
+      {
         '@type': 'FAQPage',
         mainEntity: airport.faqs.map(f => ({
           '@type': 'Question',
