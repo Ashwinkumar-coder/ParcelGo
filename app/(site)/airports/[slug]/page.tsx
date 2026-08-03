@@ -63,6 +63,7 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
           '@type': 'PostalAddress',
           addressLocality: airport.city,
           addressCountry: airport.country === 'India' ? 'IN' : airport.country,
+          ...(airport.partnerAddress ? { streetAddress: airport.partnerAddress } : {}),
         },
       },
       {
@@ -135,6 +136,15 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
                   <div className="flex items-center gap-3">
                     <i className="fas fa-envelope text-blue-300 w-5 text-center" />
                     <a href={`mailto:${airport.email}`} className="text-sm text-blue-200 hover:text-white transition-colors truncate">{airport.email}</a>
+                  </div>
+                )}
+                {airport.partnerAddress && (
+                  <div className="flex items-start gap-3">
+                    <i className="fas fa-map-marker-alt text-blue-300 w-5 text-center mt-1" />
+                    <span className="text-xs text-blue-100 leading-normal">
+                      <strong>Local Partner Hub:</strong><br />
+                      {airport.partnerAddress}
+                    </span>
                   </div>
                 )}
                 <div className="flex items-center gap-3">
