@@ -189,6 +189,22 @@ const nextConfig: NextConfig = {
         destination: '/blog',
         permanent: true,
       },
+      // ─── Google Ads Campaign Redirects ───────────────────────────────────────
+      {
+        source: '/lost-and-found',
+        destination: '/airports',
+        permanent: true,
+      },
+      {
+        source: '/air-express',
+        destination: '/services',
+        permanent: true,
+      },
+      {
+        source: '/ship-worldwide',
+        destination: '/services',
+        permanent: true,
+      },
       // ─── Catch-all: any remaining .html page (strips the extension) ──────────
       // This handles any .html URL not explicitly listed above
       /* {
