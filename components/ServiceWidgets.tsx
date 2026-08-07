@@ -117,7 +117,7 @@ export default function ServiceWidgets() {
     let addl = 0
 
     if (routeType === 'domestic') {
-      base = 3000
+      base = 4290
       const extraWeight = Math.max(0, finalChargeable - 3)
       if (extraWeight > 0) {
         addl = Math.ceil(extraWeight) * 500
