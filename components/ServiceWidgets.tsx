@@ -123,7 +123,7 @@ export default function ServiceWidgets() {
         addl = Math.ceil(extraWeight) * 500
       }
     } else if (routeType === 'intl') {
-      base = 6500
+      base = 10000
       const extraWeight = Math.max(0, finalChargeable - 1)
       if (extraWeight > 0) {
         addl = Math.ceil(extraWeight) * 2500
