@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ServiceWidgets from '@/components/ServiceWidgets'
 
 export const metadata: Metadata = {
   title: 'Airport Lost Item Recovery & Express Delivery Services | ParcelGo Global',
@@ -87,6 +88,9 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+        
+        <ServiceWidgets />
+
         <section className="section-gray">
           <div className="container-lg">
             <div className="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-8 sm:p-14 text-center text-white">
