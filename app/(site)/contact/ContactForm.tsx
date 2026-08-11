@@ -30,7 +30,7 @@ export default function ContactForm() {
                 <p className="text-slate-500 text-sm">Reach out via WhatsApp for the fastest response.</p>
               </div>
               {[
-                { icon: 'fas fa-map-marker-alt', color: 'bg-blue-50 text-blue-600', title: 'Our Address', content: '26, Podar Chambers, S.A. Brelvi Road,\nFort, Mumbai 400001, India' },
+                { icon: 'fas fa-map-marker-alt', color: 'bg-blue-50 text-blue-600', title: 'Our Address', content: '26, Horniman Circle Chambers, SA Brelvi Road,\nFort, Mumbai 400001, India' },
                 { icon: 'fas fa-phone-alt', color: 'bg-green-50 text-green-600', title: 'Phone / WhatsApp', href: 'tel:+918976323555', hrefLabel: '+91 89763 23555 (24/7)' },
                 { icon: 'fas fa-envelope', color: 'bg-violet-50 text-violet-600', title: 'Email', href: 'mailto:corporate@parcelgoglobal.com', hrefLabel: 'corporate@parcelgoglobal.com', href2: 'mailto:support@parcelgo.co.in', href2Label: 'support@parcelgo.co.in' },
                 { icon: 'fas fa-clock', color: 'bg-amber-50 text-amber-600', title: 'Office Hours', content: 'Mon–Sat: 8:00 AM – 9:00 PM IST\nWhatsApp support: 24/7' },

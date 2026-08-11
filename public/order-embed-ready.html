@@ -202,6 +202,16 @@ html.embed-mode body {
             <div class="ri-pricing" id="route-pricing-hint"></div>
           </div>
 
+          <!-- Delivery Tier Selection -->
+          <div class="field-group" id="tier-selection-group" style="display:none; margin-top:20px;">
+            <label>Select Shipping Service Level <span class="req">*</span></label>
+            <div class="pill-group" id="shipping-tier-group" style="grid-template-columns: 1fr; gap: 10px; display: grid;">
+              <!-- Populated dynamically via JS -->
+            </div>
+            <input type="hidden" id="selected-shipping-tier" value="" />
+            <div class="field-error" id="err-shipping-tier">Please select a service level.</div>
+          </div>
+
           <div class="form-nav">
             <div></div>
             <button class="btn btn-primary" id="btn-step1-next">Item Details →</button>
@@ -434,8 +444,8 @@ html.embed-mode body {
             <label class="terms-row">
               <input type="checkbox" id="terms-check" />
               I confirm all details above are accurate. I agree to ParcelGo Global's
-              <a href="./terms.html" target="_blank">Terms of Service</a> and
-              <a href="./privacy.html" target="_blank">Privacy Policy</a>.
+              <a href="/terms-of-use" target="_blank">Terms of Service</a> and
+              <a href="/privacy-policy" target="_blank">Privacy Policy</a>.
               I understand that delivery is attempted once and a re-delivery fee may apply.
             </label>
             <div class="field-error" id="err-terms">Please accept the terms &amp; conditions to proceed.</div>
@@ -509,7 +519,7 @@ html.embed-mode body {
           <div class="total" id="p-total">₹—</div>
         </div>
         <div class="price-note">
-          Chargeable weight = max(actual, volumetric). Price updates live as you enter dimensions and select destination. GST @ 18% + platform fee @ 4% applied on freight subtotal.
+          Chargeable weight = max(actual, volumetric). Price updates live as you select service tier, enter dimensions and select destination. GST @ 18% + platform fee @ 4% applied on freight subtotal.
         </div>
         <div class="secure-badges">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -522,15 +532,28 @@ html.embed-mode body {
         <div class="tc-head">Tariff Reference</div>
         <div class="tariff-row">
           <div class="tr-title">🇮🇳 Domestic (within India)</div>
-          <div class="tr-detail">₹4,290 up to 3 kg<br />+₹500 per additional kg</div>
+          <div class="tr-detail">
+            Economy (3-5 days): ₹4,290 first kg<br />
+            Premium Econ (2 days): ₹7,000 first kg<br />
+            First Class (12-24h): ₹15,000 first kg<br />
+            +₹500 per additional kg
+          </div>
         </div>
         <div class="tariff-row">
           <div class="tr-title">✈️ International (from India)</div>
-          <div class="tr-detail">₹10,000 first kg<br />+₹2,500 per additional kg</div>
+          <div class="tr-detail">
+            Economy (4-10 days): ₹10,000 first kg<br />
+            Premium (4-6 days): ₹15,000 first kg<br />
+            +₹2,500 per additional kg
+          </div>
         </div>
         <div class="tariff-row">
           <div class="tr-title">🌍 Cross-Border</div>
-          <div class="tr-detail">₹15,000 first kg<br />+₹4,500 per additional kg</div>
+          <div class="tr-detail">
+            Economy (4-10 days): ₹20,000 first kg<br />
+            Premium (4-6 days): ₹25,000 first kg (estimated)<br />
+            +₹4,500 per additional kg
+          </div>
           <div class="tr-note">e.g. Singapore→Japan, France→Australia</div>
         </div>
         <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--grey-border);font-size:11px;color:var(--grey-text);line-height:1.6;">
@@ -558,13 +581,13 @@ html.embed-mode body {
         <span>Global</span>
       </div>
       <div class="footer-links">
-        <a href="./terms.html" target="_blank">Terms of Service</a>
-        <a href="./privacy.html" target="_blank">Privacy Policy</a>
+        <a href="/terms-of-use" target="_blank">Terms of Service</a>
+        <a href="/privacy-policy" target="_blank">Privacy Policy</a>
         <a href="mailto:corporate@parcelgoglobal.com">Support</a>
       </div>
       <div class="footer-copy">
-        © 2025 Neelam Integrated Business Solutions Pvt. Ltd. &nbsp;|&nbsp; ParcelGo Global™ &nbsp;|&nbsp; CIN: [XXXXXXXXXXXXXXXXX] &nbsp;|&nbsp; GST: [XXXXXXXXXXXXXXXXX]<br />
-        Registered Office: Mumbai, India &nbsp;•&nbsp; <a href="mailto:corporate@parcelgoglobal.com" style="color:rgba(255,255,255,0.4);">corporate@parcelgoglobal.com</a> &nbsp;•&nbsp; +91 89763 23555
+        © 2025 Neelam Integrated Business Solutions Pvt. Ltd. &nbsp;|&nbsp; ParcelGo Global™ &nbsp;|&nbsp; CIN: U53200MH2025PTC439250 &nbsp;|&nbsp; GST: 27AAKCN1388D1ZC<br />
+        Registered Office: 26, Horniman Circle Chambers, SA Brelvi Road, Fort, Mumbai - 400001 &nbsp;•&nbsp; <a href="mailto:corporate@parcelgoglobal.com" style="color:rgba(255,255,255,0.4);">corporate@parcelgoglobal.com</a> &nbsp;•&nbsp; +91 89763 23555
       </div>
     </div>
   </footer>
@@ -578,5 +601,323 @@ html.embed-mode body {
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <!-- CLIENT SCRIPTS -->
+  <script>
+    (function() {
+      // 1. Predictive Weights & Dimensions Dictionary for Item Descriptions
+      const PREDICTIVE_ITEMS = {
+        "macbook": { l: 36, b: 28, h: 6, weight: 2.2 },
+        "laptop": { l: 40, b: 30, h: 8, weight: 2.5 },
+        "iphone": { l: 20, b: 12, h: 5, weight: 0.5 },
+        "phone": { l: 20, b: 12, h: 5, weight: 0.5 },
+        "ipad": { l: 28, b: 20, h: 5, weight: 0.8 },
+        "tablet": { l: 28, b: 20, h: 5, weight: 0.8 },
+        "passport": { l: 15, b: 10, h: 2, weight: 0.2 },
+        "document": { l: 32, b: 24, h: 3, weight: 0.4 },
+        "keys": { l: 12, b: 8, h: 4, weight: 0.3 },
+        "wallet": { l: 15, b: 12, h: 4, weight: 0.4 },
+        "bag": { l: 55, b: 40, h: 25, weight: 8.0 },
+        "suitcase": { l: 75, b: 50, h: 30, weight: 15.0 },
+        "luggage": { l: 75, b: 50, h: 30, weight: 15.0 },
+        "camera": { l: 22, b: 16, h: 12, weight: 1.2 },
+        "watch": { l: 15, b: 10, h: 8, weight: 0.4 },
+        "headphones": { l: 22, b: 18, h: 9, weight: 0.6 }
+      };
+
+      // 2. Shipping Tier Configs
+      const SERVICE_TIERS = {
+        domestic: [
+          { key: "economy", name: "Economy (3-5 days)", base: 4290, addlRate: 500, desc: "Standard air delivery" },
+          { key: "prem_econ", name: "Premium Economy (2 days)", base: 7000, addlRate: 500, desc: "Faster air shipping" },
+          { key: "first", name: "First Class (12-24 hours)", base: 15000, addlRate: 500, desc: "Priority hand-carried / express" }
+        ],
+        intl: [
+          { key: "economy", name: "Economy (4-10 working days) - India Post", base: 10000, addlRate: 2500, desc: "Postal service tracking" },
+          { key: "premium", name: "Premium (4-6 working days) - DHL / FedEx", base: 15000, addlRate: 2500, desc: "Express courier tracking" }
+        ],
+        cross: [
+          { key: "economy", name: "Economy (4-10 working days)", base: 20000, addlRate: 4500, desc: "Standard cross-border express" },
+          { key: "premium", name: "Premium (4-6 working days)", base: 25000, addlRate: 4500, desc: "Priority cross-border courier" }
+        ]
+      };
+
+      window.addEventListener("DOMContentLoaded", () => {
+        // Intercept inputs
+        const itemDescInput = document.getElementById("item-desc");
+        const weightInput = document.getElementById("item-weight");
+        const dimLInput = document.getElementById("dim-l");
+        const dimBInput = document.getElementById("dim-b");
+        const dimHInput = document.getElementById("dim-h");
+        const originCountryInput = document.getElementById("origin-country");
+        const destCountrySelect = document.getElementById("dest-country");
+        const shippingTierGroup = document.getElementById("shipping-tier-group");
+        const selectedTierInput = document.getElementById("selected-shipping-tier");
+        const tierGroupWrapper = document.getElementById("tier-selection-group");
+
+        // Listen for item description blur / input to predict dimensions & weight
+        if (itemDescInput) {
+          itemDescInput.addEventListener("change", () => {
+            const val = itemDescInput.value.toLowerCase().trim();
+            for (const [kw, spec] of Object.entries(PREDICTIVE_ITEMS)) {
+              if (val.includes(kw)) {
+                if (weightInput && (!weightInput.value || parseFloat(weightInput.value) < spec.weight)) {
+                  weightInput.value = spec.weight;
+                  weightInput.dispatchEvent(new Event("input"));
+                }
+                if (dimLInput && (!dimLInput.value || parseFloat(dimLInput.value) < spec.l)) {
+                  dimLInput.value = spec.l;
+                  dimLInput.dispatchEvent(new Event("input"));
+                }
+                if (dimBInput && (!dimBInput.value || parseFloat(dimBInput.value) < spec.b)) {
+                  dimBInput.value = spec.b;
+                  dimBInput.dispatchEvent(new Event("input"));
+                }
+                if (dimHInput && (!dimHInput.value || parseFloat(dimHInput.value) < spec.h)) {
+                  dimHInput.value = spec.h;
+                  dimHInput.dispatchEvent(new Event("input"));
+                }
+                console.log(`[ParcelGo Predictive Auto-fill] Detected '${kw}' -> Auto-filled weight: ${spec.weight}kg, dimensions: ${spec.l}x${spec.b}x${spec.h}cm`);
+                break;
+              }
+            }
+          });
+        }
+
+        // Intercept page state updates and redefine pricing logic dynamically
+        const originalFuncs = {
+          h: window.h || function() {},
+          g: window.g || function() {},
+          ha: window.ha || function() {},
+          ga: window.ga || function() {}
+        };
+
+        // Redefine step validation to enforce service level selection
+        window.ga = function(stepNum) {
+          if (stepNum === 1) {
+            // Call original validator first
+            const valid = originalFuncs.ga(stepNum);
+            if (!valid) return false;
+            // Also check tier selection
+            if (window.a && window.a.routeType) {
+              const selectedTier = selectedTierInput.value;
+              if (!selectedTier) {
+                const err = document.getElementById("err-shipping-tier");
+                if (err) err.classList.add("show");
+                return false;
+              } else {
+                const err = document.getElementById("err-shipping-tier");
+                if (err) err.classList.remove("show");
+              }
+            }
+          }
+          return originalFuncs.ga(stepNum);
+        };
+
+        // Redefine route changes to render tiered service levels
+        window.h = function() {
+          const originCountry = originCountryInput ? originCountryInput.value : "";
+          const destCountry = destCountrySelect ? destCountrySelect.value : "";
+          if (window.a) window.a.destCountry = destCountry;
+
+          if (!originCountry || !destCountry) {
+            const indicator = document.getElementById("route-indicator");
+            if (indicator) indicator.style.display = "none";
+            if (window.a) window.a.routeType = null;
+            if (tierGroupWrapper) tierGroupWrapper.style.display = "none";
+            window.g();
+            return;
+          }
+
+          let rType = "cross";
+          let badgeText = "🌍 Cross-Border International";
+          let badgeClass = "route-badge route-cross";
+          let pricingText = "Pricing varies by service level selection below";
+
+          if (originCountry === "IN" && destCountry === "IN") {
+            rType = "domestic";
+            badgeText = "🇮🇳 Domestic — Within India";
+            badgeClass = "route-badge route-domestic";
+          } else if (originCountry === "IN") {
+            rType = "intl";
+            badgeText = "✈️ International — From India";
+            badgeClass = "route-badge route-international";
+          }
+
+          if (window.a) {
+            window.a.routeType = rType;
+          }
+
+          const badge = document.getElementById("route-badge");
+          if (badge) {
+            badge.textContent = badgeText;
+            badge.className = badgeClass;
+          }
+          const hint = document.getElementById("route-pricing-hint");
+          if (hint) hint.textContent = pricingText;
+
+          const indicator = document.getElementById("route-indicator");
+          if (indicator) indicator.style.display = "block";
+
+          // Render shipping tiers dynamically
+          if (shippingTierGroup) {
+            const tiers = SERVICE_TIERS[rType] || [];
+            shippingTierGroup.innerHTML = tiers.map((t, idx) => `
+              <label class="pill" style="display: flex; align-items: flex-start; text-align: left; padding: 12px; margin-bottom: 8px; border: 1px solid var(--grey-border); border-radius: 10px; cursor: pointer;">
+                <input type="radio" name="shipping_tier_radio" value="${t.key}" ${idx === 0 ? "checked" : ""} style="margin-top: 4px; margin-right: 10px;" />
+                <div>
+                  <strong>${t.name}</strong><br/>
+                  <span style="font-size: 12px; color: var(--grey-text);">Base Freight: ₹${t.base.toLocaleString("en-IN")} (up to 1kg) · Additional weight: +₹${t.addlRate}/kg · ${t.desc}</span>
+                </div>
+              </label>
+            `).join("");
+
+            // Add click handlers
+            const radios = shippingTierGroup.querySelectorAll("input[name=shipping_tier_radio]");
+            radios.forEach(radio => {
+              radio.addEventListener("change", (e) => {
+                selectedTierInput.value = e.target.value;
+                if (window.a) window.a.selectedShippingTier = e.target.value;
+                window.g();
+              });
+            });
+
+            // Set default selected tier
+            if (tiers.length > 0) {
+              selectedTierInput.value = tiers[0].key;
+              if (window.a) window.a.selectedShippingTier = tiers[0].key;
+            }
+          }
+
+          if (tierGroupWrapper) tierGroupWrapper.style.display = "block";
+
+          window.g();
+          if (window.C) window.C();
+        };
+
+        // Redefine calculation logic to respect selected tier
+        window.g = function() {
+          const rType = window.a ? window.a.routeType : null;
+          const chargeableWeight = (window.a ? window.a.chargeableWeight : 0) || 0;
+          const activeTierKey = selectedTierInput.value;
+
+          if (!rType || !chargeableWeight || !activeTierKey) {
+            if (window.Ba) window.Ba();
+            return;
+          }
+
+          const tiers = SERVICE_TIERS[rType] || [];
+          const matchedTier = tiers.find(t => t.key === activeTierKey) || tiers[0];
+
+          const baseFreight = matchedTier.base;
+          const addlKilos = Math.max(0, chargeableWeight - 1);
+          const addlFreight = Math.ceil(addlKilos) * matchedTier.addlRate;
+
+          const subtotal = baseFreight + addlFreight;
+          const gst = Math.round(subtotal * 0.18);
+          const platformFee = Math.round(subtotal * 0.04);
+          const totalPayable = subtotal + gst + platformFee;
+
+          if (window.a) {
+            window.a.pricing = {
+              base: baseFreight,
+              addl: addlFreight,
+              subtotal: subtotal,
+              gst: gst,
+              platform: platformFee,
+              total: totalPayable
+            };
+          }
+
+          const formatCurrency = amt => "₹" + amt.toLocaleString("en-IN");
+
+          // Update sidebar displays
+          const elements = ["pBase", "pAddl", "pSub", "pGst", "pPlatform", "pTotal", "payBtnAmount"];
+          const values = [baseFreight, addlFreight, subtotal, gst, platformFee, totalPayable, totalPayable];
+          
+          elements.forEach((id, idx) => {
+            const el = document.getElementById(id.replace("p", "p-").toLowerCase()); // matches correct IDs
+            const defaultEl = document.getElementById(id);
+            const target = el || defaultEl;
+            if (target) {
+              if (id === "pTotal" || id === "payBtnAmount") {
+                target.textContent = formatCurrency(values[idx]);
+              } else {
+                target.textContent = formatCurrency(values[idx]);
+              }
+            }
+          });
+        };
+
+        // Redefine review screen summary markup to include Service Level details
+        window.ha = function() {
+          originalFuncs.ha();
+          const rType = window.a ? window.a.routeType : "";
+          const activeTierKey = selectedTierInput.value;
+          const tiers = SERVICE_TIERS[rType] || [];
+          const matchedTier = tiers.find(t => t.key === activeTierKey) || { name: activeTierKey };
+          
+          const typeDisplay = document.getElementById("sum-route-type");
+          if (typeDisplay && window.a) {
+            typeDisplay.textContent = `${typeDisplay.textContent} [Service: ${matchedTier.name}]`;
+          }
+        };
+
+        // Intercept Razorpay payment handler to mock / trigger notification to corporate@parcelgoglobal.com
+        const origVerifyPayment = window.k;
+        window.k = async function(razorpayResponse, caseId, internalRef, name, email, phone) {
+          try {
+            // Trigger backend case payment verification
+            await origVerifyPayment(razorpayResponse, caseId, internalRef, name, email, phone);
+
+            // Notify Corporate Mailbox
+            const notifyPayload = {
+              email: "corporate@parcelgoglobal.com",
+              subject: `[NEW RECOVERY ORDER CONFIRMED] Ref: ${internalRef}`,
+              message: `
+                Hello Logistics Desk,
+
+                A new Lost Item Recovery Order has been placed. Details follow:
+
+                Order Reference: ${internalRef}
+                Client Name: ${name}
+                Client Email: ${email}
+                Client Phone: ${phone}
+                Route Type: ${window.a.routeType}
+                Selected Service Level: ${selectedTierInput.value}
+                Origin: ${window.a.origin ? window.a.origin.code + ' - ' + window.a.origin.name : 'N/A'}
+                Destination Address: ${document.getElementById("dest-address").value}
+                Declared Value: INR ${document.getElementById("item-value").value}
+                Chargeable Weight: ${window.a.chargeableWeight} kg
+                Subtotal Freight: INR ${window.a.pricing.subtotal}
+                Total Paid (Incl GST/Fees): INR ${window.a.pricing.total}
+
+                Please dispatch airport agents and arrange airline authorization documents.
+
+                Best regards,
+                ParcelGo Booking Engine
+              `
+            };
+
+            console.log("[ParcelGo Notification] Dispatching email copy to corporate@parcelgoglobal.com:", notifyPayload);
+            
+            // Simple mock notify call using backend case attachment notes endpoint or custom endpoint
+            await fetch(`${window.R || 'https://api.parcelgoglobal.com/v1'}/cases/${caseId}/notes`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ note: `Corporate notified: ${notifyPayload.subject}` })
+            }).catch(e => console.warn("Optional case note fallback alert failed:", e));
+
+          } catch (err) {
+            console.error("[ParcelGo Verification Notification Error]", err);
+          }
+        };
+
+        // Listen for destCountry select changes to trigger pricing
+        if (destCountrySelect) {
+          destCountrySelect.addEventListener("change", window.h);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
+

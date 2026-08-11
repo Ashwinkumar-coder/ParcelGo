@@ -17,7 +17,7 @@ const faqJsonLd = {
     { '@type': 'Question', name: 'Which airports does ParcelGo cover?', acceptedAnswer: { '@type': 'Answer', text: 'ParcelGo covers 17 airports — Indian: Mumbai, Delhi, Bangalore, Hyderabad, Kolkata, Chennai, Goa, Kochi, Pune, Ahmedabad. International: Dubai, London Heathrow, Paris CDG, Singapore, Hong Kong, Frankfurt, Amsterdam.' } },
     { '@type': 'Question', name: 'How long do Indian airports hold lost items?', acceptedAnswer: { '@type': 'Answer', text: 'Most Indian airports hold unclaimed lost items for 60-90 days, after which they may be auctioned or destroyed. Act immediately.' } },
     { '@type': 'Question', name: 'Can someone else collect my lost item from the airport?', acceptedAnswer: { '@type': 'Answer', text: "Yes. Most airports allow an authorized representative with a signed authorization letter, a copy of your ID, and the representative's valid ID. ParcelGo Global specializes in this." } },
-    { '@type': 'Question', name: 'How do I contact ParcelGo Global?', acceptedAnswer: { '@type': 'Answer', text: 'WhatsApp (24/7): +91 89763 23555. Email: corporate@parcelgoglobal.com. Office: 26, Podar Chambers, S.A. Brelvi Road, Fort, Mumbai 400001.' } },
+    { '@type': 'Question', name: 'How do I contact ParcelGo Global?', acceptedAnswer: { '@type': 'Answer', text: 'WhatsApp (24/7): +91 89763 23555. Email: corporate@parcelgoglobal.com. Office: 26, Horniman Circle Chambers, SA Brelvi Road, Fort, Mumbai 400001.' } },
   ],
 }
 
@@ -44,7 +44,7 @@ const FAQ_CATEGORIES = [
   {
     id: 'contact', icon: 'fas fa-headset', label: 'Contact, Tracking & Support', color: 'bg-green-600',
     items: [
-      { q: 'How do I contact ParcelGo Global?', a: 'WhatsApp (24/7): +91 89763 23555\nEmail: corporate@parcelgoglobal.com or support@parcelgo.co.in\nOffice: 26, Podar Chambers, S.A. Brelvi Road, Fort, Mumbai 400001\nHours: 8 AM – 9 PM IST (support available 24/7 on WhatsApp)' },
+      { q: 'How do I contact ParcelGo Global?', a: 'WhatsApp (24/7): +91 89763 23555\nEmail: corporate@parcelgoglobal.com or support@parcelgo.co.in\nOffice: 26, Horniman Circle Chambers, SA Brelvi Road, Fort, Mumbai 400001\nHours: 8 AM – 9 PM IST (support available 24/7 on WhatsApp)' },
       { q: 'How can I track my shipment?', a: 'WhatsApp +91 89763 23555 for a real-time shipment status update — our team will respond instantly.' },
     ],
   },

@@ -73,7 +73,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <i className="fas fa-map-marker-alt text-blue-400 mt-0.5 text-sm flex-shrink-0" />
-                <span className="text-sm text-slate-400">26, Podar Chambers, S.A. Brelvi Road, Fort, Mumbai 400001</span>
+                <span className="text-sm text-slate-400">26, Horniman Circle Chambers, SA Brelvi Road, Fort, Mumbai 400001</span>
               </li>
               <li className="flex items-center gap-2">
                 <i className="fas fa-phone text-blue-400 text-sm" />

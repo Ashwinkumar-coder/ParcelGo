@@ -25,6 +25,22 @@ const POPULAR_COUNTRIES = [
   { code: 'FR', name: 'France', flag: '🇫🇷' },
 ];
 
+const SERVICE_TIERS = {
+  domestic: [
+    { key: 'economy', name: 'Economy (3-5 days)', base: 4290, addlRate: 500, desc: 'Standard air delivery' },
+    { key: 'prem_econ', name: 'Premium Economy (2 days)', base: 7000, addlRate: 500, desc: 'Faster air shipping' },
+    { key: 'first', name: 'First Class (12-24 hours)', base: 15000, addlRate: 500, desc: 'Priority hand-carried / express' }
+  ],
+  intl: [
+    { key: 'economy', name: 'Economy (4-10 working days) - India Post', base: 10000, addlRate: 2500, desc: 'Postal service tracking' },
+    { key: 'premium', name: 'Premium (4-6 working days) - DHL / FedEx', base: 15000, addlRate: 2500, desc: 'Express courier tracking' }
+  ],
+  cross: [
+    { key: 'economy', name: 'Economy (4-10 working days)', base: 20000, addlRate: 4500, desc: 'Standard cross-border express' },
+    { key: 'premium', name: 'Premium (4-6 working days)', base: 25000, addlRate: 4500, desc: 'Priority cross-border courier' }
+  ]
+}
+
 export default function ServiceWidgets() {
   // Pincode Checker State
   const [pincodeInput, setPincodeInput] = useState('')
@@ -45,6 +61,7 @@ export default function ServiceWidgets() {
   const [length, setLength] = useState<number>(10)
   const [width, setWidth] = useState<number>(10)
   const [height, setHeight] = useState<number>(10)
+  const [selectedTier, setSelectedTier] = useState('economy')
 
   // Auto-calculated variables
   const [volWeight, setVolWeight] = useState(0)
@@ -106,35 +123,19 @@ export default function ServiceWidgets() {
     const isOriginIndia = originAp ? originAp.country === 'India' : true
     const isDestIndia = destCountry === 'IN'
 
-    let routeType = 'cross'
+    let routeType: 'domestic' | 'intl' | 'cross' = 'cross'
     if (isOriginIndia && isDestIndia) {
       routeType = 'domestic'
     } else if (isOriginIndia && !isDestIndia) {
       routeType = 'intl'
     }
 
-    let base = 0
-    let addl = 0
+    const tiers = SERVICE_TIERS[routeType]
+    const matchedTier = tiers.find(t => t.key === selectedTier) || tiers[0]
 
-    if (routeType === 'domestic') {
-      base = 4290
-      const extraWeight = Math.max(0, finalChargeable - 3)
-      if (extraWeight > 0) {
-        addl = Math.ceil(extraWeight) * 500
-      }
-    } else if (routeType === 'intl') {
-      base = 10000
-      const extraWeight = Math.max(0, finalChargeable - 1)
-      if (extraWeight > 0) {
-        addl = Math.ceil(extraWeight) * 2500
-      }
-    } else {
-      base = 15000
-      const extraWeight = Math.max(0, finalChargeable - 1)
-      if (extraWeight > 0) {
-        addl = Math.ceil(extraWeight) * 4500
-      }
-    }
+    const base = matchedTier.base
+    const extraWeight = Math.max(0, finalChargeable - 1)
+    const addl = Math.ceil(extraWeight) * matchedTier.addlRate
 
     const subtotal = base + addl
     const gst = Math.round(subtotal * 0.18)
@@ -150,11 +151,25 @@ export default function ServiceWidgets() {
       total,
     })
 
-  }, [originAirport, destCountry, weight, length, width, height])
+  }, [originAirport, destCountry, weight, length, width, height, selectedTier])
 
   const formatCurrency = (val: number) => {
     return '₹' + val.toLocaleString('en-IN')
   }
+
+  const originAp = airports.find(a => a.iata === originAirport)
+  const isOriginIndia = originAp ? originAp.country === 'India' : true
+
+  const isDestIndia = destCountry === 'IN'
+
+  let routeType: 'domestic' | 'intl' | 'cross' = 'cross'
+  if (isOriginIndia && isDestIndia) {
+    routeType = 'domestic'
+  } else if (isOriginIndia && !isDestIndia) {
+    routeType = 'intl'
+  }
+
+  const currentTiers = SERVICE_TIERS[routeType]
 
   return (
     <section className="py-16 bg-slate-50 border-t border-slate-100" id="service-tools">
@@ -292,7 +307,7 @@ export default function ServiceWidgets() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               {/* Pickup Airport */}
               <div>
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pickup Airport</label>
@@ -336,7 +351,36 @@ export default function ServiceWidgets() {
               </div>
             </div>
 
+            {/* Shipping Service Tier Selection */}
+            <div className="mb-6">
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Shipping Service Tier</label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {currentTiers.map((tier) => {
+                  const isActive = selectedTier === tier.key || (selectedTier !== 'economy' && !currentTiers.some(t => t.key === selectedTier) && tier.key === 'economy');
+                  return (
+                    <button
+                      key={tier.key}
+                      type="button"
+                      onClick={() => setSelectedTier(tier.key)}
+                      className={`flex flex-col p-3 rounded-2xl border text-left transition-all duration-200 ${
+                        isActive
+                          ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-500'
+                          : 'border-slate-200 hover:border-slate-300 bg-white'
+                      }`}
+                    >
+                      <span className="font-bold text-slate-800 text-xs font-['Poppins']">{tier.name}</span>
+                      <span className="text-[10px] text-slate-500 mt-1 leading-tight">{tier.desc}</span>
+                      <span className="text-[10px] text-blue-600 font-semibold mt-2">
+                        Base: ₹{tier.base.toLocaleString('en-IN')} (+₹{tier.addlRate}/kg)
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+
               {/* Actual Weight */}
               <div className="col-span-2 sm:col-span-1">
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Weight (kg)</label>

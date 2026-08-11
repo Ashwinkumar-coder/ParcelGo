@@ -31,7 +31,7 @@ const homeJsonLd = {
       logo: 'https://parcelgoglobal.com/logo.svg',
       email: 'corporate@parcelgoglobal.com',
       telephone: '+91-89763-23555',
-      address: { '@type': 'PostalAddress', streetAddress: '26, Podar Chambers, S.A. Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', streetAddress: '26, Horniman Circle Chambers, SA Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
       sameAs: ['https://www.linkedin.com/company/parcelgo-india', 'https://mobile.x.com/parcelgoindia'],
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '750', bestRating: '5', worstRating: '1' },
     },
@@ -40,7 +40,7 @@ const homeJsonLd = {
       name: 'ParcelGo Global',
       url: 'https://parcelgoglobal.com/',
       telephone: '+91-89763-23555',
-      address: { '@type': 'PostalAddress', streetAddress: '26, Podar Chambers, S.A. Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', streetAddress: '26, Horniman Circle Chambers, SA Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '21:00' },
     },
     {
