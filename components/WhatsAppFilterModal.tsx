@@ -18,6 +18,10 @@ export default function WhatsAppFilterModal() {
       if (target && target.tagName === 'A') {
         const href = target.getAttribute('href') || ''
         if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+          // If it's a specific, pre-filled airport recovery click, don't intercept it
+          if (href.includes('text=I+lost+an+item') || href.includes('text=I+lost+something') || href.includes('text=I+need+urgent')) {
+            return
+          }
           // If it's a click to WhatsApp, intercept it
           e.preventDefault()
           e.stopPropagation()
@@ -33,6 +37,9 @@ export default function WhatsAppFilterModal() {
     window.open = function (url?: string | URL, target?: string, features?: string) {
       const urlStr = url ? url.toString() : ''
       if (urlStr.includes('wa.me') || urlStr.includes('whatsapp.com')) {
+        if (urlStr.includes('text=I+lost+an+item') || urlStr.includes('text=I+lost+something') || urlStr.includes('text=I+need+urgent')) {
+          return originalOpen.call(window, url, target, features)
+        }
         setWhatsappUrl(urlStr)
         setSelectedOption(null)
         setIsOpen(true)
