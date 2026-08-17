@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Lost Your Phone at the Airport? How to Track & Recover It | ParcelGo Global",
   description: "Lost your smartphone at the airport? Learn how to track it using Find My iPhone or Google Find My Device, report it, and have ParcelGo deliver it home.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/lost-phone-at-airport' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/lost-phone-at-airport' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/lost-phone-at-airport' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/lost-phone-at-airport' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Lost Your Phone at the Airport? How to Track & Recover It",
-  url: 'https://parcelgoglobal.com/blog/lost-phone-at-airport',
+  url: 'https://www.parcelgoglobal.com/blog/lost-phone-at-airport',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogLostPhonePage() {

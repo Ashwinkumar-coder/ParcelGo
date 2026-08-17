@@ -38,8 +38,8 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, item: { '@id': 'https://parcelgoglobal.com', name: 'Home' } },
-          { '@type': 'ListItem', position: 2, item: { '@id': 'https://parcelgoglobal.com/airports', name: 'Airport Lost & Found' } },
+          { '@type': 'ListItem', position: 1, item: { '@id': 'https://www.parcelgoglobal.com', name: 'Home' } },
+          { '@type': 'ListItem', position: 2, item: { '@id': 'https://www.parcelgoglobal.com/airports', name: 'Airport Lost & Found' } },
           { '@type': 'ListItem', position: 3, item: { '@id': airport.canonical, name: `${airport.name} Lost & Found` } },
         ],
       },
@@ -49,14 +49,14 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
         name: airport.schema.serviceName,
         url: airport.canonical,
         description: airport.description,
-        provider: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://parcelgoglobal.com/', telephone: '+91-89763-23555' },
+        provider: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://www.parcelgoglobal.com/', telephone: '+91-89763-23555' },
         areaServed: airport.schema.areaServed,
       },
       {
         '@type': 'LocalBusiness',
         '@id': `${airport.canonical}#localbusiness`,
         name: `ParcelGo Global ${airport.city} Airport Lost & Found Recovery`,
-        image: 'https://parcelgoglobal.com/logo.svg',
+        image: 'https://www.parcelgoglobal.com/logo.svg',
         telephone: '+91-89763-23555',
         url: airport.canonical,
         address: {

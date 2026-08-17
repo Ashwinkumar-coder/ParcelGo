@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Documents Required for International Shipping: Checklist | ParcelGo",
   description: "What documents do you need to ship a package abroad from India? Check our complete document checklist including KYC, commercial invoices, and declarations.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/documents-required-international-shipping' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/documents-required-international-shipping' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/documents-required-international-shipping' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/documents-required-international-shipping' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Documents You Need for International Shipping (Checklist)",
-  url: 'https://parcelgoglobal.com/blog/documents-required-international-shipping',
+  url: 'https://www.parcelgoglobal.com/blog/documents-required-international-shipping',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogDocumentsRequiredInternationalShippingPage() {

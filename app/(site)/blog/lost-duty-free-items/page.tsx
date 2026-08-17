@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Lost Duty-Free Items at the Airport? Recovery Guide | ParcelGo Global',
   description: 'Forgot your duty-free shopping bag at the airport or onboard? Learn the rules for liquid exemptions, customs, and how to recover your items.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/lost-duty-free-items' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/lost-duty-free-items' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/lost-duty-free-items' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/lost-duty-free-items' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Lost Duty-Free Items at the Airport? Step-by-Step Recovery Guide',
-  url: 'https://parcelgoglobal.com/blog/lost-duty-free-items',
+  url: 'https://www.parcelgoglobal.com/blog/lost-duty-free-items',
   datePublished: '2026-07-30',
   dateModified: '2026-07-30',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogLostDutyFreePage() {

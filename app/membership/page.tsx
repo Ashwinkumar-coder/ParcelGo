@@ -31,10 +31,10 @@ const jsonLd = {
   'description': 'Annual membership covering airport Lost & Found, Air Express, and international shipping across India.',
   'brand': { '@type': 'Brand', 'name': 'ParcelGo Global' },
   'offers': [
-    { '@type': 'Offer', 'name': 'Waypoint', 'price': '4990', 'priceCurrency': 'INR', 'url': 'https://parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Meridian', 'price': '9990', 'priceCurrency': 'INR', 'url': 'https://parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Zenith', 'price': '19990', 'priceCurrency': 'INR', 'url': 'https://parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Sovereign', 'price': '49990', 'priceCurrency': 'INR', 'url': 'https://parcelgoglobal.com/membership' }
+    { '@type': 'Offer', 'name': 'Waypoint', 'price': '4990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
+    { '@type': 'Offer', 'name': 'Meridian', 'price': '9990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
+    { '@type': 'Offer', 'name': 'Zenith', 'price': '19990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
+    { '@type': 'Offer', 'name': 'Sovereign', 'price': '49990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' }
   ]
 }
 
@@ -603,7 +603,7 @@ export default function MembershipPage() {
           <br />
           <a href="mailto:corporate@parcelgoglobal.com">corporate@parcelgoglobal.com</a> · +91 89763-23555
           <br />
-          <a href="https://parcelgoglobal.com">parcelgoglobal.com</a> · 95 years of logistics heritage
+          <a href="https://www.parcelgoglobal.com">parcelgoglobal.com</a> · 95 years of logistics heritage
         </div>
       </footer>
 

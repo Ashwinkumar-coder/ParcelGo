@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "ParcelGo Membership Tiers Compared: Waypoint to Sovereign | ParcelGo",
   description: "Explore ParcelGo Global's travel logistics membership plans. Compare Waypoint, Meridian, Zenith, and Sovereign tiers to choose the best protection.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/parcelgo-membership-tiers-compared' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/parcelgo-membership-tiers-compared' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/parcelgo-membership-tiers-compared' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/parcelgo-membership-tiers-compared' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "ParcelGo Membership Explained: Waypoint, Meridian, Zenith, and Sovereign Compared",
-  url: 'https://parcelgoglobal.com/blog/parcelgo-membership-tiers-compared',
+  url: 'https://www.parcelgoglobal.com/blog/parcelgo-membership-tiers-compared',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogParcelGoMembershipTiersPage() {

@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Same-Day Delivery in Delhi NCR: How It Actually Works | ParcelGo Global",
   description: "Need urgent delivery across Delhi, Noida, Gurgaon, or Ghaziabad today? Learn about same-day courier options, transit routes, and booking details.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/same-day-delivery-delhi' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/same-day-delivery-delhi' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/same-day-delivery-delhi' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/same-day-delivery-delhi' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Same-Day Delivery in Delhi NCR: How It Actually Works",
-  url: 'https://parcelgoglobal.com/blog/same-day-delivery-delhi',
+  url: 'https://www.parcelgoglobal.com/blog/same-day-delivery-delhi',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogSameDayDelhiPage() {

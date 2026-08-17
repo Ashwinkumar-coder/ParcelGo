@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Airline Baggage Compensation vs Airport Lost & Found | ParcelGo Global',
   description: 'Understand the difference between airline baggage compensation for lost checked bags versus retrieving left-behind items from the airport lost & found.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/baggage-compensation-vs-lost-found' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/baggage-compensation-vs-lost-found' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/baggage-compensation-vs-lost-found' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/baggage-compensation-vs-lost-found' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Airline Baggage Compensation vs Airport Lost & Found: Key Differences',
-  url: 'https://parcelgoglobal.com/blog/baggage-compensation-vs-lost-found',
+  url: 'https://www.parcelgoglobal.com/blog/baggage-compensation-vs-lost-found',
   datePublished: '2026-07-30',
   dateModified: '2026-07-30',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogBaggageCompPage() {

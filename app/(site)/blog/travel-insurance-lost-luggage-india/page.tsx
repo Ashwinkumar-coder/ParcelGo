@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Do You Need Travel Insurance for Lost Luggage? | ParcelGo Global",
   description: "Is travel insurance necessary for lost or delayed bags in India? Compare standard airline liability payouts vs travel insurance benefits.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/travel-insurance-lost-luggage-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/travel-insurance-lost-luggage-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/travel-insurance-lost-luggage-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/travel-insurance-lost-luggage-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Do You Actually Need Travel Insurance for Lost Luggage?",
-  url: 'https://parcelgoglobal.com/blog/travel-insurance-lost-luggage-india',
+  url: 'https://www.parcelgoglobal.com/blog/travel-insurance-lost-luggage-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogTravelInsuranceLostLuggagePage() {

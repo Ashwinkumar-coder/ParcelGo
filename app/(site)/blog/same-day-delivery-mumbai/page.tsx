@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Same-Day Delivery in Mumbai: How It Actually Works | ParcelGo Global",
   description: "Need something delivered across Mumbai today? Learn about same-day courier options, transit times, and how ParcelGo handles urgent shipments.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/same-day-delivery-mumbai' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/same-day-delivery-mumbai' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/same-day-delivery-mumbai' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/same-day-delivery-mumbai' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Same-Day Delivery in Mumbai: How It Actually Works",
-  url: 'https://parcelgoglobal.com/blog/same-day-delivery-mumbai',
+  url: 'https://www.parcelgoglobal.com/blog/same-day-delivery-mumbai',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogSameDayMumbaiPage() {

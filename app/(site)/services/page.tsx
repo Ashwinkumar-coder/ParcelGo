@@ -5,21 +5,21 @@ import ServiceWidgets from '@/components/ServiceWidgets'
 export const metadata: Metadata = {
   title: 'Airport Lost Item Recovery & Express Delivery Services | ParcelGo Global',
   description: 'ParcelGo Global offers airport lost item recovery, international express delivery, B2B logistics, retail last-mile, and partner franchise services across 50+ countries.',
-  alternates: { canonical: 'https://parcelgoglobal.com/services' },
-  openGraph: { url: 'https://parcelgoglobal.com/services' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/services' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/services' },
 }
 
 const servicesJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'ParcelGo Global Services',
-  url: 'https://parcelgoglobal.com/services',
+  url: 'https://www.parcelgoglobal.com/services',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Airport Lost Item Recovery & Worldwide Delivery', url: 'https://parcelgoglobal.com/airports' },
-    { '@type': 'ListItem', position: 2, name: 'Customised Express Delivery Solutions', url: 'https://parcelgoglobal.com/services' },
-    { '@type': 'ListItem', position: 3, name: 'B2B & Large Scale Manufacturing Solutions', url: 'https://parcelgoglobal.com/services' },
-    { '@type': 'ListItem', position: 4, name: 'Retail Last Mile Delivery Solutions', url: 'https://parcelgoglobal.com/services' },
-    { '@type': 'ListItem', position: 5, name: 'Empowering Feet on the Street Partner Network', url: 'https://parcelgoglobal.com/partner-with-us' },
+    { '@type': 'ListItem', position: 1, name: 'Airport Lost Item Recovery & Worldwide Delivery', url: 'https://www.parcelgoglobal.com/airports' },
+    { '@type': 'ListItem', position: 2, name: 'Customised Express Delivery Solutions', url: 'https://www.parcelgoglobal.com/services' },
+    { '@type': 'ListItem', position: 3, name: 'B2B & Large Scale Manufacturing Solutions', url: 'https://www.parcelgoglobal.com/services' },
+    { '@type': 'ListItem', position: 4, name: 'Retail Last Mile Delivery Solutions', url: 'https://www.parcelgoglobal.com/services' },
+    { '@type': 'ListItem', position: 5, name: 'Empowering Feet on the Street Partner Network', url: 'https://www.parcelgoglobal.com/partner-with-us' },
   ],
 }
 

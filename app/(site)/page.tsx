@@ -5,11 +5,11 @@ import FaqAccordion from '@/components/FaqAccordion'
 export const metadata: Metadata = {
   title: 'Airport Lost & Found Recovery India | Mumbai, Delhi, Dubai | ParcelGo Global',
   description: 'Lost your belongings at Mumbai, Delhi, Bangalore, or Dubai airport? ParcelGo Global recovers & delivers lost items worldwide. WhatsApp +91 89763 23555 — 24/7.',
-  alternates: { canonical: 'https://parcelgoglobal.com/' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/' },
   openGraph: {
     title: 'Airport Lost & Found Recovery India | ParcelGo Global',
     description: 'Lost something at the airport? ParcelGo Global recovers & delivers lost items worldwide.',
-    url: 'https://parcelgoglobal.com/',
+    url: 'https://www.parcelgoglobal.com/',
   },
 }
 
@@ -18,17 +18,17 @@ const homeJsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://parcelgoglobal.com/#website',
-      url: 'https://parcelgoglobal.com/',
+      '@id': 'https://www.parcelgoglobal.com/#website',
+      url: 'https://www.parcelgoglobal.com/',
       name: 'ParcelGo Global',
       description: 'Airport lost item recovery and international express delivery from India.',
     },
     {
       '@type': 'Organization',
-      '@id': 'https://parcelgoglobal.com/#organization',
+      '@id': 'https://www.parcelgoglobal.com/#organization',
       name: 'ParcelGo Global',
-      url: 'https://parcelgoglobal.com/',
-      logo: 'https://parcelgoglobal.com/logo.svg',
+      url: 'https://www.parcelgoglobal.com/',
+      logo: 'https://www.parcelgoglobal.com/logo.svg',
       email: 'corporate@parcelgoglobal.com',
       telephone: '+91-89763-23555',
       address: { '@type': 'PostalAddress', streetAddress: '26, Horniman Circle Chambers, SA Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
@@ -38,7 +38,7 @@ const homeJsonLd = {
     {
       '@type': 'LocalBusiness',
       name: 'ParcelGo Global',
-      url: 'https://parcelgoglobal.com/',
+      url: 'https://www.parcelgoglobal.com/',
       telephone: '+91-89763-23555',
       address: { '@type': 'PostalAddress', streetAddress: '26, Horniman Circle Chambers, SA Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '21:00' },

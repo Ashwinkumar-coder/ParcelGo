@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Inside NothingLost™: How ParcelGo Assure Protects Travel | ParcelGo Global",
   description: "Learn how the NothingLost™ baggage tracking network and ParcelGo Assure work together to guarantee compensation and recovery of lost suitcases.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Inside NothingLost™: How ParcelGo Assure Actually Protects Your Travel",
-  url: 'https://parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection',
+  url: 'https://www.parcelgoglobal.com/blog/nothinglost-parcelgo-assure-protection',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogNothingLostAssurePage() {

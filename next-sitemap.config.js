@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://parcelgoglobal.com',
+  siteUrl: 'https://www.parcelgoglobal.com',
   generateRobotsTxt: true,
   robotsTxtOptions: {
     policies: [

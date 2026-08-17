@@ -4,8 +4,8 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Partner With ParcelGo | Airport & Business Partnerships | ParcelGo Global',
   description: 'ParcelGo Global partners with airports, airlines, hotels, and ground handlers to provide seamless lost item return services for travelers worldwide.',
-  alternates: { canonical: 'https://parcelgoglobal.com/partner-with-us' },
-  openGraph: { url: 'https://parcelgoglobal.com/partner-with-us' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/partner-with-us' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/partner-with-us' },
 }
 
 const BENEFITS = [

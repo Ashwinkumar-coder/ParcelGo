@@ -5,17 +5,17 @@ import { indianAirports, internationalAirports } from '@/data/airports'
 export const metadata: Metadata = {
   title: 'Airport Lost Item Recovery — 17 Airports | ParcelGo Global',
   description: 'Lost an item at the airport? ParcelGo Global recovers lost belongings from 17 airports across India and internationally — and delivers them to you worldwide. WhatsApp 24/7.',
-  alternates: { canonical: 'https://parcelgoglobal.com/airports' },
-  openGraph: { url: 'https://parcelgoglobal.com/airports' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/airports' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/airports' },
 }
 
 const hubJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Airport Lost Item Recovery & Worldwide Delivery',
-  url: 'https://parcelgoglobal.com/airports',
+  url: 'https://www.parcelgoglobal.com/airports',
   description: 'ParcelGo Global collects lost items from 17 airports across India and internationally, and delivers them to passengers anywhere in the world.',
-  provider: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://parcelgoglobal.com/', telephone: '+91-89763-23555' },
+  provider: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://www.parcelgoglobal.com/', telephone: '+91-89763-23555' },
   areaServed: ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Kolkata', 'Chennai', 'Goa', 'Kochi', 'Pune', 'Ahmedabad', 'Dubai', 'London', 'Paris', 'Singapore', 'Hong Kong', 'Frankfurt', 'Amsterdam'],
 }
 

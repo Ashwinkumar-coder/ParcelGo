@@ -4,12 +4,12 @@ export const metadata: Metadata = {
   title: "ParcelGo Membership | India's Travel Logistics Platform",
   description: "One membership for Lost & Found recovery, Air Express, and international shipping. Annual plans from ₹4,990.",
   alternates: {
-    canonical: 'https://parcelgoglobal.com/membership',
+    canonical: 'https://www.parcelgoglobal.com/membership',
   },
   openGraph: {
     title: "ParcelGo Membership | India's Travel Logistics Platform",
     description: "One membership for Lost & Found recovery, Air Express, and international shipping. Annual plans from ₹4,990.",
-    url: 'https://parcelgoglobal.com/membership',
+    url: 'https://www.parcelgoglobal.com/membership',
     type: 'website',
     images: [
       {

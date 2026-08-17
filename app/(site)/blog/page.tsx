@@ -4,8 +4,8 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Blog — Airport Lost & Found Guides | ParcelGo Global',
   description: 'Expert guides for recovering lost items from Mumbai, Delhi, Bangalore, Hyderabad, and international airports. Step-by-step recovery process, Lost & Found contacts, and worldwide delivery.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog' },
 }
 
 const ALL_POSTS = [

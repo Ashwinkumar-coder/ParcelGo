@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Shipping to USA from India: Cost, Time & Customs | ParcelGo Global",
   description: "Learn how to ship packages to the United States from India. Discover the transit timelines, shipping costs, and US customs duty regulations.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/shipping-to-usa-from-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/shipping-to-usa-from-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/shipping-to-usa-from-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/shipping-to-usa-from-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Shipping to the USA from India: Cost, Time, and Customs Explained",
-  url: 'https://parcelgoglobal.com/blog/shipping-to-usa-from-india',
+  url: 'https://www.parcelgoglobal.com/blog/shipping-to-usa-from-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogShippingToUSAPage() {

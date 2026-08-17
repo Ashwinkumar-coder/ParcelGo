@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "What Happens If an Airline Loses Your Luggage? | ParcelGo Global",
   description: "Baggage lost by your airline? Learn the immediate steps to take at the airport, how to file a claim, and what rights you have to reimbursement.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/airline-loses-luggage-what-to-do' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/airline-loses-luggage-what-to-do' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/airline-loses-luggage-what-to-do' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/airline-loses-luggage-what-to-do' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "What Happens If an Airline Loses Your Luggage? (And What They Won't Tell You)",
-  url: 'https://parcelgoglobal.com/blog/airline-loses-luggage-what-to-do',
+  url: 'https://www.parcelgoglobal.com/blog/airline-loses-luggage-what-to-do',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogAirlineLosesLuggagePage() {

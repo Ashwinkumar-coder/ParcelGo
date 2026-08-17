@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "International Shipping Cost Calculator: Pricing Guide | ParcelGo Global",
   description: "Learn how international courier rates are calculated, how fuel surcharges work, and how to use calculators to get cheap door-to-door shipping.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/international-shipping-cost-calculator' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/international-shipping-cost-calculator' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "International Shipping Cost Calculator: How Pricing Actually Works",
-  url: 'https://parcelgoglobal.com/blog/international-shipping-cost-calculator',
+  url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogInternationalShippingCalculatorPage() {

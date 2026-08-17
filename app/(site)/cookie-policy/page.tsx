@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Cookie Policy | ParcelGo Global',
   description: 'Cookie Policy for ParcelGo Global — how we use cookies on our website.',
-  alternates: { canonical: 'https://parcelgoglobal.com/cookie-policy' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/cookie-policy' },
   robots: { index: false, follow: false },
 }
 

@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Lost Your Wallet at the Airport? Do These 5 Things Immediately | ParcelGo Global",
   description: "Losing a wallet at the airport is stressful. Learn the immediate steps to take, card-blocking checklists, and how ParcelGo recovers and delivers it to you.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/lost-wallet-at-airport' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/lost-wallet-at-airport' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/lost-wallet-at-airport' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/lost-wallet-at-airport' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Lost Your Wallet at the Airport? Do These 5 Things Immediately",
-  url: 'https://parcelgoglobal.com/blog/lost-wallet-at-airport',
+  url: 'https://www.parcelgoglobal.com/blog/lost-wallet-at-airport',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogLostWalletPage() {

@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Can You Get a Lost Airport Item Delivered to Your Home? | ParcelGo Global",
   description: "Official airports require in-person collection for lost property. Learn how you can get your lost items collected and delivered directly to your home worldwide.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/airport-lost-item-delivered-home' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/airport-lost-item-delivered-home' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/airport-lost-item-delivered-home' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/airport-lost-item-delivered-home' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Can You Get a Lost Airport Item Delivered to Your Home? (Most People Don't Know This)",
-  url: 'https://parcelgoglobal.com/blog/airport-lost-item-delivered-home',
+  url: 'https://www.parcelgoglobal.com/blog/airport-lost-item-delivered-home',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogAirportItemDeliveredHomePage() {

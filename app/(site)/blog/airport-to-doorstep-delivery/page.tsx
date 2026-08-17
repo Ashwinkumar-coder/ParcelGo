@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "From the Airport to Your Doorstep: Airport-Zone Couriers | ParcelGo Global",
   description: "Learn how airport-zone courier hubs work, the benefits of shipping direct from airport customs warehouses, and how it fast-tracks doorstep delivery.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/airport-to-doorstep-delivery' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/airport-to-doorstep-delivery' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/airport-to-doorstep-delivery' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/airport-to-doorstep-delivery' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "From the Airport to Your Doorstep: How Airport-Zone Delivery Works",
-  url: 'https://parcelgoglobal.com/blog/airport-to-doorstep-delivery',
+  url: 'https://www.parcelgoglobal.com/blog/airport-to-doorstep-delivery',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogAirportToDoorstepDeliveryPage() {

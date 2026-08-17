@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Customs Duty Calculator India: How It Works | ParcelGo Global",
   description: "Learn how customs duty, IGST, and import tariffs are calculated on packages entering India, and how to avoid unexpected customs clearance fees.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/customs-duty-calculator-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/customs-duty-calculator-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Customs Duty Calculator: How It Works and What You'll Actually Pay",
-  url: 'https://parcelgoglobal.com/blog/customs-duty-calculator-india',
+  url: 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogCustomsDutyCalculatorIndiaPage() {

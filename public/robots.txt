@@ -35,7 +35,7 @@ User-agent: cohere-ai
 Allow: /
 
 # Host
-Host: https://parcelgoglobal.com
+Host: https://www.parcelgoglobal.com
 
 # Sitemaps
-Sitemap: https://parcelgoglobal.com/sitemap.xml
+Sitemap: https://www.parcelgoglobal.com/sitemap.xml

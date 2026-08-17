@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Privacy Policy | ParcelGo Global',
   description: 'Privacy Policy for ParcelGo Global — read our policy on data collection and usage.',
-  alternates: { canonical: 'https://parcelgoglobal.com/privacy-policy' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/privacy-policy' },
   robots: { index: false, follow: false },
 }
 

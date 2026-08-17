@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Bangalore Airport Lost & Found — Complete Recovery Guide 2024 | ParcelGo Global',
   description: 'Lost an item at Kempegowda International Airport Bengaluru (BLR)? BIAL Lost & Found contacts, 60-day hold window, step-by-step recovery, and worldwide delivery via ParcelGo.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/bangalore-airport-lost-and-found' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/bangalore-airport-lost-and-found' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/bangalore-airport-lost-and-found' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/bangalore-airport-lost-and-found' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Bangalore Airport Lost & Found — Complete Recovery Guide 2024',
-  url: 'https://parcelgoglobal.com/blog/bangalore-airport-lost-and-found',
+  url: 'https://www.parcelgoglobal.com/blog/bangalore-airport-lost-and-found',
   datePublished: '2024-12-10',
   dateModified: '2026-04-02',
   author: { '@type': 'Person', name: 'Rahul Thakkar' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogBangalorePage() {

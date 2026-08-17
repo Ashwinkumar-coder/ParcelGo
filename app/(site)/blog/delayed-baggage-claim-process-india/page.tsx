@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Delayed Baggage Claim Process in India: Airline Guide | ParcelGo Global",
   description: "Is your baggage delayed at an Indian airport? Learn the step-by-step claim process, emergency relief funds, and how to get your bags delivered to your home.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/delayed-baggage-claim-process-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/delayed-baggage-claim-process-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/delayed-baggage-claim-process-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/delayed-baggage-claim-process-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Delayed Baggage in India: The Airline Claim Process Explained",
-  url: 'https://parcelgoglobal.com/blog/delayed-baggage-claim-process-india',
+  url: 'https://www.parcelgoglobal.com/blog/delayed-baggage-claim-process-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogDelayedBaggageIndiaPage() {

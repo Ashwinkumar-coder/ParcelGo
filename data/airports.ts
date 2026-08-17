@@ -15,7 +15,7 @@ export const airports = [
     description: 'Lost something at Mumbai Airport (CSMIA)? ParcelGo Global collects your lost item from Chhatrapati Shivaji Maharaj International Airport and delivers it to you anywhere in the world.',
     metaTitle: 'Mumbai Airport Lost & Found | Recovery & Worldwide Delivery | ParcelGo Global',
     metaDesc: 'Lost something at Mumbai Airport (BOM)? ParcelGo Global collects your lost item from CSMIA and delivers it to you anywhere in the world. WhatsApp us 24/7.',
-    canonical: 'https://parcelgoglobal.com/airports/mumbai',
+    canonical: 'https://www.parcelgoglobal.com/airports/mumbai',
     commonItems: ['Passports & visas', 'Laptops, tablets & phones', 'Handbags, wallets & cash', 'Jewellery & watches', 'Documents & certificates', 'Duty-free purchases'],
     faqs: [
       {
@@ -40,7 +40,7 @@ export const airports = [
       },
     ],
     schema: {
-      serviceId: 'https://parcelgoglobal.com/airports/mumbai#service',
+      serviceId: 'https://www.parcelgoglobal.com/airports/mumbai#service',
       serviceName: 'Mumbai Airport Lost Item Recovery & Worldwide Delivery',
       areaServed: [{ type: 'City', name: 'Mumbai' }, { type: 'Country', name: 'India' }],
     },
@@ -59,14 +59,14 @@ export const airports = [
     description: 'Lost something at Delhi Airport (IGI)? ParcelGo Global retrieves your lost item from Indira Gandhi International Airport and delivers it to you anywhere in the world.',
     metaTitle: 'Delhi Airport Lost & Found | IGI Recovery & Worldwide Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Delhi Airport (DEL/IGI)? ParcelGo Global collects your lost item from Indira Gandhi International and delivers it worldwide. WhatsApp 24/7.',
-    canonical: 'https://parcelgoglobal.com/airports/delhi',
+    canonical: 'https://www.parcelgoglobal.com/airports/delhi',
     commonItems: ['Passports & travel documents', 'Laptops & electronics', 'Bags & luggage', 'Wallets & cash', 'Jewellery', 'Medicines & equipment'],
     faqs: [
       { q: 'How do I report a lost item at Delhi Airport?', a: "Contact Delhi Airport Lost & Found at +91 99103 55553 or visit the Lost Property office in your terminal. If you've left Delhi, ParcelGo Global can collect on your behalf and ship it worldwide." },
       { q: 'Does Delhi Airport courier lost items to passengers?', a: 'No. Delhi Airport (IGI) does not courier lost items. You must collect in person or send an authorized representative. ParcelGo Global provides this service.' },
       { q: 'How long does Delhi Airport hold lost items?', a: 'Delhi Airport typically holds lost items for up to 90 days. After this they may be auctioned. Act immediately and WhatsApp ParcelGo at +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/delhi#service', serviceName: 'Delhi Airport Lost Item Recovery & Worldwide Delivery', areaServed: [{ type: 'City', name: 'Delhi' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/delhi#service', serviceName: 'Delhi Airport Lost Item Recovery & Worldwide Delivery', areaServed: [{ type: 'City', name: 'Delhi' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'bangalore',
@@ -82,13 +82,13 @@ export const airports = [
     description: 'Lost something at Bangalore Airport (BLR)? ParcelGo Global retrieves your lost item from Kempegowda International Airport and delivers it worldwide.',
     metaTitle: 'Bangalore Airport Lost & Found | KIA Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Bangalore Airport (BLR/KIA)? ParcelGo Global collects it and delivers it to you anywhere in the world. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/bangalore',
+    canonical: 'https://www.parcelgoglobal.com/airports/bangalore',
     commonItems: ['Laptops & phones', 'Passports', 'Bags & accessories', 'Wallets', 'Documents', 'Cameras'],
     faqs: [
       { q: 'How do I report a lost item at Bangalore Airport?', a: "Contact KIA Lost & Found at +91 80 6678 2000. If you've left Bangalore, WhatsApp ParcelGo at +91 89763 23555 — we act as your authorized representative." },
       { q: 'How long does Bangalore Airport hold items?', a: 'Typically 60-90 days. Act immediately to start recovery.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/bangalore#service', serviceName: 'Bangalore Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Bangalore' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/bangalore#service', serviceName: 'Bangalore Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Bangalore' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'hyderabad',
@@ -104,12 +104,12 @@ export const airports = [
     description: 'Lost something at Hyderabad Airport (HYD)? ParcelGo Global retrieves your lost item from Rajiv Gandhi International Airport and delivers it worldwide.',
     metaTitle: 'Hyderabad Airport Lost & Found | RGIA Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Hyderabad Airport (HYD/RGIA)? ParcelGo Global collects and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/hyderabad',
+    canonical: 'https://www.parcelgoglobal.com/airports/hyderabad',
     commonItems: ['Passports', 'Laptops & phones', 'Bags', 'Documents', 'Jewellery', 'Wallets'],
     faqs: [
       { q: 'How do I recover a lost item from Hyderabad Airport?', a: 'Contact RGIA Lost & Found at +91 40 6654 5370. ParcelGo Global can collect on your behalf — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/hyderabad#service', serviceName: 'Hyderabad Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Hyderabad' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/hyderabad#service', serviceName: 'Hyderabad Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Hyderabad' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'kolkata',
@@ -125,12 +125,12 @@ export const airports = [
     description: 'Lost something at Kolkata Airport (CCU)? ParcelGo Global retrieves your lost item from NSCBIA and delivers it worldwide.',
     metaTitle: 'Kolkata Airport Lost & Found | NSCBI Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Kolkata Airport (CCU)? ParcelGo Global collects it and delivers it worldwide. WhatsApp us 24/7.',
-    canonical: 'https://parcelgoglobal.com/airports/kolkata',
+    canonical: 'https://www.parcelgoglobal.com/airports/kolkata',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Jewellery'],
     faqs: [
       { q: 'How do I recover a lost item from Kolkata Airport?', a: 'Contact NSCBI Lost & Found at +91 33 2511 8787. ParcelGo Global acts as your authorized representative — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/kolkata#service', serviceName: 'Kolkata Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Kolkata' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/kolkata#service', serviceName: 'Kolkata Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Kolkata' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'chennai',
@@ -146,12 +146,12 @@ export const airports = [
     description: 'Lost something at Chennai Airport (MAA)? ParcelGo Global retrieves your lost item from Chennai International Airport and delivers it worldwide.',
     metaTitle: 'Chennai Airport Lost & Found | Recovery & Worldwide Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Chennai Airport (MAA)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/chennai',
+    canonical: 'https://www.parcelgoglobal.com/airports/chennai',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Medicines'],
     faqs: [
       { q: 'How do I recover a lost item from Chennai Airport?', a: 'Contact Chennai Airport Lost & Found at +91 44 2256 0551. ParcelGo Global can collect on your behalf and ship it anywhere — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/chennai#service', serviceName: 'Chennai Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Chennai' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/chennai#service', serviceName: 'Chennai Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Chennai' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'goa',
@@ -167,12 +167,12 @@ export const airports = [
     description: 'Lost something at Goa Airport (GOI)? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Goa Airport Lost & Found | Recovery & Worldwide Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Goa Airport (GOI)? ParcelGo Global collects and delivers it worldwide. WhatsApp 24/7.',
-    canonical: 'https://parcelgoglobal.com/airports/goa',
+    canonical: 'https://www.parcelgoglobal.com/airports/goa',
     commonItems: ['Passports', 'Electronics', 'Beach bags', 'Wallets', 'Cameras', 'Jewellery'],
     faqs: [
       { q: 'How do I recover a lost item from Goa Airport?', a: 'Contact Goa Airport Lost & Found at +91 832 254 1040. ParcelGo Global can collect and ship it — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/goa#service', serviceName: 'Goa Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Goa' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/goa#service', serviceName: 'Goa Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Goa' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'kochi',
@@ -188,12 +188,12 @@ export const airports = [
     description: 'Lost something at Kochi Airport (COK)? ParcelGo Global retrieves your lost item from CIAL and delivers it worldwide.',
     metaTitle: 'Kochi Airport Lost & Found | CIAL Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Kochi Airport (COK/CIAL)? ParcelGo Global collects and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/kochi',
+    canonical: 'https://www.parcelgoglobal.com/airports/kochi',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Jewellery'],
     faqs: [
       { q: 'How do I recover a lost item from Kochi Airport?', a: 'Contact CIAL at +91 484 261 0115. ParcelGo Global acts as your authorized representative — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/kochi#service', serviceName: 'Kochi Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Kochi' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/kochi#service', serviceName: 'Kochi Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Kochi' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'pune',
@@ -209,12 +209,12 @@ export const airports = [
     description: 'Lost something at Pune Airport (PNQ)? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Pune Airport Lost & Found | Recovery & Worldwide Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Pune Airport (PNQ)? ParcelGo Global collects and delivers it worldwide. WhatsApp 24/7.',
-    canonical: 'https://parcelgoglobal.com/airports/pune',
+    canonical: 'https://www.parcelgoglobal.com/airports/pune',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Jewellery'],
     faqs: [
       { q: 'How do I recover a lost item from Pune Airport?', a: 'Contact Pune Airport at +91 20 2668 0474. ParcelGo Global can collect on your behalf — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/pune#service', serviceName: 'Pune Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Pune' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/pune#service', serviceName: 'Pune Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Pune' }, { type: 'Country', name: 'India' }] },
   },
   {
     slug: 'ahmedabad',
@@ -230,12 +230,12 @@ export const airports = [
     description: 'Lost something at Ahmedabad Airport (AMD)? ParcelGo Global retrieves your lost item from SVPI and delivers it worldwide.',
     metaTitle: 'Ahmedabad Airport Lost & Found | SVPI Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Ahmedabad Airport (AMD)? ParcelGo Global collects and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/ahmedabad',
+    canonical: 'https://www.parcelgoglobal.com/airports/ahmedabad',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Textiles'],
     faqs: [
       { q: 'How do I recover a lost item from Ahmedabad Airport?', a: 'Contact SVPI Airport at +91 79 2286 9211. ParcelGo Global can collect on your behalf and ship anywhere — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/ahmedabad#service', serviceName: 'Ahmedabad Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Ahmedabad' }, { type: 'Country', name: 'India' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/ahmedabad#service', serviceName: 'Ahmedabad Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Ahmedabad' }, { type: 'Country', name: 'India' }] },
   },
 
   // ─── INTERNATIONAL AIRPORTS ─────────────────────────────────────
@@ -254,7 +254,7 @@ export const airports = [
     description: 'Lost something at Dubai Airport (DXB)? ParcelGo Global retrieves your lost item from Dubai International and delivers it worldwide.',
     metaTitle: 'Dubai Airport Lost & Found (DXB) Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Dubai Airport (DXB) Terminal 1, 2 or 3? ParcelGo Global collects your lost item and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/dubai',
+    canonical: 'https://www.parcelgoglobal.com/airports/dubai',
     commonItems: ['Passports', 'Electronics', 'Luxury items', 'Documents', 'Bags & wallets', 'Jewellery'],
     faqs: [
       { q: 'I think I left my bag at Dubai Airport. What should I do?', a: "If you're still at the airport, return to the place where you believe you left it. If you've already departed, report the lost item to the airport's Lost & Found service immediately, providing flight details, terminal, gate/lounge, and a detailed description of the item." },
@@ -264,7 +264,7 @@ export const airports = [
       { q: 'I have already left Dubai. Can my belongings be shipped to me?', a: "Yes. If the DXB airport confirms they have located your belongings, ParcelGo Global can coordinate collection, verify ownership, pack the items securely, and arrange international delivery to your home or office." },
       { q: 'I lost my passport at Dubai Airport. What should I do?', a: "Contact DXB Airport Lost & Found and your airline immediately. You should also contact your country's embassy or consulate in the UAE. If the passport is found, ParcelGo can assist in authorized collection or shipping." }
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/dubai#service', serviceName: 'Dubai Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Dubai' }, { type: 'Country', name: 'United Arab Emirates' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/dubai#service', serviceName: 'Dubai Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Dubai' }, { type: 'Country', name: 'United Arab Emirates' }] },
   },
   {
     slug: 'london-heathrow',
@@ -280,12 +280,12 @@ export const airports = [
     description: 'Lost something at London Heathrow (LHR)? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'London Heathrow Lost & Found | LHR Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at London Heathrow (LHR)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/london-heathrow',
+    canonical: 'https://www.parcelgoglobal.com/airports/london-heathrow',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Documents', 'Wallets', 'Jewellery'],
     faqs: [
       { q: 'How do I recover a lost item from London Heathrow?', a: 'Contact LHR Lost & Found at +44 844 335 1801. ParcelGo Global can collect on your behalf and ship it to India or anywhere worldwide — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/london-heathrow#service', serviceName: 'London Heathrow Lost Item Recovery', areaServed: [{ type: 'City', name: 'London' }, { type: 'Country', name: 'United Kingdom' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/london-heathrow#service', serviceName: 'London Heathrow Lost Item Recovery', areaServed: [{ type: 'City', name: 'London' }, { type: 'Country', name: 'United Kingdom' }] },
   },
   {
     slug: 'paris-cdg',
@@ -301,12 +301,12 @@ export const airports = [
     description: 'Lost something at Paris CDG? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Paris CDG Airport Lost & Found | Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Paris CDG airport? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/paris-cdg',
+    canonical: 'https://www.parcelgoglobal.com/airports/paris-cdg',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Documents', 'Wallets', 'Art & souvenirs'],
     faqs: [
       { q: 'How do I recover a lost item from Paris CDG?', a: 'Contact CDG Lost & Found at +33 1 70 36 39 50. ParcelGo Global can collect and ship it — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/paris-cdg#service', serviceName: 'Paris CDG Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Paris' }, { type: 'Country', name: 'France' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/paris-cdg#service', serviceName: 'Paris CDG Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Paris' }, { type: 'Country', name: 'France' }] },
   },
   {
     slug: 'singapore',
@@ -323,12 +323,12 @@ export const airports = [
     description: 'Lost something at Singapore Changi? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Singapore Changi Airport Lost & Found | Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Singapore Changi (SIN)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/singapore',
+    canonical: 'https://www.parcelgoglobal.com/airports/singapore',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Duty-free items'],
     faqs: [
       { q: 'How do I recover a lost item from Singapore Changi?', a: 'Contact Changi Lost & Found at +65 6595 6868. ParcelGo Global can collect and ship it worldwide — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/singapore#service', serviceName: 'Singapore Changi Lost Item Recovery', areaServed: [{ type: 'City', name: 'Singapore' }, { type: 'Country', name: 'Singapore' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/singapore#service', serviceName: 'Singapore Changi Lost Item Recovery', areaServed: [{ type: 'City', name: 'Singapore' }, { type: 'Country', name: 'Singapore' }] },
   },
   {
     slug: 'hong-kong',
@@ -345,12 +345,12 @@ export const airports = [
     description: 'Lost something at Hong Kong International Airport? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Hong Kong Airport Lost & Found | HKG Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Hong Kong Airport (HKG)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/hong-kong',
+    canonical: 'https://www.parcelgoglobal.com/airports/hong-kong',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Wallets', 'Documents', 'Duty-free'],
     faqs: [
       { q: 'How do I recover a lost item from Hong Kong Airport?', a: 'Contact HKIA Lost & Found at +852 2181 8888. ParcelGo Global can collect and ship it worldwide — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/hong-kong#service', serviceName: 'Hong Kong Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Hong Kong' }, { type: 'Country', name: 'Hong Kong' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/hong-kong#service', serviceName: 'Hong Kong Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Hong Kong' }, { type: 'Country', name: 'Hong Kong' }] },
   },
   {
     slug: 'frankfurt',
@@ -366,12 +366,12 @@ export const airports = [
     description: 'Lost something at Frankfurt Airport? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Frankfurt Airport Lost & Found | FRA Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Frankfurt Airport (FRA)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/frankfurt',
+    canonical: 'https://www.parcelgoglobal.com/airports/frankfurt',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Documents', 'Wallets', 'Medicines'],
     faqs: [
       { q: 'How do I recover a lost item from Frankfurt Airport?', a: 'Contact Fraport Lost & Found at +49 69 690 0. ParcelGo Global can collect and ship it worldwide — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/frankfurt#service', serviceName: 'Frankfurt Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Frankfurt' }, { type: 'Country', name: 'Germany' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/frankfurt#service', serviceName: 'Frankfurt Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Frankfurt' }, { type: 'Country', name: 'Germany' }] },
   },
   {
     slug: 'amsterdam',
@@ -387,12 +387,12 @@ export const airports = [
     description: 'Lost something at Amsterdam Schiphol? ParcelGo Global retrieves your lost item and delivers it worldwide.',
     metaTitle: 'Amsterdam Schiphol Lost & Found | AMS Recovery & Delivery | ParcelGo Global',
     metaDesc: 'Lost an item at Amsterdam Airport Schiphol (AMS)? ParcelGo Global collects it and delivers it worldwide. 24/7 WhatsApp support.',
-    canonical: 'https://parcelgoglobal.com/airports/amsterdam',
+    canonical: 'https://www.parcelgoglobal.com/airports/amsterdam',
     commonItems: ['Passports', 'Electronics', 'Bags', 'Documents', 'Wallets', 'Travel accessories'],
     faqs: [
       { q: 'How do I recover a lost item from Amsterdam Schiphol?', a: 'Contact Schiphol Lost & Found at +31 900 0141. ParcelGo Global can collect and ship it worldwide — WhatsApp +91 89763 23555.' },
     ],
-    schema: { serviceId: 'https://parcelgoglobal.com/airports/amsterdam#service', serviceName: 'Amsterdam Schiphol Lost Item Recovery', areaServed: [{ type: 'City', name: 'Amsterdam' }, { type: 'Country', name: 'Netherlands' }] },
+    schema: { serviceId: 'https://www.parcelgoglobal.com/airports/amsterdam#service', serviceName: 'Amsterdam Schiphol Lost Item Recovery', areaServed: [{ type: 'City', name: 'Amsterdam' }, { type: 'Country', name: 'Netherlands' }] },
   },
 ]
 

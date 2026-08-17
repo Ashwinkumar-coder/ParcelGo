@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Urgent Document Delivery Service: Legal & Business Papers | ParcelGo Global",
   description: "Need to send urgent contracts, passports, transcripts, or corporate files? Learn how ParcelGo handles time-critical, secure document delivery.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/urgent-document-delivery-service' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/urgent-document-delivery-service' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/urgent-document-delivery-service' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/urgent-document-delivery-service' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Urgent Document Delivery: How to Get Legal Papers There Same Day",
-  url: 'https://parcelgoglobal.com/blog/urgent-document-delivery-service',
+  url: 'https://www.parcelgoglobal.com/blog/urgent-document-delivery-service',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogUrgentDocumentDeliveryPage() {

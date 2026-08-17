@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "What Happens to Lost Baggage in India? The Full Claim Process | ParcelGo Global",
   description: "Lost checked baggage at an Indian airport? Learn the airline claim rules, baggage tracking process, and your rights to compensation under DGCA rules.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/what-happens-lost-baggage-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/what-happens-lost-baggage-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/what-happens-lost-baggage-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/what-happens-lost-baggage-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "What Happens to Lost Baggage in India? The Full Claim Process Explained",
-  url: 'https://parcelgoglobal.com/blog/what-happens-lost-baggage-india',
+  url: 'https://www.parcelgoglobal.com/blog/what-happens-lost-baggage-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogLostBaggageIndiaPage() {

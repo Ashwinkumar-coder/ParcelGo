@@ -4,8 +4,8 @@ import FaqAccordion from '@/components/FaqAccordion'
 export const metadata: Metadata = {
   title: 'Delhi Airport Lost and Found: Complete Guide 2026 | ParcelGo Global',
   description: 'Lost something at Delhi Indira Gandhi International Airport (DEL/IGI)? Here\'s exactly how to report, recover, and get your item delivered anywhere — with ParcelGo Global.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide' },
 }
 
 const blogJsonLd = {
@@ -14,11 +14,11 @@ const blogJsonLd = {
     {
       '@type': 'BlogPosting',
       headline: 'Delhi Airport Lost and Found — Complete Guide 2026',
-      url: 'https://parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide',
+      url: 'https://www.parcelgoglobal.com/blog/delhi-airport-lost-and-found-guide',
       datePublished: '2026-04-01',
       dateModified: '2026-04-02',
       author: { '@type': 'Organization', name: 'ParcelGo Global' },
-      publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+      publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
       description: 'Step-by-step guide to recovering lost items from Delhi Indira Gandhi International Airport (IGI).',
     },
     {

@@ -4,17 +4,17 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'About ParcelGo Global | Airport Lost Item Recovery — Mumbai, India',
   description: "Learn about ParcelGo Global — India's specialist airport lost item recovery and international express delivery company, backed by 100 years of logistics expertise.",
-  alternates: { canonical: 'https://parcelgoglobal.com/about' },
-  openGraph: { url: 'https://parcelgoglobal.com/about' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/about' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/about' },
 }
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'About ParcelGo Global',
-  url: 'https://parcelgoglobal.com/about',
+  url: 'https://www.parcelgoglobal.com/about',
   description: "India's specialist airport lost item recovery and international express delivery company.",
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://parcelgoglobal.com/' },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://www.parcelgoglobal.com/' },
 }
 
 export default function AboutPage() {

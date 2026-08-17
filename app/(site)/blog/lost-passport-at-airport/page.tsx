@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Lost Your Passport at the Airport? Here's Exactly What to Do | ParcelGo Global",
   description: "Losing a passport at an airport is frightening — but it's recoverable. This guide covers the emergency steps, Indian consulate process, and how to fast-track your passport recovery.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/lost-passport-at-airport' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/lost-passport-at-airport' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/lost-passport-at-airport' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/lost-passport-at-airport' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Lost Your Passport at the Airport? Here's Exactly What to Do",
-  url: 'https://parcelgoglobal.com/blog/lost-passport-at-airport',
+  url: 'https://www.parcelgoglobal.com/blog/lost-passport-at-airport',
   datePublished: '2024-02-20',
   dateModified: '2026-04-02',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogLostPassportPage() {

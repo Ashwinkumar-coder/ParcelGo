@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Terms of Use | ParcelGo Global',
   description: 'Terms of Use for ParcelGo Global — read our terms and conditions.',
-  alternates: { canonical: 'https://parcelgoglobal.com/terms-of-use' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/terms-of-use' },
   robots: { index: false, follow: false },
 }
 

@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "How Courier Pricing Works in India & How to Avoid Overpaying | ParcelGo Global",
   description: "Demystifying domestic courier charges in India. Learn about volumetric weight calculations, zone pricing, fuel surcharges, and hidden fees.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/how-courier-pricing-works-india' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/how-courier-pricing-works-india' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/how-courier-pricing-works-india' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/how-courier-pricing-works-india' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "How Courier Pricing Actually Works in India (And How to Avoid Overpaying)",
-  url: 'https://parcelgoglobal.com/blog/how-courier-pricing-works-india',
+  url: 'https://www.parcelgoglobal.com/blog/how-courier-pricing-works-india',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogCourierPricingIndiaPage() {

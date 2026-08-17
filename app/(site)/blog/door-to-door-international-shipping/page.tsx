@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Door-to-Door International Shipping: Guide | ParcelGo Global",
   description: "Learn what door-to-door international shipping is, how customs clearances are managed, and how ParcelGo handles the entire shipping process.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/door-to-door-international-shipping' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/door-to-door-international-shipping' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/door-to-door-international-shipping' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/door-to-door-international-shipping' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Door-to-Door International Shipping: What It Actually Means",
-  url: 'https://parcelgoglobal.com/blog/door-to-door-international-shipping',
+  url: 'https://www.parcelgoglobal.com/blog/door-to-door-international-shipping',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogDoorToDoorInternationalShippingPage() {

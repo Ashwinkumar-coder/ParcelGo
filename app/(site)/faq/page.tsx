@@ -4,8 +4,8 @@ import FaqAccordion from '@/components/FaqAccordion'
 export const metadata: Metadata = {
   title: 'FAQ | Airport Lost & Found & Shipping Questions | ParcelGo Global',
   description: 'Answers to common questions about airport lost item recovery, international shipping, customs, tracking, and business accounts at ParcelGo Global.',
-  alternates: { canonical: 'https://parcelgoglobal.com/faq' },
-  openGraph: { url: 'https://parcelgoglobal.com/faq' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/faq' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/faq' },
 }
 
 const faqJsonLd = {

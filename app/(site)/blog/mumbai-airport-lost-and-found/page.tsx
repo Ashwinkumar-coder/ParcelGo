@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Mumbai Airport Lost & Found — Complete Recovery Guide 2024 | ParcelGo Global',
   description: 'Lost something at Chhatrapati Shivaji Maharaj International Airport? Terminal contacts, 90-day hold rules, and how ParcelGo recovers and delivers your item from BOM worldwide.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/mumbai-airport-lost-and-found' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/mumbai-airport-lost-and-found' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/mumbai-airport-lost-and-found' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/mumbai-airport-lost-and-found' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Mumbai Airport Lost & Found — Complete Recovery Guide 2024',
-  url: 'https://parcelgoglobal.com/blog/mumbai-airport-lost-and-found',
+  url: 'https://www.parcelgoglobal.com/blog/mumbai-airport-lost-and-found',
   datePublished: '2024-12-01',
   dateModified: '2026-04-02',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
   description: 'How to recover lost items from Chhatrapati Shivaji Maharaj International Airport (CSMIA) Mumbai.',
 }
 

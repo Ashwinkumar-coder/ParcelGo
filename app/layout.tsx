@@ -4,7 +4,7 @@ import WhatsAppFilterModal from '@/components/WhatsAppFilterModal'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://parcelgoglobal.com'),
+  metadataBase: new URL('https://www.parcelgoglobal.com'),
   title: {
     default: 'ParcelGo Global | Airport Lost & Found Recovery + International Express Delivery',
     template: '%s | ParcelGo Global',

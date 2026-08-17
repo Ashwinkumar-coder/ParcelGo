@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Hyderabad Airport Lost & Found — Complete Recovery Guide 2024 | ParcelGo Global',
   description: 'Left something at Rajiv Gandhi International Airport? RGIA contacts, 60-day hold rules, authorized collection process, and how ParcelGo delivers your item anywhere in the world.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/hyderabad-airport-lost-and-found' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/hyderabad-airport-lost-and-found' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/hyderabad-airport-lost-and-found' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/hyderabad-airport-lost-and-found' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Hyderabad Airport Lost & Found — Complete Recovery Guide 2024',
-  url: 'https://parcelgoglobal.com/blog/hyderabad-airport-lost-and-found',
+  url: 'https://www.parcelgoglobal.com/blog/hyderabad-airport-lost-and-found',
   datePublished: '2024-12-15',
   dateModified: '2026-04-02',
   author: { '@type': 'Person', name: 'Priya Sharma' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogHyderabadPage() {

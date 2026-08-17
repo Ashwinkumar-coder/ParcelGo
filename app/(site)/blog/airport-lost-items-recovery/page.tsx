@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Your Complete Guide to Recovering Lost Items from Indian Airports',
   description: 'Step-by-step guide on how to recover lost items from Indian airports including Mumbai, Delhi, Bangalore, Hyderabad. Learn what to do immediately, how long airports hold items, and how ParcelGo can help.',
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/airport-lost-items-recovery' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/airport-lost-items-recovery' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/airport-lost-items-recovery' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/airport-lost-items-recovery' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Your Complete Guide to Recovering Lost Items from Indian Airports',
-  url: 'https://parcelgoglobal.com/blog/airport-lost-items-recovery',
+  url: 'https://www.parcelgoglobal.com/blog/airport-lost-items-recovery',
   datePublished: '2026-01-07',
   dateModified: '2026-04-02',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
   description: 'A step-by-step guide on how to recover lost items from Indian airports including Mumbai, Delhi, Bangalore, Hyderabad, and more.',
 }
 

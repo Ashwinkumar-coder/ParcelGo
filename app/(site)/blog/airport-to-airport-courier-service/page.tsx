@@ -4,19 +4,19 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: "Airport-to-Airport Courier Service: What It Is & When You Need It | ParcelGo Global",
   description: "Learn how airport-to-airport cargo and courier shipping works, the transit timelines, customs rules, and when to choose it over standard door-to-door options.",
-  alternates: { canonical: 'https://parcelgoglobal.com/blog/airport-to-airport-courier-service' },
-  openGraph: { url: 'https://parcelgoglobal.com/blog/airport-to-airport-courier-service' },
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/airport-to-airport-courier-service' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/airport-to-airport-courier-service' },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Airport-to-Airport Courier Service: What It Is and When You Need It",
-  url: 'https://parcelgoglobal.com/blog/airport-to-airport-courier-service',
+  url: 'https://www.parcelgoglobal.com/blog/airport-to-airport-courier-service',
   datePublished: '2026-08-04',
   dateModified: '2026-08-04',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://parcelgoglobal.com/logo.svg' } },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
 
 export default function BlogAirportToAirportCourierPage() {
