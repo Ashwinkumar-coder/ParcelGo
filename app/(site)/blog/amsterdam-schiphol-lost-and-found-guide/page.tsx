@@ -1,0 +1,109 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Amsterdam Schiphol Lost & Found: How to Report, Contact & Collect Your Item | ParcelGo Global',
+  description: 'How lost and found actually works at Amsterdam Schiphol — reporting, the drop-off process, and how to get a recovered item shipped to you.',
+  alternates: { canonical: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide' },
+  openGraph: { url: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide' },
+}
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'Amsterdam Schiphol Lost & Found: How to Report, Contact & Collect Your Item',
+  url: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide',
+  datePublished: '2026-08-19',
+  dateModified: '2026-08-19',
+  author: { '@type': 'Person', name: 'ParcelGo Team' },
+  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+}
+
+export default function BlogSchipholPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+      <div className="hero-gradient pt-20">
+        <div className="container-lg py-16 text-white max-w-4xl mx-auto">
+          <div className="text-sm text-blue-300 mb-6">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link><span className="mx-2">›</span>
+            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+          </div>
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-xs font-bold px-3 py-1.5 rounded-full mb-6 text-blue-200">✈️ Amsterdam Schiphol Airport (AMS)</div>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Poppins'] mb-6 leading-tight">Amsterdam Schiphol Lost & Found: How to Report, Contact & Collect</h1>
+          <div className="flex items-center gap-4 text-sm text-blue-300 flex-wrap">
+            <span><i className="far fa-calendar mr-1" />August 19, 2026</span>
+            <span>·</span><span><i className="far fa-clock mr-1" />5 min read</span>
+            <span>·</span><span>By ParcelGo Team</span>
+          </div>
+        </div>
+      </div>
+      <main id="main-content">
+        <article className="section">
+          <div className="container-lg max-w-3xl mx-auto">
+            <p className="text-xl text-slate-600 leading-relaxed mb-8">
+              Schiphol operates differently from most major airports in one important way — it&apos;s largely a single connected terminal complex rather than several separated buildings, which actually simplifies the &quot;which terminal&quot; question that dominates lost and found searches at airports like Heathrow or Dubai. The harder question at Schiphol is usually the process itself: who to report to, and how collection or drop-off actually works.
+            </p>
+
+            <h2 className="text-2xl font-bold text-slate-900 font-['Poppins'] mt-10 mb-4">Where Lost Items Typically End Up</h2>
+            <div className="space-y-4 mb-8">
+              <p className="text-slate-600 leading-relaxed">
+                <strong>Items lost airside</strong> (past security, at a gate, or onboard) are generally first logged by the airline&apos;s ground staff, since airside areas are managed as part of each flight&apos;s ground handling process.
+              </p>
+              <p className="text-slate-600 leading-relaxed">
+                <strong>Items lost landside</strong> (check-in halls, arrivals, public retail and dining areas before security) are generally handled through Schiphol&apos;s own lost and found service, since these areas fall under general airport operations rather than a specific airline.
+              </p>
+            </div>
+
+            <h2 className="text-2xl font-bold text-slate-900 font-['Poppins'] mt-10 mb-4">What &quot;AMS Drop Off&quot; Usually Means</h2>
+            <p className="text-slate-600 leading-relaxed mb-6">
+              A common source of confusion is the drop-off process itself — if you&apos;ve found someone else&apos;s item at Schiphol, or you&apos;re trying to understand where a found item gets physically handed in, this refers to Schiphol&apos;s designated lost property drop-off point within the terminal, distinct from the reporting process for something you&apos;ve personally lost. If you&apos;re the one who lost an item, you don&apos;t need to visit a drop-off point yourself — you file a report and Schiphol staff manage retrieval and storage centrally.
+            </p>
+
+            <h2 className="text-2xl font-bold text-slate-900 font-['Poppins'] mt-10 mb-4">Reporting Process</h2>
+            <div className="space-y-3 mb-8">
+              {[
+                'Determine whether the item was lost airside or landside — this determines whether your first report goes to the airline or directly to Schiphol.',
+                'File your report as soon as possible through the appropriate channel, with as much detail as possible about the item, time, and location.',
+                'Retain your reference number — Schiphol&apos;s lost and found process, like most major airports, requires this for any status inquiry.',
+                'Check both English and Dutch-language resources if searching online, since Schiphol&apos;s official information is published in both languages.',
+              ].map((step, i) => (
+                <div key={i} className="flex gap-3 items-start">
+                  <span className="w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</span>
+                  <p className="text-slate-700 text-sm leading-relaxed">{step}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 mb-8">
+              <p className="text-slate-700 text-sm leading-relaxed mb-0">
+                For current contact numbers, email addresses, and office hours, always verify directly through Schiphol&apos;s official website, as these details are updated periodically.
+              </p>
+            </div>
+
+            <h2 className="text-2xl font-bold text-slate-900 font-['Poppins'] mt-10 mb-4">If You&apos;ve Already Left the Netherlands</h2>
+            <p className="text-slate-600 leading-relaxed mb-6">
+              Once an item is located at Schiphol, the realistic problem for most travelers is the same one we see at every major international hub: you&apos;re no longer in the country, and flying back for a forgotten item rarely makes sense.
+            </p>
+            <p className="text-slate-600 leading-relaxed mb-6">
+              ParcelGo&apos;s Airport Lost &amp; Found recovery service exists for exactly this situation. Once Schiphol has confirmed and released your item, we handle collection and ship it directly to your address anywhere in the world.
+            </p>
+
+            <div className="bg-gradient-to-br from-blue-700 to-slate-900 rounded-3xl p-8 text-white text-center mt-10">
+              <h3 className="text-2xl font-bold font-['Poppins'] mb-3">Recover Your Items from Amsterdam Schiphol</h3>
+              <p className="text-blue-200 mb-6">Reach out to us once your item has been found, and we&apos;ll take care of getting it to you.</p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/918976323555?text=I+lost+an+item+at+Schiphol+Airport+(AMS)" target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-base px-8 py-4 w-full sm:w-auto">
+                  <i className="fab fa-whatsapp text-xl mr-2" /> WhatsApp +91 89763 23555
+                </a>
+                <a href="mailto:corporate@parcelgoglobal.com?subject=Schiphol%20Airport%20Lost%20and%20Found%20Recovery" className="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-full border border-white/20 transition-all w-full sm:w-auto">
+                  Email Support
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+    </>
+  )
+}
