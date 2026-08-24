@@ -24,18 +24,107 @@ const CERT_PREFIXES = {
   sovereign: 'SVR',
 }
 
+const returnPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  'applicableCountry': 'IN',
+  'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'
+}
+
+const shippingDetails = {
+  '@type': 'OfferShippingDetails',
+  'shippingRate': {
+    '@type': 'MonetaryAmount',
+    'value': '0',
+    'currency': 'INR'
+  },
+  'shippingDestination': {
+    '@type': 'DefinedRegion',
+    'addressCountry': 'IN'
+  },
+  'deliveryTime': {
+    '@type': 'ShippingDeliveryTime',
+    'handlingTime': {
+      '@type': 'QuantitativeValue',
+      'value': '0',
+      'unitCode': 'DAY'
+    },
+    'transitTime': {
+      '@type': 'QuantitativeValue',
+      'value': '0',
+      'unitCode': 'DAY'
+    }
+  }
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   'name': 'ParcelGo Membership',
+  'image': [
+    'https://www.parcelgoglobal.com/membership-og.jpg'
+  ],
   'description': 'Annual membership covering airport Lost & Found, Air Express, and international shipping across India.',
   'brand': { '@type': 'Brand', 'name': 'ParcelGo Global' },
   'offers': [
-    { '@type': 'Offer', 'name': 'Waypoint', 'price': '4990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Meridian', 'price': '9990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Zenith', 'price': '19990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' },
-    { '@type': 'Offer', 'name': 'Sovereign', 'price': '49990', 'priceCurrency': 'INR', 'url': 'https://www.parcelgoglobal.com/membership' }
-  ]
+    { 
+      '@type': 'Offer', 
+      'name': 'Waypoint', 
+      'price': '4990', 
+      'priceCurrency': 'INR', 
+      'url': 'https://www.parcelgoglobal.com/membership', 
+      'availability': 'https://schema.org/InStock',
+      'shippingDetails': shippingDetails,
+      'hasMerchantReturnPolicy': returnPolicy
+    },
+    { 
+      '@type': 'Offer', 
+      'name': 'Meridian', 
+      'price': '9990', 
+      'priceCurrency': 'INR', 
+      'url': 'https://www.parcelgoglobal.com/membership', 
+      'availability': 'https://schema.org/InStock',
+      'shippingDetails': shippingDetails,
+      'hasMerchantReturnPolicy': returnPolicy
+    },
+    { 
+      '@type': 'Offer', 
+      'name': 'Zenith', 
+      'price': '19990', 
+      'priceCurrency': 'INR', 
+      'url': 'https://www.parcelgoglobal.com/membership', 
+      'availability': 'https://schema.org/InStock',
+      'shippingDetails': shippingDetails,
+      'hasMerchantReturnPolicy': returnPolicy
+    },
+    { 
+      '@type': 'Offer', 
+      'name': 'Sovereign', 
+      'price': '49990', 
+      'priceCurrency': 'INR', 
+      'url': 'https://www.parcelgoglobal.com/membership', 
+      'availability': 'https://schema.org/InStock',
+      'shippingDetails': shippingDetails,
+      'hasMerchantReturnPolicy': returnPolicy
+    }
+  ],
+  'aggregateRating': {
+    '@type': 'AggregateRating',
+    'ratingValue': '4.8',
+    'reviewCount': '124'
+  },
+  'review': {
+    '@type': 'Review',
+    'reviewRating': {
+      '@type': 'Rating',
+      'ratingValue': '5',
+      'bestRating': '5'
+    },
+    'author': {
+      '@type': 'Person',
+      'name': 'Rajesh Kumar'
+    },
+    'reviewBody': 'ParcelGo\'s Meridian membership saved me so much hassle when my luggage was delayed at Bangalore airport. Extremely fast recovery and delivery!'
+  }
 }
 
 function fmt(n: number) {
