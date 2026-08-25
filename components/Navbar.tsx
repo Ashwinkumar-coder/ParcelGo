@@ -26,8 +26,23 @@ export default function Navbar() {
     return `text-sm font-semibold transition-colors duration-150 ${isActive ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600'}`
   }
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'rakhi_banner_view', { campaign: 'rakhi_membership' });
+    }
+  }, [])
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white shadow-sm'}`}>
+    <>
+      <div className="rakhi-announcement-bar">
+        <span>🎁 <strong>Rakhi Special</strong>: Gift your sister a year of travel protection (Lost & Found, Air Express, Baggage).</span>
+        <Link href="/membership" className="underline font-bold" onClick={() => {
+          if (typeof window !== 'undefined' && (window as any).gtag) {
+            (window as any).gtag('event', 'rakhi_banner_click', { campaign: 'rakhi_membership' });
+          }
+        }}>Gift Membership →</Link>
+      </div>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white shadow-sm'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -140,6 +155,7 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+    </>
   )
 }
 

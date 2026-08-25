@@ -101,7 +101,7 @@ export default function HomePage() {
         <div className="container-lg relative z-10 py-20">
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full mb-8">
-              ✈️ Airport Lost & Found Recovery Service
+              🎁 Rakhi Special: <Link href="/membership" className="text-amber-300 hover:text-amber-200 underline ml-1 font-bold">Gift Travel Protection</Link>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-['Poppins'] leading-tight mb-4">
               Lost Something at the Airport?{' '}
@@ -291,6 +291,34 @@ export default function HomePage() {
                 <p className="text-blue-200 text-xs sm:text-sm">{l}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── RAKHI SPECIAL CTA ── */}
+      <section className="section bg-gradient-to-br from-[#5c0620] to-[#800e2d] relative overflow-hidden text-white py-16">
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full border border-white/5 -mr-16 -mt-16 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full border border-white/5 -ml-20 -mb-20 pointer-events-none" />
+        
+        <div className="container-lg relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full mb-4 border border-amber-500/30">
+              🎁 RAKHI SPECIAL
+            </div>
+            <h3 className="text-3xl sm:text-4xl font-bold font-['Poppins'] mb-4">
+              A Gift That Travels With Her
+            </h3>
+            <p className="text-rose-100 max-w-xl mx-auto mb-8 leading-relaxed text-sm sm:text-base">
+              Gift your sister a year of travel protection this Rakhi. A membership that covers her travel logistics — Lost &amp; Found recovery, Air Express delivery, door-to-door baggage collection — activations are instant.
+            </p>
+            <div className="flex justify-center gap-4 flex-wrap">
+              <Link
+                href="/membership?ref=rakhi_home"
+                className="btn-primary bg-[#e2cb8a] hover:bg-[#ffe082] text-slate-900 border-none px-8 py-4 font-bold text-sm sm:text-base transition-colors"
+              >
+                Gift a Rakhi Membership →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -10,6 +10,11 @@ export default function WhatsAppFilterModal() {
   useEffect(() => {
     // 1. Intercept standard <a> tag clicks
     const handleGlobalClick = (e: MouseEvent) => {
+      // Do not intercept any clicks on the membership page
+      if (typeof window !== 'undefined' && window.location.pathname.includes('/membership')) {
+        return
+      }
+
       let target = e.target as HTMLElement | null
       while (target && target.tagName !== 'A') {
         target = target.parentElement
@@ -18,8 +23,14 @@ export default function WhatsAppFilterModal() {
       if (target && target.tagName === 'A') {
         const href = target.getAttribute('href') || ''
         if (href.includes('wa.me') || href.includes('whatsapp.com')) {
-          // If it's a specific, pre-filled airport recovery click, don't intercept it
-          if (href.includes('text=I+lost+an+item') || href.includes('text=I+lost+something') || href.includes('text=I+need+urgent')) {
+          // If it's a specific, pre-filled airport recovery or Rakhi gift click, don't intercept it
+          if (
+            href.includes('text=I+lost+an+item') || 
+            href.includes('text=I+lost+something') || 
+            href.includes('text=I+need+urgent') ||
+            href.includes('gifting') ||
+            href.includes('Rakhi')
+          ) {
             return
           }
           // If it's a click to WhatsApp, intercept it
@@ -35,9 +46,20 @@ export default function WhatsAppFilterModal() {
     // 2. Intercept window.open calls (used by contact forms)
     const originalOpen = window.open
     window.open = function (url?: string | URL, target?: string, features?: string) {
+      // Do not intercept calls on the membership page
+      if (typeof window !== 'undefined' && window.location.pathname.includes('/membership')) {
+        return originalOpen.call(window, url, target, features)
+      }
+
       const urlStr = url ? url.toString() : ''
       if (urlStr.includes('wa.me') || urlStr.includes('whatsapp.com')) {
-        if (urlStr.includes('text=I+lost+an+item') || urlStr.includes('text=I+lost+something') || urlStr.includes('text=I+need+urgent')) {
+        if (
+          urlStr.includes('text=I+lost+an+item') || 
+          urlStr.includes('text=I+lost+something') || 
+          urlStr.includes('text=I+need+urgent') ||
+          urlStr.includes('gifting') ||
+          urlStr.includes('Rakhi')
+        ) {
           return originalOpen.call(window, url, target, features)
         }
         setWhatsappUrl(urlStr)
