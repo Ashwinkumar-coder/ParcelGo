@@ -168,20 +168,14 @@
   animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Rakhi announcement offsets to prevent navbar overlapping content */
+/* Rakhi announcement bar: push entire body down by bar height so fixed bar doesn't overlap content */
 body:has(.rakhi-announcement-bar) {
   padding-top: 38px;
-}
-body:has(.rakhi-announcement-bar) main > :first-child {
-  padding-top: calc(5rem + 38px) !important;
 }
 
 @media (max-width: 768px) {
   body:has(.rakhi-announcement-bar) {
     padding-top: 44px;
-  }
-  body:has(.rakhi-announcement-bar) main > :first-child {
-    padding-top: calc(5rem + 44px) !important;
   }
 }
 

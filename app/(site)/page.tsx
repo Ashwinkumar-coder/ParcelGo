@@ -68,7 +68,7 @@ const STATS = [
   { value: '17', label: 'Airports Covered' },
   { value: '50+', label: 'Countries Served' },
   { value: '24/7', label: 'WhatsApp Support' },
-  { value: '100yr', label: 'Logistics Expertise' },
+  { value: '95yr', label: 'Logistics Expertise' },
 ]
 
 const SERVICES = [

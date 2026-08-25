@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './membership.css'
 
 const RATES = {
@@ -139,6 +139,8 @@ export default function MembershipPage() {
   const [isRakhiGift, setIsRakhiGift] = useState<boolean>(false)
   const [recipientName, setRecipientName] = useState<string>('')
   const [validationError, setValidationError] = useState<string>('')
+  
+  const sisterNameInputRef = useRef<HTMLInputElement>(null)
 
   const logAnalyticsEvent = (eventName: string, eventParams?: any) => {
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -588,6 +590,7 @@ export default function MembershipPage() {
                   <div className="rakhi-input-field">
                     <label htmlFor="sisterName">Sister&apos;s Name</label>
                     <input
+                      ref={sisterNameInputRef}
                       id="sisterName"
                       type="text"
                       placeholder="Enter recipient's name"
@@ -595,7 +598,12 @@ export default function MembershipPage() {
                       onChange={(e) => {
                         setRecipientName(e.target.value)
                         setValidationError('')
-                        logAnalyticsEvent('rakhi_recipient_name_entered', { length: e.target.value.length })
+                      }}
+                      onBlur={() => {
+                        const trimmed = recipientName.trim()
+                        if (trimmed) {
+                          logAnalyticsEvent('rakhi_recipient_name_entered')
+                        }
                       }}
                     />
                     {validationError && (
@@ -650,12 +658,14 @@ export default function MembershipPage() {
                           e.preventDefault()
                           setValidationError("Please enter your sister's name.")
                           logAnalyticsEvent('rakhi_validation_failed', { reason: 'empty_name' })
+                          sisterNameInputRef.current?.focus()
                           return
                         }
                         if (trimmed.length > 25) {
                           e.preventDefault()
                           setValidationError("Name is too long. Please use 25 characters or less.")
                           logAnalyticsEvent('rakhi_validation_failed', { reason: 'name_too_long' })
+                          sisterNameInputRef.current?.focus()
                           return
                         }
                         setValidationError('')
@@ -691,6 +701,7 @@ export default function MembershipPage() {
                           e.preventDefault()
                           setValidationError("Please enter your sister's name.")
                           logAnalyticsEvent('rakhi_whatsapp_failed', { reason: 'empty_name' })
+                          sisterNameInputRef.current?.focus()
                           return
                         }
                         logAnalyticsEvent('rakhi_whatsapp_click', {
