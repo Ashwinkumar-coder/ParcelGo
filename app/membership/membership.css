@@ -37,10 +37,11 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
-img { display: block; max-width: 100%; }
-a { text-decoration: none; color: inherit; }
-button { cursor: pointer; font-family: var(--f-body); }
-input, select { font-family: var(--f-body); }
+}
+.membership-page-body img { display: block; max-width: 100%; }
+.membership-page-body a { text-decoration: none; color: inherit; }
+.membership-page-body button { cursor: pointer; font-family: var(--f-body); }
+.membership-page-body input, .membership-page-body select { font-family: var(--f-body); }
 
 /* ============================================================
    NAV
@@ -1006,7 +1007,7 @@ input:checked + .rakhi-slider:before {
 @media (max-width: 480px) {
   .wa-tooltip { display: none !important; }
 }
-}
+
 
 
 
