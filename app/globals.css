@@ -172,9 +172,16 @@
 body:has(.rakhi-announcement-bar) {
   padding-top: 38px;
 }
+body:has(.rakhi-announcement-bar) main > :first-child {
+  padding-top: calc(5rem + 38px) !important;
+}
+
 @media (max-width: 768px) {
   body:has(.rakhi-announcement-bar) {
     padding-top: 44px;
+  }
+  body:has(.rakhi-announcement-bar) main > :first-child {
+    padding-top: calc(5rem + 44px) !important;
   }
 }
 
