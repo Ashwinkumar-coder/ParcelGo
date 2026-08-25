@@ -183,7 +183,7 @@ export default function MembershipPage() {
   const sliderPct = ((members - 1) / 4) * 100
 
   return (
-    <>
+    <div className="membership-page-body">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -897,6 +897,6 @@ export default function MembershipPage() {
           </svg>
         </a>
       </div>
-    </>
+    </div>
   )
 }
