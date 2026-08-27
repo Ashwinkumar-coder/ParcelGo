@@ -39,6 +39,7 @@ const homeJsonLd = {
       '@type': 'LocalBusiness',
       name: 'ParcelGo Global',
       url: 'https://www.parcelgoglobal.com/',
+      image: 'https://www.parcelgoglobal.com/og-image.png',
       telephone: '+91-89763-23555',
       address: { '@type': 'PostalAddress', streetAddress: '26, Horniman Circle Chambers, SA Brelvi Road, Fort', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', postalCode: '400001', addressCountry: 'IN' },
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '21:00' },
