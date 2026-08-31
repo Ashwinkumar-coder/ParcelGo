@@ -199,6 +199,24 @@ export default function BlogDelhiGuidePage() {
                 </div>
               ))}
             </div>
+            <div className="my-10 bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-sm">
+              <h3 className="text-xl font-bold text-slate-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fab fa-youtube text-red-600 text-lg" /> Delhi Airport Recovery Case Study
+              </h3>
+              <p className="text-sm text-slate-600 mb-6">
+                Watch a customer&apos;s real story of how her laptop, iPad, and travel documents were left behind at Delhi Airport, recovered by our team, and delivered safely to her home in the United Kingdom:
+              </p>
+              <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md bg-slate-950">
+                <iframe
+                  className="absolute inset-0 w-full h-full border-0"
+                  src="https://www.youtube.com/embed/nI_uuwaEjqs?autoplay=0&rel=0"
+                  title="Delhi Airport to UK Recovery Story | ParcelGo Global"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+
             <div className="text-center my-8">
               <a href="https://wa.me/918976323555?text=I+lost+an+item+at+Delhi+IGI+airport+and+need+recovery+help" target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-base px-10 py-4">
                 <i className="fab fa-whatsapp text-xl" /> WhatsApp +91 89763 23555 — Free Inquiry

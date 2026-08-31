@@ -102,7 +102,7 @@ export default function HomePage() {
         <div className="container-lg relative z-10 py-20">
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full mb-8">
-              🎁 Rakhi Special: <Link href="/membership" className="text-amber-300 hover:text-amber-200 underline ml-1 font-bold">Gift Travel Protection</Link>
+              🛡️ Travel Assure: <Link href="/membership" className="text-amber-300 hover:text-amber-200 underline ml-1 font-bold">Get Year-Round Travel Protection</Link>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-['Poppins'] leading-tight mb-4">
               Lost Something at the Airport?{' '}
@@ -255,6 +255,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── YOUTUBE FEATURE VIDEO ── */}
+      <section className="section-gray border-t border-b border-slate-100">
+        <div className="container-lg">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-4">
+                <i className="fab fa-youtube text-red-600 text-sm" /> AS SEEN ON YOUTUBE
+              </div>
+              <h2 className="text-3xl font-bold text-slate-900 font-['Poppins'] leading-tight mb-6">
+                Lost Laptop & iPad Recovered from Delhi Airport to the UK
+              </h2>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                Watch the full story of how we recovered a traveler&apos;s laptop, iPad, and critical travel documents left behind at Delhi Airport, and delivered them safely right to her doorstep in the United Kingdom.
+              </p>
+              <div className="flex flex-col gap-4 text-sm text-slate-500 mb-8">
+                <div className="flex items-start gap-3">
+                  <i className="fas fa-check-circle text-green-500 mt-1" />
+                  <span><strong>Secure Custody:</strong> Official representation at the airport&apos;s Lost &amp; Found office.</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i className="fas fa-check-circle text-green-500 mt-1" />
+                  <span><strong>Global Shipping:</strong> Professional packaging &amp; express customs delivery to the UK.</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i className="fas fa-check-circle text-green-500 mt-1" />
+                  <span><strong>Zero Hassle:</strong> End-to-end management so the customer didn&apos;t have to travel back.</span>
+                </div>
+              </div>
+              <a 
+                href="https://wa.me/918976323555?text=I+saw+your+Delhi+Airport+video+and+need+help+recovering+my+item" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn-whatsapp text-sm inline-flex px-6 py-3"
+              >
+                <i className="fab fa-whatsapp" /> Recover My Lost Item
+              </a>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-slate-950 group">
+                <iframe
+                  className="absolute inset-0 w-full h-full border-0"
+                  src="https://www.youtube.com/embed/nI_uuwaEjqs?autoplay=0&rel=0"
+                  title="Delhi Airport Lost &amp; Found Recovery Story | ParcelGo Global"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── TESTIMONIALS ── */}
       <section className="section">
         <div className="container-lg">
@@ -296,28 +348,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── RAKHI SPECIAL CTA ── */}
-      <section className="section bg-gradient-to-br from-[#5c0620] to-[#800e2d] relative overflow-hidden text-white py-16">
+      {/* ── PREMIUM MEMBERSHIP CTA ── */}
+      <section className="section bg-gradient-to-br from-blue-900 to-slate-900 relative overflow-hidden text-white py-16">
         <div className="absolute top-0 right-0 w-64 h-64 rounded-full border border-white/5 -mr-16 -mt-16 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full border border-white/5 -ml-20 -mb-20 pointer-events-none" />
         
         <div className="container-lg relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full mb-4 border border-amber-500/30">
-              🎁 RAKHI SPECIAL
+              🛡️ TRAVEL ASSURE
             </div>
             <h3 className="text-3xl sm:text-4xl font-bold font-['Poppins'] mb-4">
-              A Gift That Travels With Her
+              A Gift That Travels With Them
             </h3>
-            <p className="text-rose-100 max-w-xl mx-auto mb-8 leading-relaxed text-sm sm:text-base">
-              Gift your sister a year of travel protection this Rakhi. A membership that covers her travel logistics — Lost &amp; Found recovery, Air Express delivery, door-to-door baggage collection — activations are instant.
+            <p className="text-blue-100 max-w-xl mx-auto mb-8 leading-relaxed text-sm sm:text-base">
+              Gift your loved ones a year of complete travel protection. A membership that covers all travel logistics — Lost &amp; Found recovery, Air Express delivery, door-to-door baggage collection — activations are instant.
             </p>
             <div className="flex justify-center gap-4 flex-wrap">
               <Link
-                href="/membership?ref=rakhi_home"
+                href="/membership?ref=home_cta"
                 className="btn-primary bg-[#e2cb8a] hover:bg-[#ffe082] text-slate-900 border-none px-8 py-4 font-bold text-sm sm:text-base transition-colors"
               >
-                Gift a Rakhi Membership →
+                Gift a Travel Membership →
               </Link>
             </div>
           </div>
