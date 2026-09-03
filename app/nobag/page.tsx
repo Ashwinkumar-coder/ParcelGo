@@ -166,7 +166,7 @@ export default function NobagPage() {
         vendor_name: flightNo + ' / ' + airline
       }
 
-      const caseRes = await fetch(`${apiBase}/tickets/`, {
+      const caseRes = await fetch(`${apiBase}/cases/embed`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(casePayload)
@@ -242,7 +242,7 @@ export default function NobagPage() {
             if (!verifyRes.ok) throw new Error(`Verification failed. Status: ${verifyRes.status}`)
             
             // Notify corporate desk fallback note
-            await fetch(`${apiBase}/tickets/${case_id}/notes`, {
+            await fetch(`${apiBase}/cases/${case_id}/notes`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
