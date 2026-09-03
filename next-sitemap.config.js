@@ -87,6 +87,7 @@ module.exports = {
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/door-to-door-international-shipping'),
     // Business / conversion pages
     await config.transform({ ...config, priority: 0.9, changefreq: 'weekly' }, '/membership'),
+    await config.transform({ ...config, priority: 0.9, changefreq: 'weekly' }, '/nobag'),
     await config.transform({ ...config, priority: 0.7, changefreq: 'monthly' }, '/about'),
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/services'),
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/contact'),
