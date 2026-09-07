@@ -487,7 +487,7 @@ export default function PhilosophyPage() {
   <div className="header-tag">Core philosophy</div>
 </header>
 
-<!-- HERO -->
+{/*  */}
 <section className="hero">
   <div className="wrap">
     <div>
@@ -515,7 +515,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 1. FROM MOVEMENT TO SOLUTIONS -->
+{/*  */}
 <section className="section">
   <div className="wrap">
     <h2>We don't sell transportation. We sell solutions.</h2>
@@ -555,7 +555,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 2. ONE BRAND, MULTIPLE NEEDS -->
+{/*  */}
 <section className="section section--dark">
   <div className="wrap">
     <h2>One logistics partner. Every journey.</h2>
@@ -600,7 +600,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 3. MAKE LOGISTICS ACCESSIBLE -->
+{/*  */}
 <section className="section">
   <div className="wrap">
     <h2>You shouldn't need to understand logistics to use logistics.</h2>
@@ -620,7 +620,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 4. TIME IS A DELIVERY PROMISE -->
+{/*  */}
 <section className="section section--dark">
   <div className="wrap">
     <h2>Speed, reliability, visibility, care.</h2>
@@ -646,7 +646,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 5. TRUST IS THE PRODUCT -->
+{/*  */}
 <section className="pullquote-section">
   <div className="wrap">
     <p className="pullquote">Once it's with ParcelGo, you don't have to worry about it.</p>
@@ -654,7 +654,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 6. LONG-TERM VISION -->
+{/*  */}
 <section className="section">
   <div className="wrap">
     <h2>Built to grow beyond courier.</h2>
@@ -670,7 +670,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- 7. THE LANGUAGE WE USE -->
+{/*  */}
 <section className="section">
   <div className="wrap">
     <h2>How we talk about it.</h2>
@@ -686,7 +686,7 @@ export default function PhilosophyPage() {
   </div>
 </section>
 
-<!-- CLOSING MANIFESTO -->
+{/*  */}
 <section className="manifesto">
   <div className="wrap">
     <p>At ParcelGo, we believe logistics should never stand between people, businesses and what they need. We simplify the complex, connect the disconnected and move what matters — quickly, reliably and responsibly.</p>
