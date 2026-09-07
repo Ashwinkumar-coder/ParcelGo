@@ -505,8 +505,8 @@ export default function PhilosophyPage() {
         <circle cx="420" cy="90" r="6" fill="#E7E2D4"/>
         <text x="40" y="266" className="node-label">Pickup</text>
         <text x="392" y="72" className="node-label">Delivered</text>
-        <circle r="5" fill="#1DB07A" id="travelling-dot" />
-          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" />
+        <circle r="5" fill="#1DB07A" id="travelling-dot">
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
             <mpath href="#route-path"/>
           </animateMotion>
         </circle>

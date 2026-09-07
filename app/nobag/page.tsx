@@ -166,7 +166,9 @@ export default function NobagPage() {
         delivery: {
           address: toAddr.trim(),
           pin_code: toPin.trim(),
-          country: 'India'
+          country: 'India',
+          recipient_name: nameStr,
+          recipient_phone: recipientPhone.trim()
         },
         pricing: {
           currency: 'INR',
