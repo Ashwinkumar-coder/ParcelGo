@@ -52,6 +52,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { href: '/about', label: 'About Us' },
+                { href: '/about/philosophy', label: 'Core Philosophy' },
                 { href: '/services', label: 'Services' },
                 { href: '/partner-with-us', label: 'Partner With Us' },
                 { href: '/faq', label: 'FAQ' },

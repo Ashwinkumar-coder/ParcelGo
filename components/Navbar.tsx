@@ -8,6 +8,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [lostFoundOpen, setLostFoundOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -19,6 +20,7 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false)
     setLostFoundOpen(false)
+    setAboutOpen(false)
   }, [pathname])
 
   const navLinkClass = (href: string) => {
@@ -39,7 +41,21 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-6">
             <Link href="/" className={navLinkClass('/')}>Home</Link>
-            <Link href="/about" className={navLinkClass('/about')}>About</Link>
+            
+            {/* About Dropdown */}
+            <div className="nav-dropdown relative">
+              <Link href="/about" className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors duration-150">
+                About
+                <i className="fas fa-chevron-down text-[10px] mt-0.5" />
+              </Link>
+              <div className="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3">
+                <div className="bg-white rounded-xl shadow-2xl border border-slate-100 p-2 w-48 flex flex-col gap-1">
+                  <Link href="/about" className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">About Us</Link>
+                  <Link href="/about/philosophy" className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Core Philosophy</Link>
+                </div>
+              </div>
+            </div>
+
             <Link href="/services" className={navLinkClass('/services')}>Services</Link>
 
             {/* Lost and Found Dropdown */}
@@ -99,7 +115,18 @@ export default function Navbar() {
         <div className="lg:hidden bg-white border-t border-slate-100 shadow-xl max-h-[80vh] overflow-y-auto">
           <div className="px-4 py-4 space-y-1">
             <MobileLink href="/" label="Home" pathname={pathname} />
-            <MobileLink href="/about" label="About" pathname={pathname} />
+            <div>
+              <button onClick={() => setAboutOpen(!aboutOpen)} className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">
+                About
+                <i className={`fas fa-chevron-down text-xs transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {aboutOpen && (
+                <div className="ml-4 mt-1 space-y-0.5">
+                  <MobileLink href="/about" label="About Us" pathname={pathname} />
+                  <MobileLink href="/about/philosophy" label="Core Philosophy" pathname={pathname} />
+                </div>
+              )}
+            </div>
             <MobileLink href="/services" label="Services" pathname={pathname} />
             <div>
               <button onClick={() => setLostFoundOpen(!lostFoundOpen)} className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">
