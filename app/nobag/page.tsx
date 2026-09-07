@@ -144,53 +144,47 @@ export default function NobagPage() {
     const rzpKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID as string
 
     try {
-      const casePayload = {
-        full_name: nameStr,
-        email: email.trim(),
-        contact_number: phone.trim(),
-        departure_airport: airport,
-        destination: 'India',
-        item_description: `Luggage Handoff / nobag: ${ordWeight}kg, ${pieces} pieces`,
-        pieces_count: pieces,
-        declared_value: String(totalWithGSTAndPlatform),
-        currency: 'INR',
-        delivery_address: toAddr.trim(),
-        pin_code: toPin.trim(),
-        shipment_type: ordMode === 'air' ? 'air_express' : 'surface',
-        weight: ordWeight,
-        weight_unit: 'kg',
-        dimension_unit: 'cm',
-        length: '',
-        width: '',
-        height: '',
-        vendor_name: flightNo + ' / ' + airline
-      }
-
-      const caseRes = await fetch(`${apiBase}/cases/embed`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(casePayload)
-      })
-
-      if (!caseRes.ok) throw new Error(`Failed to create case. Status: ${caseRes.status}`)
-      const { case_id } = await caseRes.json()
-
-      setSpinnerText('Initiating secure gateway connection...')
-
+      const nbApiBase = 'https://nbapi.parcelgoglobal.com'
       const orderPayload = {
-        amount: totalWithGSTAndPlatform * 100, // Razorpay works in paise
-        currency: 'INR',
-        case_id: case_id
+        customer: {
+          full_name: nameStr,
+          email: email.trim(),
+          contact_number: phone.trim()
+        },
+        flight_details: {
+          arrival_airport: airport,
+          airline: airline,
+          flight_number: flightNo,
+          arrival_date: pickupDate,
+          expected_arrival_time: pickupTime
+        },
+        shipment_details: {
+          mode: ordMode === 'air' ? 'air_express' : 'surface',
+          weight_kg: ordWeight,
+          pieces_count: pieces
+        },
+        delivery: {
+          address: toAddr.trim(),
+          pin_code: toPin.trim(),
+          country: 'India'
+        },
+        pricing: {
+          currency: 'INR',
+          base_fare: totalFare,
+          gst_amount: Math.round(totalFare * 0.18),
+          platform_fee: Math.round(totalFare * 0.04),
+          total_amount: totalWithGSTAndPlatform
+        }
       }
 
-      const orderRes = await fetch(`${apiBase}/payments/create-order`, {
+      const orderRes = await fetch(`${nbApiBase}/api/v1/nobag/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderPayload)
       })
 
-      if (!orderRes.ok) throw new Error(`Failed to initiate payment order. Status: ${orderRes.status}`)
-      const { id: orderId } = await orderRes.json()
+      if (!orderRes.ok) throw new Error(`Failed to create order. Status: ${orderRes.status}`)
+      const { order_id, razorpay_order_id } = await orderRes.json()
 
       setIsSubmitting(false)
 
@@ -201,7 +195,7 @@ export default function NobagPage() {
         name: 'ParcelGo Global',
         description: `Carry no Baggage Forwarding — ${airport}`,
         image: 'https://www.parcelgoglobal.com/assets/logo-razorpay.png',
-        order_id: orderId,
+        order_id: razorpay_order_id,
         prefill: {
           name: nameStr,
           email: email.trim(),
@@ -209,7 +203,7 @@ export default function NobagPage() {
         },
         notes: {
           internal_ref: internalRef,
-          case_id: String(case_id),
+          case_id: String(order_id),
           origin_airport: airport,
           dest_zip: toPin,
           shipment_type: ordMode,
@@ -228,21 +222,21 @@ export default function NobagPage() {
           setIsSubmitting(true)
           setSpinnerText('Verifying secure payment...')
           try {
-            const verifyRes = await fetch(`${apiBase}/payments/verify`, {
+            const verifyRes = await fetch(`${nbApiBase}/api/v1/nobag/verify-payment`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                order_id: String(order_id),
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                case_id: case_id
+                razorpay_signature: response.razorpay_signature
               })
             })
 
             if (!verifyRes.ok) throw new Error(`Verification failed. Status: ${verifyRes.status}`)
             
             // Notify corporate desk fallback note
-            await fetch(`${apiBase}/cases/${case_id}/notes`, {
+            await fetch(`${apiBase}/cases/${order_id}/notes`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
