@@ -93,6 +93,7 @@ module.exports = {
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/blog/mumbai-airport-terminal-2-lost-and-found'),
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/blog/paris-cdg-airport-lost-and-found-guide'),
     await config.transform({ ...config, priority: 0.75, changefreq: 'monthly' }, '/blog/unclaimed-airport-lost-and-found-auction-process'),
+    await config.transform({ ...config, priority: 0.8, changefreq: 'weekly' }, '/nobag/send-luggage-usa-to-india'),
     // Business / conversion pages
     await config.transform({ ...config, priority: 0.9, changefreq: 'weekly' }, '/membership'),
     await config.transform({ ...config, priority: 0.9, changefreq: 'weekly' }, '/nobag'),
