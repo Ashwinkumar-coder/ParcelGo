@@ -13,7 +13,7 @@ const NO_BAG_RATES = {
     { max: 46, price: 22200 }
   ]
 };
-const USD_PROXY_INR = 85;
+const USD_PROXY_INR = 97;
 
 export default function RazorpayBookingForm() {
   const [currency, setCurrency] = useState<'USD' | 'INR'>('USD');
