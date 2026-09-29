@@ -45,12 +45,14 @@ const shippingDetails = {
     '@type': 'ShippingDeliveryTime',
     'handlingTime': {
       '@type': 'QuantitativeValue',
-      'value': '0',
+      'minValue': '0',
+      'maxValue': '1',
       'unitCode': 'DAY'
     },
     'transitTime': {
       '@type': 'QuantitativeValue',
-      'value': '0',
+      'minValue': '1',
+      'maxValue': '5',
       'unitCode': 'DAY'
     }
   }

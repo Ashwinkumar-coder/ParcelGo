@@ -1156,4 +1156,14 @@ export const airports = [
     ],
     schema: { serviceId: 'https://www.parcelgoglobal.com/airports/copenhagen#service', serviceName: 'Copenhagen Airport Lost Item Recovery', areaServed: [{ type: 'City', name: 'Copenhagen' }, { type: 'Country', name: 'Denmark' }] },
   }
-]
+];
+
+export const indianAirports = airports.filter(a => a.region === 'india')
+export const internationalAirports = airports.filter(a => a.region === 'international')
+
+export const getAirportBySlug = (slug: string) => airports.find(a => a.slug === slug)
+
+export const WHATSAPP_NUMBER = '918976323555'
+export const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`
+export const whatsappLink = (msg = 'Hello, I need help with a lost item or shipment') =>
+  `${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+razorpay
+python-dotenv
+httpx
+pydantic
+sqlalchemy
+aiomysql
+databases
+pymysql

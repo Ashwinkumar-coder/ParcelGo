@@ -64,7 +64,7 @@ let content = fs.readFileSync(filePath, 'utf8');
 
 const insertionPoint = content.lastIndexOf(']');
 if (insertionPoint !== -1) {
-    content = content.slice(0, insertionPoint) + addedString + '\n]';
+    content = content.slice(0, insertionPoint) + addedString + '\n];\n\nexport const indianAirports = airports.filter(a => a.region === \'india\')\nexport const internationalAirports = airports.filter(a => a.region === \'international\')\n\nexport const getAirportBySlug = (slug: string) => airports.find(a => a.slug === slug)\n\nexport const WHATSAPP_NUMBER = \'918976323555\'\nexport const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`\nexport const whatsappLink = (msg = \'Hello, I need help with a lost item or shipment\') =>\n  `${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`\n';
     fs.writeFileSync(filePath, content, 'utf8');
     console.log(`Successfully added ${activeBatch.length} airports for this week's drip-feed!`);
 } else {

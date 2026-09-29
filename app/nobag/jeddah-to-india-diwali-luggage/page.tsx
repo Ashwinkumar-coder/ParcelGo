@@ -1,22 +1,23 @@
 import type { Metadata } from 'next'
+import RazorpayBookingForm from '@/components/RazorpayBookingForm';
 
 export const metadata: Metadata = {
-  title: 'Jeddah to India for Diwali: Extra Luggage & Gift Guide | NoBag',
-  description: 'Flying from Jeddah to India for Diwali? Plan gifts, clothes and extra luggage before King Abdulaziz International Airport (JED). Explore NoBag by ParcelGo Global for eligible belongings.',
+  title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
+  description: "Flying home from the Gulf? Don't pay heavy airline excess baggage fees. Safely send gifts, shopping & extra luggage separately with door delivery pan-India.",
   alternates: {
     canonical: 'https://www.parcelgoglobal.com/nobag/jeddah-to-india-diwali-luggage/',
   },
   openGraph: {
-    title: 'Jeddah to India for Diwali: Extra Luggage & Gift Guide | NoBag',
-    description: "A practical Jeddah-to-India luggage planning guide for Diwali travellers. Separate eligible gifts and belongings before King Abdulaziz International Airport (JED) check-in.",
+    title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
+    description: "Flying home from the Gulf? Don't pay heavy airline excess baggage fees. Safely send gifts, shopping & extra luggage separately with door delivery pan-India.",
     url: 'https://www.parcelgoglobal.com/nobag/jeddah-to-india-diwali-luggage/',
     type: 'website',
     siteName: 'ParcelGo Global',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jeddah to India for Diwali: Extra Luggage & Gift Guide | NoBag',
-    description: "Flying Jeddah to India for Diwali? Plan your luggage before departure.",
+    title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
+    description: "Flying home from the Gulf? Don't pay heavy airline excess baggage fees. Safely send gifts, shopping & extra luggage separately with door delivery pan-India.",
   },
   robots: {
     index: true,
@@ -148,6 +149,19 @@ footer{background:#061632;color:#b9c7db;padding:50px 0 28px;margin-top:82px}.foo
 </div>
 </div></section>
 
+
+` }} />
+      <section id="book" style={{ padding: '60px 0', background: '#f4f7fb' }}>
+  <div className="wrap">
+    <div className="head" style={{ maxWidth: '850px', marginBottom: '40px' }}>
+      <div className="kicker" style={{ color: '#0e4fa8', marginBottom: '10px', fontSize: '12px', fontWeight: 900, letterSpacing: '.15em', textTransform: 'uppercase' }}>BOOK YOUR SHIPMENT</div>
+      <h2 style={{ color: '#071d49', fontSize: 'clamp(31px,4vw,48px)', lineHeight: 1.12, letterSpacing: '-.035em', margin: '0 0 16px' }}>Ready to travel lighter?</h2>
+      <p className="lead" style={{ fontSize: '19px', color: '#475467', margin: 0 }}>Tell us about your journey and the baggage you want to send. Choose between USD and INR to complete your booking.</p>
+    </div>
+    <RazorpayBookingForm />
+  </div>
+</section>
+      <div dangerouslySetInnerHTML={{ __html: `
 <section id="faq"><div class="wrap faq">
 <div class="head"><div class="kicker">Jeddah → India FAQs</div><h2>Questions before your Diwali flight.</h2></div>
 <details open><summary>Can I use NoBag when flying from Jeddah to India?</summary><p>Enter your actual Jeddah-area origin and India destination on the NoBag booking page to check current serviceability and the applicable service.</p></details>
