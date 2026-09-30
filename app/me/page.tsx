@@ -103,7 +103,7 @@ footer a{color:#fff}
         
 <header>
 <div class="container nav">
-<img src="assets/parcelgo-logo.png" class="logo-img" alt="ParcelGo Global">
+<img src="/logo.svg" class="logo-img" alt="ParcelGo Global">
 <nav>
 <a href="#why">WHY PARCELGO</a><a href="#gcc">GCC</a><a href="#how">HOW IT WORKS</a><a href="#book">BOOK</a>
 </nav>
@@ -320,7 +320,7 @@ footer a{color:#fff}
 
 <footer>
 <div class="container">
-<img src="assets/parcelgo-logo.png" class="logo-img" alt="ParcelGo Global">
+<img src="/logo.svg" class="logo-img" alt="ParcelGo Global">
 <p><strong>ParcelGo GCC · India-bound Travel Logistics</strong></p>
 <p>Travel lighter. Send what you don't need to carry.</p>
 <p class="small">GCC refers to Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the United Arab Emirates. Service availability, pricing, eligibility, documentation, taxes, customs requirements and delivery timelines are subject to the applicable ParcelGo service terms and the live booking system.</p>
