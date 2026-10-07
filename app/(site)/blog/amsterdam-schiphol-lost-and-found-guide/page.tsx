@@ -75,9 +75,21 @@ export default function BlogSchipholPage() {
               ))}
             </div>
 
-            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 mb-8">
-              <p className="text-slate-700 text-sm leading-relaxed mb-0">
-                For current contact numbers, email addresses, and office hours, always verify directly through Schiphol&apos;s official website, as these details are updated periodically.
+            <h2 className="text-2xl font-bold text-slate-900 font-['Poppins'] mt-10 mb-4">Official Contact Information & Links</h2>
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 mb-8 space-y-4">
+              <p className="text-slate-700 text-sm leading-relaxed">
+                <strong>Online Form (Recommended):</strong> The most efficient way to track your item is to fill out the <a href="https://www.schiphol.nl/en/at-schiphol/services/lost-found-objects" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-semibold hover:underline">official Schiphol Lost &amp; Found Form</a>.
+              </p>
+              <div className="text-slate-700 text-sm leading-relaxed">
+                <strong>Phone Numbers:</strong>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                  <li>From abroad: <strong>+31 20 7940800</strong></li>
+                  <li>Within the Netherlands: <strong>0900 0141</strong></li>
+                  <li>For Lost Passports/ID Cards: <strong>+31 (0)88 958 18 14</strong></li>
+                </ul>
+              </div>
+              <p className="text-slate-700 text-sm leading-relaxed">
+                <strong>Physical Locations:</strong> If you are still at the airport, Schiphol has designated Lost &amp; Found desks, such as the one located at <strong>Kelderplein (between Arrivals 1 and 2)</strong>.
               </p>
             </div>
 
