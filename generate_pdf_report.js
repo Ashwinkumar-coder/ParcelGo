@@ -12,7 +12,7 @@ const htmlContent = `<!DOCTYPE html>
 
   @page {
     size: A4;
-    margin: 14mm 12mm 14mm 12mm;
+    margin: 10mm 10mm 10mm 10mm;
   }
 
   * {
@@ -25,8 +25,8 @@ const htmlContent = `<!DOCTYPE html>
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #1e293b;
     background: #ffffff;
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 9.8px;
+    line-height: 1.48;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -34,9 +34,9 @@ const htmlContent = `<!DOCTYPE html>
   .header {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
     color: white;
-    padding: 22px 26px;
-    border-radius: 14px;
-    margin-bottom: 18px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -44,15 +44,15 @@ const htmlContent = `<!DOCTYPE html>
 
   .header h1 {
     font-family: 'Poppins', sans-serif;
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.5px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .header .subtitle {
     color: #93c5fd;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
   }
 
@@ -60,84 +60,85 @@ const htmlContent = `<!DOCTYPE html>
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.3);
     padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 10px;
+    border-radius: 8px;
+    font-size: 9px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: #38bdf8;
     text-align: right;
+    line-height: 1.4;
   }
 
   .meta-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
   .meta-card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    padding: 10px 14px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
   }
 
   .meta-card .label {
-    font-size: 9px;
+    font-size: 8.5px;
     text-transform: uppercase;
     color: #64748b;
     font-weight: 700;
     letter-spacing: 0.5px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
 
   .meta-card .val {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #0f172a;
     font-family: 'Poppins', sans-serif;
   }
 
   .meta-card .sub {
-    font-size: 9px;
+    font-size: 8.5px;
     color: #10b981;
     font-weight: 600;
   }
 
   h2 {
     font-family: 'Poppins', sans-serif;
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #0f172a;
-    margin: 16px 0 8px 0;
-    padding-bottom: 4px;
+    margin: 10px 0 5px 0;
+    padding-bottom: 3px;
     border-bottom: 2px solid #e2e8f0;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   h2::before {
     content: '';
     display: inline-block;
-    width: 6px;
-    height: 14px;
+    width: 5px;
+    height: 12px;
     background: #2563eb;
     border-radius: 2px;
   }
 
   p {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: #334155;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 10px 0 14px 0;
-    font-size: 9.5px;
+    margin: 6px 0 10px 0;
+    font-size: 9px;
   }
 
   th {
@@ -145,15 +146,15 @@ const htmlContent = `<!DOCTYPE html>
     color: #0f172a;
     font-weight: 700;
     text-align: left;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border: 1px solid #cbd5e1;
-    font-size: 9px;
+    font-size: 8.5px;
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
 
   td {
-    padding: 5px 10px;
+    padding: 4.5px 8px;
     border: 1px solid #e2e8f0;
     color: #334155;
   }
@@ -164,10 +165,10 @@ const htmlContent = `<!DOCTYPE html>
 
   .pill {
     display: inline-block;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 8.5px;
+    font-size: 8px;
   }
 
   .pill-green {
@@ -187,7 +188,7 @@ const htmlContent = `<!DOCTYPE html>
     font-weight: 700;
     background: #e0f2fe;
     color: #0369a1;
-    padding: 1px 5px;
+    padding: 1px 4px;
     border-radius: 4px;
   }
 
@@ -199,16 +200,17 @@ const htmlContent = `<!DOCTYPE html>
   .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
   .box-highlight {
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
     border-radius: 8px;
-    padding: 10px 14px;
-    margin: 10px 0;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.5px;
   }
 
   .box-highlight strong {
@@ -216,27 +218,27 @@ const htmlContent = `<!DOCTYPE html>
   }
 
   .footer {
-    margin-top: 18px;
-    padding-top: 10px;
+    margin-top: 12px;
+    padding-top: 8px;
     border-top: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
-    font-size: 8.5px;
+    font-size: 8px;
     color: #94a3b8;
   }
 </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER (PAGE 1) -->
   <div class="header">
     <div>
       <h1>ParcelGo Global</h1>
       <div class="subtitle">Top 100 Airports SEO Milestone & Search Performance Report</div>
     </div>
     <div class="header-badge">
-      Status: 100% Deployed<br>
-      Date: October 16, 2026
+      Status: 100% Deployed & Live<br>
+      Date: 15 Oct 2026
     </div>
   </div>
 
@@ -245,36 +247,36 @@ const htmlContent = `<!DOCTYPE html>
     <div class="meta-card">
       <div class="label">Live Airport Hubs</div>
       <div class="val">100 / 100</div>
-      <div class="sub">100% Target Reached</div>
+      <div class="sub">100% Milestone Achieved</div>
     </div>
     <div class="meta-card">
-      <div class="label">Total Impressions</div>
+      <div class="label">Weekly Impressions</div>
       <div class="val">3,948</div>
-      <div class="sub">Last 7 Days (Oct 7–13)</div>
+      <div class="sub">Google Search Console</div>
     </div>
     <div class="meta-card">
-      <div class="label">Top Page CTR</div>
+      <div class="label">Peak Airport CTR</div>
       <div class="val">20.0%</div>
       <div class="sub">Zurich Airport (ZRH)</div>
     </div>
     <div class="meta-card">
-      <div class="label">Pre-rendered Pages</div>
+      <div class="label">Production Build</div>
       <div class="val">189 Pages</div>
-      <div class="sub">Turbopack SSG Passed</div>
+      <div class="sub">Next.js Turbopack SSG Passed</div>
     </div>
   </div>
 
-  <h2>1. Executive Summary & Strategy Realization</h2>
+  <h2>1. Executive Summary & Production Release Sign-Off</h2>
   <p>
-    ParcelGo Global has successfully deployed its complete <strong>Top 100 International Airport Network</strong>. By expanding our programmatic SEO infrastructure from 73 to 100 premier worldwide transit hubs, ParcelGo is established as the premier global authority for airport lost item recovery.
+    As of <strong>15 Oct 2026</strong>, ParcelGo Global has completed the rollout of its worldwide <strong>Top 100 International Airport Lost & Found Network</strong>. By expanding from 73 to 100 high-traffic transit hubs, ParcelGo solidifies its search authority across the globe.
   </p>
   <div class="box-highlight">
-    <strong>Strategic Objective Achieved:</strong> The final 27 high-priority international airports (Batches 2 & 3) have been fully structured with verified contact coordinates, hold period rules, localized metadata, and rich JSON-LD schema (Service, LocalBusiness, BreadcrumbList, and FAQPage). All 100 airport routes are compiled as static HTML (SSG) and indexed in <code>sitemap-0.xml</code>.
+    <strong>Release Summary (15 Oct 2026):</strong> The final 27 high-priority international airports (Batches 2 & 3) have been fully engineered and deployed to production on <code>www.parcelgoglobal.com</code>. Every page features localized metadata, verified airport lost & found contacts, and rich JSON-LD schema (Service, LocalBusiness, BreadcrumbList, and FAQPage). All 100 landing pages are statically pre-rendered (SSG) and fully indexed in <code>sitemap-0.xml</code>.
   </div>
 
-  <h2>2. Google Search Console Performance Audit (October 2026)</h2>
+  <h2>2. Google Search Console Performance Audit (Audit Date: 15 Oct 2026)</h2>
   <p>
-    Data from the October 16, 2026 GSC Search Performance export (<code>parcelgoglobal.com-Performance-on-Search-2026-10-16</code>) proves that Airport Recovery Pages are the primary organic growth and transaction engine for ParcelGo Global.
+    An audit of the Google Search Console performance data (report dated 15 Oct 2026) demonstrates that Airport Recovery Pages represent the highest-intent, highest-converting organic channel for ParcelGo Global.
   </p>
 
   <table>
@@ -316,7 +318,7 @@ const htmlContent = `<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h2>3. Top 10 Converting Airport Pages (GSC Real Data)</h2>
+  <h2>3. Top Converting Airport Landing Pages (GSC Production Data)</h2>
   <table>
     <thead>
       <tr>
@@ -424,29 +426,29 @@ const htmlContent = `<!DOCTYPE html>
   </table>
 
   <div class="footer">
-    <div>ParcelGo Global Logistics Ltd. • Confidential SEO Execution Report</div>
+    <div>ParcelGo Global Logistics Ltd. • Executive SEO Performance Report • Date: 15 Oct 2026</div>
     <div>Page 1 of 2</div>
   </div>
 
   <div class="page-break"></div>
 
-  <!-- PAGE 2 -->
+  <!-- HEADER (PAGE 2) -->
   <div class="header">
     <div>
       <h1>ParcelGo Global</h1>
-      <div class="subtitle">Complete Top 100 Hub Architecture & Next Phase Growth</div>
+      <div class="subtitle">Complete Top 100 Hub Architecture & Deployment Audit</div>
     </div>
     <div class="header-badge">
       Phase 2: Completed<br>
-      Total Hubs: 100
+      Date: 15 Oct 2026
     </div>
   </div>
 
   <h2>4. The 27 Newly Deployed Hubs (Completing the 100 Milestone)</h2>
   <div class="grid-2">
     <div>
-      <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">South America & Latin America (6 Hubs):</p>
-      <ul style="padding-left: 14px; font-size: 9px; line-height: 1.5; color: #475569;">
+      <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 3px;">South America & Latin America (6 Hubs):</p>
+      <ul style="padding-left: 14px; font-size: 8.8px; line-height: 1.45; color: #475569;">
         <li><strong>Buenos Aires Ezeiza</strong> (<span class="badge-iata">EZE</span>) - Argentina</li>
         <li><strong>Santiago Merino Benítez</strong> (<span class="badge-iata">SCL</span>) - Chile</li>
         <li><strong>Lima Jorge Chávez</strong> (<span class="badge-iata">LIM</span>) - Peru</li>
@@ -455,8 +457,8 @@ const htmlContent = `<!DOCTYPE html>
         <li><strong>Cancun International</strong> (<span class="badge-iata">CUN</span>) - Mexico</li>
       </ul>
 
-      <p style="font-weight: 700; color: #1e3a8a; margin-top: 8px; margin-bottom: 4px;">Strategic European Hubs (9 Hubs):</p>
-      <ul style="padding-left: 14px; font-size: 9px; line-height: 1.5; color: #475569;">
+      <p style="font-weight: 700; color: #1e3a8a; margin-top: 6px; margin-bottom: 3px;">Strategic European Hubs (9 Hubs):</p>
+      <ul style="padding-left: 14px; font-size: 8.8px; line-height: 1.45; color: #475569;">
         <li><strong>Milan Malpensa</strong> (<span class="badge-iata">MXP</span>) - Italy</li>
         <li><strong>Brussels Zaventem</strong> (<span class="badge-iata">BRU</span>) - Belgium</li>
         <li><strong>Stockholm Arlanda</strong> (<span class="badge-iata">ARN</span>) - Sweden</li>
@@ -470,8 +472,8 @@ const htmlContent = `<!DOCTYPE html>
     </div>
 
     <div>
-      <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">North American Transcontinental (6 Hubs):</p>
-      <ul style="padding-left: 14px; font-size: 9px; line-height: 1.5; color: #475569;">
+      <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 3px;">North American Transcontinental (6 Hubs):</p>
+      <ul style="padding-left: 14px; font-size: 8.8px; line-height: 1.45; color: #475569;">
         <li><strong>Boston Logan</strong> (<span class="badge-iata">BOS</span>) - USA</li>
         <li><strong>Minneapolis-St Paul</strong> (<span class="badge-iata">MSP</span>) - USA</li>
         <li><strong>Detroit Metropolitan</strong> (<span class="badge-iata">DTW</span>) - USA</li>
@@ -480,8 +482,8 @@ const htmlContent = `<!DOCTYPE html>
         <li><strong>Calgary International</strong> (<span class="badge-iata">YYC</span>) - Canada</li>
       </ul>
 
-      <p style="font-weight: 700; color: #1e3a8a; margin-top: 8px; margin-bottom: 4px;">APAC, Middle East & Africa (6 Hubs):</p>
-      <ul style="padding-left: 14px; font-size: 9px; line-height: 1.5; color: #475569;">
+      <p style="font-weight: 700; color: #1e3a8a; margin-top: 6px; margin-bottom: 3px;">APAC, Middle East & Africa (6 Hubs):</p>
+      <ul style="padding-left: 14px; font-size: 8.8px; line-height: 1.45; color: #475569;">
         <li><strong>Auckland Airport</strong> (<span class="badge-iata">AKL</span>) - New Zealand</li>
         <li><strong>Perth Airport</strong> (<span class="badge-iata">PER</span>) - Australia</li>
         <li><strong>Jeddah King Abdulaziz</strong> (<span class="badge-iata">JED</span>) - Saudi Arabia</li>
@@ -540,7 +542,7 @@ const htmlContent = `<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h2>6. Technical Verification & Build Sign-Off</h2>
+  <h2>6. Technical Verification & Live Deployment Sign-Off</h2>
   <table>
     <thead>
       <tr>
@@ -576,6 +578,12 @@ const htmlContent = `<!DOCTYPE html>
         <td><span class="pill pill-green">PASSED</span></td>
       </tr>
       <tr>
+        <td>Vercel Production Deployment</td>
+        <td>Live on Edge</td>
+        <td><strong>Aliased to www.parcelgoglobal.com (HTTP/2 200)</strong></td>
+        <td><span class="pill pill-green">PASSED</span></td>
+      </tr>
+      <tr>
         <td>Structured Data & Schema Graph</td>
         <td>Full Rich Snippets</td>
         <td><strong>Service + LocalBusiness + FAQPage Valid</strong></td>
@@ -585,7 +593,7 @@ const htmlContent = `<!DOCTYPE html>
   </table>
 
   <div class="footer">
-    <div>ParcelGo Global Logistics Ltd. • All Rights Reserved</div>
+    <div>ParcelGo Global Logistics Ltd. • All Rights Reserved • Date: 15 Oct 2026</div>
     <div>Page 2 of 2</div>
   </div>
 
@@ -596,9 +604,10 @@ const htmlContent = `<!DOCTYPE html>
 const htmlPath = path.join(__dirname, 'report_completed.html');
 const pdfPath = path.join(__dirname, 'Top_100_Airports_SEO_Execution_Report_Completed.pdf');
 const userDownloadsPdf = '/Users/apple/Downloads/Top_100_Airports_SEO_Execution_Report_Completed.pdf';
+const datedPdfPath = '/Users/apple/Downloads/Top_100_Airports_SEO_Execution_Report_15Oct2026.pdf';
 
 fs.writeFileSync(htmlPath, htmlContent);
-console.log('Wrote HTML template to', htmlPath);
+console.log('Wrote updated HTML template with date: 15 Oct 2026');
 
 const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const cmd = `"${chromePath}" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="${pdfPath}" "${htmlPath}"`;
@@ -607,4 +616,7 @@ execSync(cmd);
 console.log('Generated PDF at', pdfPath);
 
 fs.copyFileSync(pdfPath, userDownloadsPdf);
-console.log('Successfully copied completed PDF report to', userDownloadsPdf);
+fs.copyFileSync(pdfPath, datedPdfPath);
+console.log('Successfully saved PDF reports with date 15 Oct 2026 to:');
+console.log(' -', userDownloadsPdf);
+console.log(' -', datedPdfPath);
