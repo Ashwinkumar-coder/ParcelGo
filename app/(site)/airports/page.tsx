@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { indianAirports, internationalAirports } from '@/data/airports'
 
 export const metadata: Metadata = {
-  title: 'Airport Lost Item Recovery — 17 Airports | ParcelGo Global',
-  description: 'Lost an item at the airport? ParcelGo Global recovers lost belongings from 17 airports across India and internationally — and delivers them to you worldwide. WhatsApp 24/7.',
+  title: 'Airport Lost Item Recovery — Top 100 Global Airports | ParcelGo Global',
+  description: 'Lost an item at the airport? ParcelGo Global recovers lost belongings from the top 100 airports worldwide across 40+ countries — and delivers them to you worldwide. WhatsApp 24/7.',
   alternates: { canonical: 'https://www.parcelgoglobal.com/airports' },
   openGraph: { url: 'https://www.parcelgoglobal.com/airports' },
 }
@@ -14,9 +14,9 @@ const hubJsonLd = {
   '@type': 'Service',
   name: 'Airport Lost Item Recovery & Worldwide Delivery',
   url: 'https://www.parcelgoglobal.com/airports',
-  description: 'ParcelGo Global collects lost items from 17 airports across India and internationally, and delivers them to passengers anywhere in the world.',
+  description: 'ParcelGo Global collects lost items from 100 top airports across India and worldwide, and delivers them to passengers anywhere in the world.',
   provider: { '@type': 'Organization', name: 'ParcelGo Global', url: 'https://www.parcelgoglobal.com/', telephone: '+91-89763-23555' },
-  areaServed: ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Kolkata', 'Chennai', 'Goa', 'Kochi', 'Pune', 'Ahmedabad', 'Dubai', 'London', 'Paris', 'Singapore', 'Hong Kong', 'Frankfurt', 'Amsterdam'],
+  areaServed: [...indianAirports, ...internationalAirports].map(a => a.city),
 }
 
 const STEPS = [
@@ -35,10 +35,10 @@ export default function AirportsHubPage() {
       <div className="hero-gradient pt-20">
         <div className="container-lg py-20 text-white text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-sm font-semibold px-4 py-2 rounded-full mb-8">
-            ✈️ Lost & Found Coverage
+            ✈️ Top 100 Global Airport Network
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-['Poppins'] mb-6 leading-tight max-w-4xl mx-auto">
-            Airport Lost Item Recovery — 17 Airports Covered
+            Airport Lost Item Recovery — Top 100 Airports Covered
           </h1>
           <p className="text-blue-100 text-xl max-w-2xl mx-auto mb-10">
             We collect your lost item from the airport and deliver it to you anywhere in the world. No trips back. No stress.
@@ -47,7 +47,7 @@ export default function AirportsHubPage() {
             <i className="fab fa-whatsapp text-xl" /> WhatsApp for Immediate Help
           </a>
           <div className="grid grid-cols-3 gap-6 max-w-sm mx-auto mt-12">
-            {[['17', 'Airports'], ['50+', 'Countries'], ['24/7', 'Support']].map(([v, l]) => (
+            {[['100', 'Airports'], ['40+', 'Countries'], ['24/7', 'Support']].map(([v, l]) => (
               <div key={l}>
                 <p className="text-2xl font-bold font-['Poppins']">{v}</p>
                 <p className="text-blue-300 text-xs mt-1">{l}</p>
