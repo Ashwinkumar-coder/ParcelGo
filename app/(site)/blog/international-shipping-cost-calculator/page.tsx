@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: "International Shipping Cost Calculator: Pricing Guide | ParcelGo Global",
-  description: "Learn how international courier rates are calculated, how fuel surcharges work, and how to use calculators to get cheap door-to-door shipping.",
+  title: "International Shipping Cost Calculator: Rates, Country Guides & Pricing (2026) | ParcelGo Global",
+  description: "Calculate international courier charges from India to USA, UK, UAE, Canada & Australia. Volumetric weight formula, fuel surcharge rules & instant door-to-door express rates.",
   alternates: { canonical: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator' },
-  openGraph: { url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator' },
+  openGraph: { 
+    title: "International Shipping Cost Calculator: Rates & Country Guides (2026) | ParcelGo Global",
+    description: "Calculate international courier rates from India to USA, UK, UAE, Canada, and 200+ countries. Volumetric weight estimator, customs checklist & express rates.",
+    url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator' 
+  },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: "International Shipping Cost Calculator: How Pricing Actually Works",
+  headline: "International Shipping Cost Calculator: How Pricing Actually Works (2026)",
   url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator',
   datePublished: '2026-08-04',
-  dateModified: '2026-08-04',
+  dateModified: '2026-11-02',
   author: { '@type': 'Organization', name: 'ParcelGo Global' },
   publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
@@ -41,6 +45,75 @@ export default function BlogInternationalShippingCalculatorPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            {/* Quick Pricing Table & Calculator Summary Box */}
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
+              <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fas fa-calculator text-blue-600" /> Instant International Shipping Rate Reference (From India)
+              </h3>
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                International courier rates are calculated using <strong>Chargeable Weight</strong> (the greater of actual gross weight or volumetric weight: <code>(L × W × H in cm) / 5000</code>). Here are typical baseline courier benchmarks for document and express parcel shipments:
+              </p>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden border border-blue-100">
+                  <thead className="bg-blue-100/60 text-blue-950 font-bold">
+                    <tr>
+                      <th className="py-2.5 px-3">Destination Country</th>
+                      <th className="py-2.5 px-3">Transit Time</th>
+                      <th className="py-2.5 px-3">Starting Rate (0.5 kg)</th>
+                      <th className="py-2.5 px-3">Standard 5 kg Parcel</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-blue-50 text-slate-700">
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">United States (USA)</td>
+                      <td className="py-2.5 px-3">3 – 5 Business Days</td>
+                      <td className="py-2.5 px-3">From ₹1,850</td>
+                      <td className="py-2.5 px-3">From ₹4,950</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">United Kingdom (UK)</td>
+                      <td className="py-2.5 px-3">3 – 4 Business Days</td>
+                      <td className="py-2.5 px-3">From ₹1,650</td>
+                      <td className="py-2.5 px-3">From ₹4,200</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">United Arab Emirates (UAE / Dubai)</td>
+                      <td className="py-2.5 px-3">2 – 3 Business Days</td>
+                      <td className="py-2.5 px-3">From ₹1,150</td>
+                      <td className="py-2.5 px-3">From ₹2,850</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Canada</td>
+                      <td className="py-2.5 px-3">4 – 6 Business Days</td>
+                      <td className="py-2.5 px-3">From ₹1,950</td>
+                      <td className="py-2.5 px-3">From ₹5,400</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Australia</td>
+                      <td className="py-2.5 px-3">4 – 6 Business Days</td>
+                      <td className="py-2.5 px-3">From ₹1,900</td>
+                      <td className="py-2.5 px-3">From ₹5,200</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-slate-600">Need an exact quote for your parcel dimensions?</span>
+                <div className="flex gap-2">
+                  <Link href="/services" className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-1.5 rounded-lg transition-colors">
+                    <span>Explore Express Services</span>
+                    <i className="fas fa-arrow-right text-[10px]" />
+                  </Link>
+                  <a href="https://wa.me/918976323555?text=Hello%2C%20I%20need%20an%20instant%20shipping%20rate%20quote%20for%20an%20international%20package" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-bold text-white bg-[#25D366] hover:bg-[#128C7E] px-3 py-1.5 rounded-lg transition-colors">
+                    <i className="fab fa-whatsapp" />
+                    <span>Get Instant Quote</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Shipping items across borders involves complex charge structures. Understanding how international shipping pricing works is key to finding the most cost-effective rates. Here is a guide on how pricing is determined and how to use calculators.
             </p>

@@ -32,6 +32,15 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
   const airport = getAirportBySlug(slug)
   if (!airport) notFound()
 
+  // Find 6 connected / relevant airports in the same country or region for deep crawl equity
+  const sameCountryAirports = airports.filter(a => a.slug !== airport.slug && a.country === airport.country)
+  const sameRegionAirports = airports.filter(a => a.slug !== airport.slug && a.region === airport.region && a.country !== airport.country)
+  const globalHubs = airports.filter(a => a.slug !== airport.slug && ['delhi', 'mumbai', 'singapore', 'dubai', 'london-heathrow', 'tokyo-haneda', 'new-york-jfk'].includes(a.slug))
+  
+  const relatedAirports = [...sameCountryAirports, ...sameRegionAirports, ...globalHubs]
+    .filter((a, idx, arr) => arr.findIndex(x => x.slug === a.slug) === idx)
+    .slice(0, 6)
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -236,6 +245,37 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
+
+        {/* Connected Transit Hubs & Airports for SEO Crawl Matrix */}
+        <section className="section bg-slate-50 border-t border-slate-200/60">
+          <div className="container-lg">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
+              <div>
+                <p className="section-label">Global Network</p>
+                <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">
+                  Connected Airports &amp; Recovery Hubs
+                </h2>
+              </div>
+              <Link href="/airports" className="text-blue-600 hover:text-blue-700 font-semibold text-sm mt-2 md:mt-0">
+                Explore All 100 Global Airports →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {relatedAirports.map(a => (
+                <Link key={a.slug} href={`/airports/${a.slug}`} className="airport-card flex items-start gap-4 group bg-white border border-slate-200/80 hover:border-blue-400 p-4 rounded-2xl transition-all">
+                  <div className="flex-shrink-0">
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-lg inline-block bg-blue-100 text-blue-700">{a.iata}</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-bold text-slate-900 font-['Poppins'] text-sm leading-snug group-hover:text-blue-600 transition-colors">{a.name}</h3>
+                    <p className="text-xs text-slate-500 mt-0.5 truncate">{a.city}, {a.country}</p>
+                  </div>
+                  <i className="fas fa-arrow-right text-slate-300 text-xs flex-shrink-0 mt-1 group-hover:text-blue-500 transition-colors" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* WhatsApp Emergency CTA */}
         <section className="bg-gradient-to-r from-[#075E54] via-[#128C7E] to-[#25D366] py-14">

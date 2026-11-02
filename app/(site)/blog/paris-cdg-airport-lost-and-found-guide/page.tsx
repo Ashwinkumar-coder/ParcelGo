@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Paris Charles de Gaulle (CDG) Lost & Found: Complete Contact & Recovery Guide | ParcelGo Global',
-  description: 'A complete guide to Objets Trouvés at Charles de Gaulle Airport — how CDG&apos;s lost and found process works and how to recover your item.',
+  title: 'Paris CDG Airport Lost and Found (Objets Trouvés): Contact & Recovery (2026) | ParcelGo Global',
+  description: 'Lost something at Paris Charles de Gaulle Airport? Objets Trouvés desk locations in Terminal 1, 2 & 3, phone contacts, claim process & authorized worldwide delivery.',
   alternates: { canonical: 'https://www.parcelgoglobal.com/blog/paris-cdg-airport-lost-and-found-guide' },
-  openGraph: { url: 'https://www.parcelgoglobal.com/blog/paris-cdg-airport-lost-and-found-guide' },
+  openGraph: { 
+    title: 'Paris CDG Airport Lost and Found (Objets Trouvés): Contact & Recovery (2026) | ParcelGo Global',
+    description: 'Lost an item at Paris CDG Airport? Objets Trouvés office contacts, terminal procedures, and authorized home courier delivery by ParcelGo.',
+    url: 'https://www.parcelgoglobal.com/blog/paris-cdg-airport-lost-and-found-guide' 
+  },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Paris Charles de Gaulle (CDG) Lost & Found: Complete Contact & Recovery Guide',
+  headline: 'Paris CDG Airport Lost and Found (Objets Trouvés): Contact & Recovery (2026)',
   url: 'https://www.parcelgoglobal.com/blog/paris-cdg-airport-lost-and-found-guide',
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19',
+  dateModified: '2026-11-02',
   author: { '@type': 'Person', name: 'ParcelGo Team' },
   publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
@@ -41,6 +45,53 @@ export default function BlogCDGPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            {/* Quick Answer Snippet Box */}
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
+              <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fas fa-info-circle text-blue-600" /> Quick Summary: Claiming Lost Property (Objets Trouvés) at Paris CDG
+              </h3>
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                <strong>Paris Charles de Gaulle (CDG) Lost &amp; Found (Objets Trouvés)</strong> items found in public terminals and boarding gates are registered with the ADP Lost Property service. The main lost property office is situated in <strong>Terminal 2 (Level 3, near the TGV-RER railway station)</strong>, with assistance desks in Terminal 1 and 3. Items are held at CDG for approximately 15 to 30 days before being sent to the central Paris Police Prefecture. <strong>ParcelGo Global</strong> collects items directly on your behalf and ships them anywhere in the world.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden border border-blue-100">
+                  <thead className="bg-blue-100/60 text-blue-950 font-bold">
+                    <tr>
+                      <th className="py-2.5 px-3">Terminal / Location</th>
+                      <th className="py-2.5 px-3">Service Desk</th>
+                      <th className="py-2.5 px-3">Operating Contact</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-blue-50 text-slate-700">
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 2 Central</td>
+                      <td className="py-2.5 px-3">Level 3, TGV-RER Station (Main Office)</td>
+                      <td className="py-2.5 px-3">Daily: 09:00 – 12:00, 13:00 – 17:30</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 1</td>
+                      <td className="py-2.5 px-3">Arrivals Level, Information Counter</td>
+                      <td className="py-2.5 px-3">24 Hours Assistance</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Phone Helpline</td>
+                      <td className="py-2.5 px-3">ADP Customer Service / Tracing</td>
+                      <td className="py-2.5 px-3">+33 1 70 36 39 50 / 3950</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-slate-600">Left France without your recovered belonging?</span>
+                <Link href="/airports/paris-cdg" className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <span>Authorize ParcelGo Paris CDG Pickup &amp; Worldwide Shipping</span>
+                  <i className="fas fa-arrow-right text-[10px]" />
+                </Link>
+              </div>
+            </div>
+
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Charles de Gaulle is one of Europe&apos;s largest and most spread-out airports, built across multiple distinct terminal complexes (1, 2, and 3) with terminal 2 itself further divided into several sub-terminals (2A through 2G). That structure is exactly why so many people searching for CDG lost and found end up confused about where to even start.
             </p>

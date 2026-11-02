@@ -27,6 +27,17 @@ const STEPS = [
 ]
 
 export default function AirportsHubPage() {
+  const northAmericaAirports = internationalAirports.filter(a => ['USA', 'Canada', 'Mexico'].includes(a.country))
+  const europeAirports = internationalAirports.filter(a => ['United Kingdom', 'France', 'Germany', 'Netherlands', 'Spain', 'Italy', 'Switzerland', 'Ireland', 'Turkey', 'Belgium', 'Austria', 'Portugal', 'Greece', 'Denmark', 'Norway', 'Sweden', 'Finland', 'Poland', 'Czech Republic', 'Hungary'].includes(a.country))
+  const middleEastAirports = internationalAirports.filter(a => ['UAE', 'Qatar', 'Saudi Arabia', 'Oman', 'Bahrain', 'Kuwait', 'Jordan', 'Egypt'].includes(a.country))
+  const apacAirports = internationalAirports.filter(a => ['Singapore', 'Japan', 'Hong Kong', 'Thailand', 'South Korea', 'China', 'Malaysia', 'Australia', 'New Zealand', 'Vietnam', 'Indonesia', 'Philippines', 'Taiwan'].includes(a.country))
+  const otherAirports = internationalAirports.filter(a => 
+    !northAmericaAirports.includes(a) && 
+    !europeAirports.includes(a) && 
+    !middleEastAirports.includes(a) && 
+    !apacAirports.includes(a)
+  )
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubJsonLd) }} />
@@ -58,25 +69,123 @@ export default function AirportsHubPage() {
       </div>
 
       <main id="main-content">
-        {/* Airport Grid */}
-        <section className="section">
+        {/* Regional Quick Links Jump Bar */}
+        <section className="bg-white border-b border-slate-200 sticky top-16 z-20 py-3 shadow-xs">
           <div className="container-lg">
-            <div className="mb-14">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">🇮🇳</span>
-                <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">Indian Airports</h2>
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-2 whitespace-nowrap">Jump to Region:</span>
+              <a href="#india" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🇮🇳 India ({indianAirports.length})</a>
+              <a href="#north-america" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🇺🇸 North America ({northAmericaAirports.length})</a>
+              <a href="#europe" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🇪🇺 Europe ({europeAirports.length})</a>
+              <a href="#asia-pacific" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🌏 Asia-Pacific ({apacAirports.length})</a>
+              <a href="#middle-east" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🇦🇪 Middle East ({middleEastAirports.length})</a>
+              <a href="#americas-africa" className="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap">🌍 Americas &amp; Africa ({otherAirports.length})</a>
+            </div>
+          </div>
+        </section>
+
+        {/* Airport Grid by Region */}
+        <section className="section">
+          <div className="container-lg space-y-16">
+            {/* India */}
+            <div id="india" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🇮🇳</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">Indian Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">Top Indian domestic and international hubs for lost baggage &amp; item recovery</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{indianAirports.length} Hubs</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {indianAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
               </div>
             </div>
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">🌍</span>
-                <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">International Airports</h2>
+
+            {/* North America */}
+            <div id="north-america" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🇺🇸</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">North American Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">Major USA, Canada &amp; Mexico airports with authorized lost property collection</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{northAmericaAirports.length} Hubs</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {internationalAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
+                {northAmericaAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
+              </div>
+            </div>
+
+            {/* Europe */}
+            <div id="europe" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🇪🇺</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">European Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">UK, EU, and Schengen international airports covered for luggage and lost item repatriation</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{europeAirports.length} Hubs</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {europeAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
+              </div>
+            </div>
+
+            {/* Asia-Pacific */}
+            <div id="asia-pacific" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🌏</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">Asia-Pacific Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">East Asia, Southeast Asia, Australia &amp; New Zealand transit hubs</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{apacAirports.length} Hubs</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {apacAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
+              </div>
+            </div>
+
+            {/* Middle East */}
+            <div id="middle-east" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🇦🇪</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">Middle East Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">Gulf &amp; Middle Eastern connecting airports for delayed or lost personal property</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{middleEastAirports.length} Hubs</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {middleEastAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
+              </div>
+            </div>
+
+            {/* Latin America & Africa */}
+            <div id="americas-africa" className="scroll-mt-32">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">🌍</span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 font-['Poppins']">Latin America &amp; Africa Airports</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">South American, Central American, and African major international hubs</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">{otherAirports.length} Hubs</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {otherAirports.map(a => <AirportCard key={a.slug} airport={a} />)}
               </div>
             </div>
           </div>

@@ -31,7 +31,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              {internationalAirports.slice(0, 2).map(a => (
+              {internationalAirports.slice(0, 3).map(a => (
                 <li key={a.slug}>
                   <Link href={`/airports/${a.slug}`} className="text-sm text-slate-400 hover:text-blue-400 transition-colors">
                     {a.name} ({a.iata})
@@ -40,7 +40,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link href="/airports" className="text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors">
-                  All 17 Airports →
+                  All 100 Global Airports →
                 </Link>
               </li>
             </ul>
@@ -90,6 +90,133 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Global Airport Directory Crawl Matrix */}
+        <div className="border-t border-slate-800/80 pt-8 pb-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5">
+            <h5 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              Top 100 Airport Lost &amp; Found Recovery Network
+            </h5>
+            <Link href="/airports" className="text-xs text-blue-400 hover:text-blue-300 font-semibold transition-colors">
+              View All 100 Global Airports Directory →
+            </Link>
+          </div>
+
+          <div className="space-y-3 text-xs leading-relaxed">
+            <div>
+              <span className="text-slate-400 font-semibold mr-2">India:</span>
+              {[
+                { name: 'Delhi (DEL)', slug: 'delhi' },
+                { name: 'Mumbai (BOM)', slug: 'mumbai' },
+                { name: 'Bangalore (BLR)', slug: 'bangalore' },
+                { name: 'Hyderabad (HYD)', slug: 'hyderabad' },
+                { name: 'Chennai (MAA)', slug: 'chennai' },
+                { name: 'Kolkata (CCU)', slug: 'kolkata' },
+                { name: 'Ahmedabad (AMD)', slug: 'ahmedabad' },
+                { name: 'Kochi (COK)', slug: 'kochi' },
+                { name: 'Pune (PNQ)', slug: 'pune' },
+                { name: 'Goa (GOI)', slug: 'goa' },
+              ].map((a, i) => (
+                <span key={a.slug}>
+                  <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
+                    {a.name}
+                  </Link>
+                  {i < 9 && <span className="text-slate-700 mx-1.5">·</span>}
+                </span>
+              ))}
+            </div>
+
+            <div>
+              <span className="text-slate-400 font-semibold mr-2">North America:</span>
+              {[
+                { name: 'New York (JFK)', slug: 'new-york-jfk' },
+                { name: 'Newark (EWR)', slug: 'newark' },
+                { name: 'Los Angeles (LAX)', slug: 'los-angeles' },
+                { name: 'San Francisco (SFO)', slug: 'san-francisco' },
+                { name: 'Chicago (ORD)', slug: 'chicago-ohare' },
+                { name: 'Atlanta (ATL)', slug: 'atlanta' },
+                { name: 'Dallas (DFW)', slug: 'dallas-fort-worth' },
+                { name: 'Miami (MIA)', slug: 'miami' },
+                { name: 'Toronto (YYZ)', slug: 'toronto-pearson' },
+                { name: 'Vancouver (YVR)', slug: 'vancouver' },
+              ].map((a, i) => (
+                <span key={a.slug}>
+                  <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
+                    {a.name}
+                  </Link>
+                  {i < 9 && <span className="text-slate-700 mx-1.5">·</span>}
+                </span>
+              ))}
+            </div>
+
+            <div>
+              <span className="text-slate-400 font-semibold mr-2">Europe:</span>
+              {[
+                { name: 'London Heathrow (LHR)', slug: 'london-heathrow' },
+                { name: 'Paris CDG (CDG)', slug: 'paris-cdg' },
+                { name: 'Amsterdam Schiphol (AMS)', slug: 'amsterdam' },
+                { name: 'Frankfurt (FRA)', slug: 'frankfurt' },
+                { name: 'Munich (MUC)', slug: 'munich' },
+                { name: 'Madrid (MAD)', slug: 'madrid' },
+                { name: 'Zurich (ZRH)', slug: 'zurich' },
+                { name: 'Rome (FCO)', slug: 'rome-fiumicino' },
+                { name: 'Dublin (DUB)', slug: 'dublin' },
+                { name: 'Istanbul (IST)', slug: 'istanbul' },
+              ].map((a, i) => (
+                <span key={a.slug}>
+                  <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
+                    {a.name}
+                  </Link>
+                  {i < 9 && <span className="text-slate-700 mx-1.5">·</span>}
+                </span>
+              ))}
+            </div>
+
+            <div>
+              <span className="text-slate-400 font-semibold mr-2">Asia-Pacific:</span>
+              {[
+                { name: 'Singapore Changi (SIN)', slug: 'singapore' },
+                { name: 'Tokyo Haneda (HND)', slug: 'tokyo-haneda' },
+                { name: 'Tokyo Narita (NRT)', slug: 'tokyo-narita' },
+                { name: 'Hong Kong (HKG)', slug: 'hong-kong' },
+                { name: 'Bangkok (BKK)', slug: 'bangkok-suvarnabhumi' },
+                { name: 'Seoul Incheon (ICN)', slug: 'seoul-incheon' },
+                { name: 'Shanghai Pudong (PVG)', slug: 'shanghai-pudong' },
+                { name: 'Kuala Lumpur (KUL)', slug: 'kuala-lumpur' },
+                { name: 'Sydney (SYD)', slug: 'sydney' },
+                { name: 'Melbourne (MEL)', slug: 'melbourne' },
+              ].map((a, i) => (
+                <span key={a.slug}>
+                  <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
+                    {a.name}
+                  </Link>
+                  {i < 9 && <span className="text-slate-700 mx-1.5">·</span>}
+                </span>
+              ))}
+            </div>
+
+            <div>
+              <span className="text-slate-400 font-semibold mr-2">Middle East:</span>
+              {[
+                { name: 'Dubai (DXB)', slug: 'dubai' },
+                { name: 'Abu Dhabi (AUH)', slug: 'abu-dhabi' },
+                { name: 'Doha (DOH)', slug: 'doha' },
+                { name: 'Riyadh (RUH)', slug: 'riyadh' },
+                { name: 'Jeddah (JED)', slug: 'jeddah' },
+                { name: 'Muscat (MCT)', slug: 'muscat' },
+                { name: 'Bahrain (BAH)', slug: 'bahrain' },
+                { name: 'Kuwait City (KWI)', slug: 'kuwait-city' },
+              ].map((a, i) => (
+                <span key={a.slug}>
+                  <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
+                    {a.name}
+                  </Link>
+                  {i < 7 && <span className="text-slate-700 mx-1.5">·</span>}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 

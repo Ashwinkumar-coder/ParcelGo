@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Mumbai Airport Terminal 2 Lost & Found: Direct Contact & Recovery Process | ParcelGo Global',
-  description: 'How to report and recover a lost item at Mumbai Airport Terminal 2, and how to get it shipped to you if you&apos;ve already left the city.',
+  title: 'Mumbai Airport Terminal 2 Lost & Found: Contact Number & Recovery (2026) | ParcelGo Global',
+  description: 'Official Mumbai Airport T2 Lost & Found contact number (+91 9619050580 / +91 22 66851010), Adani CSMIA counter location, claim steps & home delivery.',
   alternates: { canonical: 'https://www.parcelgoglobal.com/blog/mumbai-airport-terminal-2-lost-and-found' },
-  openGraph: { url: 'https://www.parcelgoglobal.com/blog/mumbai-airport-terminal-2-lost-and-found' },
+  openGraph: { 
+    title: 'Mumbai Airport Terminal 2 Lost & Found: Contact Number & Recovery (2026) | ParcelGo Global',
+    description: 'Official Mumbai Airport T2 Lost & Found contact numbers, Adani CSMIA counter location, claim steps, and authorized home delivery by ParcelGo.',
+    url: 'https://www.parcelgoglobal.com/blog/mumbai-airport-terminal-2-lost-and-found' 
+  },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Mumbai Airport Terminal 2 Lost & Found: Direct Contact & Recovery Process',
+  headline: 'Mumbai Airport Terminal 2 Lost & Found: Contact Number & Recovery (2026)',
   url: 'https://www.parcelgoglobal.com/blog/mumbai-airport-terminal-2-lost-and-found',
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19',
+  dateModified: '2026-11-02',
   author: { '@type': 'Person', name: 'ParcelGo Team' },
   publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
@@ -41,6 +45,53 @@ export default function BlogMumbaiT2Page() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            {/* Quick Answer Snippet Box */}
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
+              <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fas fa-info-circle text-blue-600" /> Quick Summary: Mumbai Airport T2 Lost &amp; Found Contacts
+              </h3>
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                <strong>Mumbai CSMIA Terminal 2 Lost &amp; Found</strong> office is managed under Adani Airport Holdings and operates 24/7 on <strong>Level 1 (Arrivals Lounge)</strong>. Items left behind on aircraft are initially logged by the airline ground handler before transfer to the airport lost property cell. If you have already departed Mumbai or India, <strong>ParcelGo Global</strong> collects your lost property as your authorized representative and couriers it directly to your home address.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden border border-blue-100">
+                  <thead className="bg-blue-100/60 text-blue-950 font-bold">
+                    <tr>
+                      <th className="py-2.5 px-3">Contact Desk</th>
+                      <th className="py-2.5 px-3">Helpline / Details</th>
+                      <th className="py-2.5 px-3">Location / Timing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-blue-50 text-slate-700">
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">T2 Duty Manager</td>
+                      <td className="py-2.5 px-3">+91 9619050580 / +91 22 66851010</td>
+                      <td className="py-2.5 px-3">Level 1 Arrivals (24/7)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Official Email</td>
+                      <td className="py-2.5 px-3">csmia.lostproperty@adani.com</td>
+                      <td className="py-2.5 px-3">Turnaround: 24–48 hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Holding Period</td>
+                      <td className="py-2.5 px-3">90 Days (AAI Regulations)</td>
+                      <td className="py-2.5 px-3">Auctioned thereafter</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-slate-600">Left Mumbai without collecting your item?</span>
+                <Link href="/airports/mumbai" className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <span>Authorize ParcelGo Mumbai Airport Collection &amp; Delivery</span>
+                  <i className="fas fa-arrow-right text-[10px]" />
+                </Link>
+              </div>
+            </div>
+
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Chhatrapati Shivaji Maharaj International Airport&apos;s Terminal 2 handles the overwhelming majority of Mumbai&apos;s international and a large share of domestic traffic, which also makes it the terminal generating the most lost-and-found search activity in the city. If something went missing at Mumbai airport, there&apos;s a strong chance it happened here — and there&apos;s a specific process to follow to get it back.
             </p>

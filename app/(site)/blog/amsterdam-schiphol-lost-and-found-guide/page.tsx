@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Amsterdam Schiphol Lost & Found: How to Report, Contact & Collect Your Item | ParcelGo Global',
-  description: 'How lost and found actually works at Amsterdam Schiphol — reporting, the drop-off process, and how to get a recovered item shipped to you.',
+  title: 'Schiphol Airport Lost and Found: Desk Locations, Phone & Item Recovery (2026) | ParcelGo Global',
+  description: 'Lost something at Amsterdam Airport Schiphol (AMS)? Desk location at Kelderplein basement, phone contacts, claim procedure & worldwide doorstep delivery.',
   alternates: { canonical: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide' },
-  openGraph: { url: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide' },
+  openGraph: { 
+    title: 'Schiphol Airport Lost and Found: Desk Locations, Phone & Item Recovery (2026) | ParcelGo Global',
+    description: 'Lost an item at Amsterdam Airport Schiphol? Kelderplein basement desk info, online report steps, and authorized worldwide courier delivery by ParcelGo.',
+    url: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide' 
+  },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Amsterdam Schiphol Lost & Found: How to Report, Contact & Collect Your Item',
+  headline: 'Schiphol Airport Lost and Found: Desk Locations, Phone & Item Recovery (2026)',
   url: 'https://www.parcelgoglobal.com/blog/amsterdam-schiphol-lost-and-found-guide',
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19',
+  dateModified: '2026-11-02',
   author: { '@type': 'Person', name: 'ParcelGo Team' },
   publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
@@ -41,6 +45,53 @@ export default function BlogSchipholPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            {/* Quick Answer Snippet Box */}
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
+              <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fas fa-info-circle text-blue-600" /> Quick Summary: Claiming Lost Items at Amsterdam Schiphol
+              </h3>
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                <strong>Amsterdam Schiphol Airport (AMS) Lost &amp; Found</strong> items found in terminals, security checkpoints, and baggage areas are processed at the central Lost &amp; Found desk in the <strong>Kelderplein basement (between Arrivals 1 and 2)</strong>. If you cannot collect your belongings in person before flying out of the Netherlands, <strong>ParcelGo Global</strong> collects items as your authorized representative and ships them straight to your doorstep worldwide.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden border border-blue-100">
+                  <thead className="bg-blue-100/60 text-blue-950 font-bold">
+                    <tr>
+                      <th className="py-2.5 px-3">Service</th>
+                      <th className="py-2.5 px-3">Details / Location</th>
+                      <th className="py-2.5 px-3">Contact / Hours</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-blue-50 text-slate-700">
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Central Desk</td>
+                      <td className="py-2.5 px-3">Kelderplein (Basement between Arrivals 1 &amp; 2)</td>
+                      <td className="py-2.5 px-3">Daily: 06:00 – 22:00</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Schiphol Contact</td>
+                      <td className="py-2.5 px-3">Official Airport Information &amp; Tracing</td>
+                      <td className="py-2.5 px-3">+31 20 794 0800</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Holding Period</td>
+                      <td className="py-2.5 px-3">90 Days for valuable items (&gt; €450)</td>
+                      <td className="py-2.5 px-3">30 Days for general items</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-slate-600">Left the Netherlands without your belonging?</span>
+                <Link href="/airports/amsterdam" className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <span>Authorize ParcelGo Amsterdam Schiphol Recovery &amp; Shipping</span>
+                  <i className="fas fa-arrow-right text-[10px]" />
+                </Link>
+              </div>
+            </div>
+
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Schiphol operates differently from most major airports in one important way — it&apos;s largely a single connected terminal complex rather than several separated buildings, which actually simplifies the &quot;which terminal&quot; question that dominates lost and found searches at airports like Heathrow or Dubai. The harder question at Schiphol is usually the process itself: who to report to, and how collection or drop-off actually works.
             </p>

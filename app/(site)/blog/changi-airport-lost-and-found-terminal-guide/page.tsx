@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Singapore Changi Airport Lost & Found: Complete Terminal 1–4 Guide | ParcelGo Global',
-  description: 'Lost something at Changi? A terminal-by-terminal guide (T1–T4 + Jewel) to reporting, recovery, and getting your item shipped home.',
+  title: 'Changi Airport Lost and Found: Terminal 1–4 Desks, Contact & Recovery (2026) | ParcelGo Global',
+  description: 'Lost something at Singapore Changi Airport? Official Lost & Found desks across T1, T2, T3, T4 and Jewel, contact info, claim steps, and authorized home courier delivery.',
   alternates: { canonical: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide' },
-  openGraph: { url: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide' },
+  openGraph: { 
+    title: 'Changi Airport Lost and Found: Terminal 1–4 Desks, Contact & Recovery (2026) | ParcelGo Global',
+    description: 'Official Changi Airport (SIN) Lost & Found contact desks across T1, T2, T3, T4 and Jewel, claim procedure, and 24/7 authorized home delivery.',
+    url: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide' 
+  },
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Singapore Changi Airport Lost & Found: Complete Terminal 1–4 Guide',
+  headline: 'Changi Airport Lost and Found: Terminal 1–4 Desks, Contact & Recovery (2026)',
   url: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide',
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19',
+  dateModified: '2026-11-02',
   author: { '@type': 'Person', name: 'ParcelGo Team' },
   publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
 }
@@ -41,6 +45,63 @@ export default function BlogChangiPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            {/* Quick Answer Snippet Box */}
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
+              <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">
+                <i className="fas fa-info-circle text-blue-600" /> Quick Summary: How to Claim Lost Property at Changi Airport
+              </h3>
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                <strong>Changi Airport Lost &amp; Found</strong> items found across Terminal 1, 2, 3, 4, or Jewel are centralized in the airport Lost &amp; Found system. If you lost an item, submit an inquiry immediately through Changi&apos;s digital portal or visit the information counters. If you have already boarded your connecting flight or departed Singapore, <strong>ParcelGo Global</strong> can act as your authorized representative to collect the item from Changi and courier it directly to your home address worldwide.
+              </p>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden border border-blue-100">
+                  <thead className="bg-blue-100/60 text-blue-950 font-bold">
+                    <tr>
+                      <th className="py-2.5 px-3">Location</th>
+                      <th className="py-2.5 px-3">Contact Desk</th>
+                      <th className="py-2.5 px-3">Operating Hours</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-blue-50 text-slate-700">
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 1</td>
+                      <td className="py-2.5 px-3">Level 2 Departure Lounge / Info Counter</td>
+                      <td className="py-2.5 px-3">24 Hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 2</td>
+                      <td className="py-2.5 px-3">Level 2 Departure Central</td>
+                      <td className="py-2.5 px-3">24 Hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 3</td>
+                      <td className="py-2.5 px-3">Level 2 Transit Hall (Near Gate A)</td>
+                      <td className="py-2.5 px-3">24 Hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Terminal 4</td>
+                      <td className="py-2.5 px-3">Level 2 Departure Lounge Central</td>
+                      <td className="py-2.5 px-3">24 Hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-3 font-semibold">Jewel Changi</td>
+                      <td className="py-2.5 px-3">Level 1 Concierge Counter</td>
+                      <td className="py-2.5 px-3">10:00 AM – 10:00 PM</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-slate-600">Left Singapore without your item?</span>
+                <Link href="/airports/singapore" className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <span>Authorize ParcelGo Changi Airport Pickup &amp; Delivery</span>
+                  <i className="fas fa-arrow-right text-[10px]" />
+                </Link>
+              </div>
+            </div>
+
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Changi is one of the busiest, most sprawling airports in the world — four terminals plus Jewel Changi, connected by trains and walkways, moving tens of millions of passengers a year. Losing something here isn&apos;t rare, and finding it again depends entirely on knowing which terminal to start with and how Changi&apos;s lost and found process actually works.
             </p>
