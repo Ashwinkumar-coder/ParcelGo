@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import RazorpayBookingForm from '@/components/RazorpayBookingForm';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 export const metadata: Metadata = {
   title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
@@ -330,6 +331,7 @@ footer a{color:#fff}
 
 
       ` }} />
+      <WhatsAppFloat />
     </>
   );
 }

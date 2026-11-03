@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import WhatsAppFloat from '@/components/WhatsAppFloat'
 
 export const metadata: Metadata = {
   title: 'ParcelGo — Carry no Baggage. | Excess Baggage Forwarding from Any Indian Airport',
@@ -23,6 +24,7 @@ export default function NobagLayout({ children }: { children: React.ReactNode })
   return (
     <>
       {children}
+      <WhatsAppFloat />
     </>
   )
 }
