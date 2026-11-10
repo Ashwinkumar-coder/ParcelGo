@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
   description: "Flying home from the Gulf? Don't pay heavy airline excess baggage fees. Safely send gifts, shopping & extra luggage separately with door delivery pan-India.",
   alternates: {
-    canonical: 'https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage/',
+    canonical: 'https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage',
   },
   openGraph: {
     title: 'Excess Baggage Shipping to India from Middle East | ParcelGo',
     description: "Flying home from the Gulf? Don't pay heavy airline excess baggage fees. Safely send gifts, shopping & extra luggage separately with door delivery pan-India.",
-    url: 'https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage/',
+    url: 'https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage',
     type: 'website',
     siteName: 'ParcelGo Global',
   },
@@ -188,7 +188,7 @@ footer{background:#061632;color:#b9c7db;padding:50px 0 28px;margin-top:82px}.foo
         dangerouslySetInnerHTML={{
           __html: `
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","url":"https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage/","name":"Abu Dhabi to India for Diwali: Extra Luggage & Gift Guide | NoBag","description":"Luggage-planning guide for Abu Dhabi travellers flying to India for Diwali."},
+{"@type":"WebPage","url":"https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage","name":"Abu Dhabi to India for Diwali: Extra Luggage & Gift Guide | NoBag","description":"Luggage-planning guide for Abu Dhabi travellers flying to India for Diwali."},
 {"@type":"Organization","name":"ParcelGo Global","url":"https://www.parcelgoglobal.com/"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can I use NoBag when flying from Abu Dhabi to India?","acceptedAnswer":{"@type":"Answer","text":"Enter your actual Abu Dhabi-area origin and India destination on the NoBag booking page to check current serviceability and the applicable service."}},
@@ -201,7 +201,7 @@ footer{background:#061632;color:#b9c7db;padding:50px 0 28px;margin-top:82px}.foo
 {"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Home","item":"https://www.parcelgoglobal.com/"},
 {"@type":"ListItem","position":2,"name":"NoBag","item":"https://www.parcelgoglobal.com/nobag"},
-{"@type":"ListItem","position":3,"name":"Abu Dhabi to India for Diwali: Extra Luggage & Gift Guide","item":"https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage/"}
+{"@type":"ListItem","position":3,"name":"Abu Dhabi to India for Diwali: Extra Luggage & Gift Guide","item":"https://www.parcelgoglobal.com/nobag/abu-dhabi-to-india-diwali-luggage"}
 ]}]}
 `
         }}
