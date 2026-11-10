@@ -1,6 +1,26 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /favicon.ico*
+Disallow: /*.ico$
+
+# Googlebot
+User-agent: Googlebot
+Allow: /
+Disallow: /favicon.ico*
+Disallow: /*.ico$
+
+# Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /favicon.ico*
+Disallow: /*.ico$
+
+# Applebot
+User-agent: Applebot
+Allow: /
+Disallow: /favicon.ico*
+Disallow: /*.ico$
 
 # GPTBot
 User-agent: GPTBot
@@ -16,18 +36,6 @@ Allow: /
 
 # PerplexityBot
 User-agent: PerplexityBot
-Allow: /
-
-# Googlebot
-User-agent: Googlebot
-Allow: /
-
-# Bingbot
-User-agent: Bingbot
-Allow: /
-
-# Applebot
-User-agent: Applebot
 Allow: /
 
 # cohere-ai

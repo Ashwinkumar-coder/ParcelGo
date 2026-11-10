@@ -160,6 +160,7 @@ export default function Footer() {
                 { name: 'Frankfurt (FRA)', slug: 'frankfurt' },
                 { name: 'Munich (MUC)', slug: 'munich' },
                 { name: 'Madrid (MAD)', slug: 'madrid' },
+                { name: 'Lisbon (LIS)', slug: 'lisbon' },
                 { name: 'Zurich (ZRH)', slug: 'zurich' },
                 { name: 'Rome (FCO)', slug: 'rome-fiumicino' },
                 { name: 'Dublin (DUB)', slug: 'dublin' },
@@ -169,7 +170,7 @@ export default function Footer() {
                   <Link href={`/airports/${a.slug}`} className="text-slate-500 hover:text-slate-300 transition-colors">
                     {a.name}
                   </Link>
-                  {i < 9 && <span className="text-slate-700 mx-1.5">·</span>}
+                  {i < 10 && <span className="text-slate-700 mx-1.5">·</span>}
                 </span>
               ))}
             </div>

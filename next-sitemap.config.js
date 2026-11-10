@@ -4,14 +4,30 @@ module.exports = {
   generateRobotsTxt: true,
   robotsTxtOptions: {
     policies: [
-      { userAgent: '*', allow: '/' },
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/favicon.ico*', '/*.ico$'],
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: ['/favicon.ico*', '/*.ico$'],
+      },
+      {
+        userAgent: 'Bingbot',
+        allow: '/',
+        disallow: ['/favicon.ico*', '/*.ico$'],
+      },
+      {
+        userAgent: 'Applebot',
+        allow: '/',
+        disallow: ['/favicon.ico*', '/*.ico$'],
+      },
       { userAgent: 'GPTBot', allow: '/' },
       { userAgent: 'OAI-SearchBot', allow: '/' },
       { userAgent: 'ClaudeBot', allow: '/' },
       { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Googlebot', allow: '/' },
-      { userAgent: 'Bingbot', allow: '/' },
-      { userAgent: 'Applebot', allow: '/' },
       { userAgent: 'cohere-ai', allow: '/' },
     ],
   },
@@ -54,6 +70,7 @@ module.exports = {
     await config.transform({ ...config, priority: 0.8, changefreq: 'weekly' }, '/airports/hong-kong'),
     await config.transform({ ...config, priority: 0.8, changefreq: 'weekly' }, '/airports/frankfurt'),
     await config.transform({ ...config, priority: 0.85, changefreq: 'weekly' }, '/airports/amsterdam'),
+    await config.transform({ ...config, priority: 0.8, changefreq: 'weekly' }, '/airports/lisbon'),
 
     // Blog — content marketing, drives non-branded traffic
     await config.transform({ ...config, priority: 0.8, changefreq: 'monthly' }, '/blog'),
