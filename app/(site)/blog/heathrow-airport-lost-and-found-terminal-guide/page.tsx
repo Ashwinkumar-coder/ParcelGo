@@ -1,3 +1,4 @@
+import AirportAuthorityBridge from '@/components/AirportAuthorityBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -41,6 +42,7 @@ export default function BlogHeathrowPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            <AirportAuthorityBridge airportSlug="london-heathrow" airportName="London Heathrow Airport" iata="LHR" />
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               Heathrow is one of the world&apos;s busiest international hubs, and its lost and found process is split across four active terminals, each with a different mix of airlines and a different internal process. If something went missing at Heathrow, the terminal you passed through matters from the very first step.
             </p>

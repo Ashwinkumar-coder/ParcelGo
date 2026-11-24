@@ -54,6 +54,7 @@ export default function Footer() {
                 { href: '/about', label: 'About Us' },
                 { href: '/about/philosophy', label: 'Core Philosophy' },
                 { href: '/services', label: 'Services' },
+                { href: '/airlines', label: 'Airline Baggage' },
                 { href: '/partner-with-us', label: 'Partner With Us' },
                 { href: '/faq', label: 'FAQ' },
                 { href: '/blog', label: 'Blog' },

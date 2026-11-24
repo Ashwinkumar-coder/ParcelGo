@@ -1,3 +1,4 @@
+import AirportAuthorityBridge from '@/components/AirportAuthorityBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -45,6 +46,7 @@ export default function BlogChangiPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            <AirportAuthorityBridge airportSlug="singapore" airportName="Singapore Changi Airport" iata="SIN" />
             {/* Quick Answer Snippet Box */}
             <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-10 shadow-xs">
               <h3 className="text-lg font-bold text-blue-900 font-['Poppins'] mb-2 flex items-center gap-2">

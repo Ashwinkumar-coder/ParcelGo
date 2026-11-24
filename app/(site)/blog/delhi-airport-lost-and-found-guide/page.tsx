@@ -1,3 +1,4 @@
+import AirportAuthorityBridge from '@/components/AirportAuthorityBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import FaqAccordion from '@/components/FaqAccordion'
@@ -90,6 +91,7 @@ export default function BlogDelhiGuidePage() {
 
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            <AirportAuthorityBridge airportSlug="delhi" airportName="Delhi Indira Gandhi Airport" iata="DEL" />
 
             {/* Table of Contents */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10">

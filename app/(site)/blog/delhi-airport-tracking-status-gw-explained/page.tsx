@@ -1,3 +1,4 @@
+import AirportAuthorityBridge from '@/components/AirportAuthorityBridge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -41,6 +42,7 @@ export default function BlogDelhiGWPage() {
       <main id="main-content">
         <article className="section">
           <div className="container-lg max-w-3xl mx-auto">
+            <AirportAuthorityBridge airportSlug="delhi" airportName="Delhi Indira Gandhi Airport" iata="DEL" />
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
               If you&apos;ve seen &quot;GW&quot; show up on a tracking update tied to Delhi airport and had no idea what it meant, you&apos;re not alone — it&apos;s one of those shorthand codes that logistics and customs systems use constantly, but rarely explain to the person actually waiting on a package.
             </p>

@@ -65,26 +65,48 @@ export default function Navbar() {
                 <i className="fas fa-chevron-down text-[10px] mt-0.5" />
               </button>
               <div className="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3">
-                <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 w-[560px] grid grid-cols-2 gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-2">🇮🇳 Indian Airports</p>
-                    {indianAirports.map(a => (
-                      <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                        <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">{a.iata}</span>
-                        {a.city}
-                      </Link>
-                    ))}
+                <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-[580px] flex flex-col overflow-hidden max-h-[72vh]">
+                  {/* Scrollable airport columns */}
+                  <div className="p-4 grid grid-cols-2 gap-4 overflow-y-auto max-h-[420px]">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2 px-2 sticky top-0 bg-white/95 backdrop-blur-sm py-1 border-b border-slate-100 flex items-center justify-between">
+                        <span>🇮🇳 Indian Airports</span>
+                        <span className="text-[10px] font-semibold text-slate-400">({indianAirports.length})</span>
+                      </p>
+                      <div className="space-y-0.5">
+                        {indianAirports.map(a => (
+                          <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                            <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">{a.iata}</span>
+                            {a.city}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2 px-2 sticky top-0 bg-white/95 backdrop-blur-sm py-1 border-b border-slate-100 flex items-center justify-between">
+                        <span>🌍 International</span>
+                        <span className="text-[10px] font-semibold text-slate-400">({internationalAirports.length})</span>
+                      </p>
+                      <div className="space-y-0.5">
+                        {internationalAirports.map(a => (
+                          <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                            <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{a.iata}</span>
+                            {a.city}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-2">🌍 International</p>
-                    {internationalAirports.map(a => (
-                      <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                        <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{a.iata}</span>
-                        {a.city}
-                      </Link>
-                    ))}
-                    <Link href="/airports" className="flex items-center gap-1 px-2 py-2 mt-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
-                      View All 17 Airports →
+
+                  {/* Sticky Footer Bar with Directory Links */}
+                  <div className="bg-slate-50 border-t border-slate-100 px-4 py-3 flex items-center justify-between shrink-0">
+                    <Link href="/airports" className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-1.5">
+                      <span>View All 100 Airports Directory</span>
+                      <i className="fas fa-arrow-right text-[10px]" />
+                    </Link>
+                    <Link href="/airlines" className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1.5">
+                      <i className="fas fa-plane text-[10px]" />
+                      <span>Airline Baggage Directory</span>
                     </Link>
                   </div>
                 </div>
@@ -134,7 +156,7 @@ export default function Navbar() {
                 <i className={`fas fa-chevron-down text-xs transition-transform ${lostFoundOpen ? 'rotate-180' : ''}`} />
               </button>
               {lostFoundOpen && (
-                <div className="ml-4 mt-1 space-y-0.5">
+                <div className="ml-4 mt-1 space-y-0.5 max-h-[340px] overflow-y-auto pr-2 border-l-2 border-blue-100 pl-1">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-3 py-1">Indian Airports</p>
                   {indianAirports.map(a => (
                     <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 py-2 px-3 text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
@@ -149,9 +171,14 @@ export default function Navbar() {
                       {a.city}
                     </Link>
                   ))}
-                  <Link href="/airports" className="flex items-center gap-1 py-2 px-3 text-sm font-semibold text-blue-600 hover:text-blue-800 rounded-lg">
-                    View All 17 Airports →
-                  </Link>
+                  <div className="pt-2 pb-1 border-t border-slate-100 space-y-1">
+                    <Link href="/airports" className="flex items-center gap-1 py-2 px-3 text-sm font-semibold text-blue-600 hover:text-blue-800 rounded-lg">
+                      View All 100 Airports →
+                    </Link>
+                    <Link href="/airlines" className="flex items-center gap-1 py-1.5 px-3 text-sm font-semibold text-indigo-600 hover:text-indigo-800 rounded-lg">
+                      Airline Baggage Directory →
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
