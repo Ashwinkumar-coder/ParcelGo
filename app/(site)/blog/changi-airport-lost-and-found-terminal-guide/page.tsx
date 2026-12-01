@@ -15,13 +15,46 @@ export const metadata: Metadata = {
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: 'Changi Airport Lost and Found: Terminal 1–4 Desks, Contact & Recovery (2026)',
-  url: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide',
-  datePublished: '2026-08-19',
-  dateModified: '2026-11-02',
-  author: { '@type': 'Person', name: 'ParcelGo Team' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, item: { '@id': 'https://www.parcelgoglobal.com', name: 'Home' } },
+        { '@type': 'ListItem', position: 2, item: { '@id': 'https://www.parcelgoglobal.com/blog', name: 'Blog' } },
+        { '@type': 'ListItem', position: 3, item: { '@id': 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide', name: 'Changi Airport Lost and Found Guide' } },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      headline: 'Changi Airport Lost and Found: Terminal 1–4 Desks, Contact & Recovery (2026)',
+      url: 'https://www.parcelgoglobal.com/blog/changi-airport-lost-and-found-terminal-guide',
+      datePublished: '2026-08-19',
+      dateModified: '2026-12-01',
+      author: { '@type': 'Person', name: 'ParcelGo Team' },
+      publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Where is the Lost and Found at Singapore Changi Airport?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Changi Airport has Lost & Found counters across Terminals 1, 2, 3, 4, and Jewel Changi Airport. You can also submit an online lost item enquiry through the official Changi Airport Lost & Found portal.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can ParcelGo Global collect and ship my lost item from Changi Airport?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Once Changi Airport Lost & Found confirms your item is ready for collection, you can authorize ParcelGo Global to pick it up from the terminal desk and deliver it to your doorstep worldwide.',
+          },
+        },
+      ],
+    },
+  ],
 }
 
 export default function BlogChangiPage() {

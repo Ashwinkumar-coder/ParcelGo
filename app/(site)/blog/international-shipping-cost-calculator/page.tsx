@@ -14,13 +14,46 @@ export const metadata: Metadata = {
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: "International Shipping Cost Calculator: How Pricing Actually Works (2026)",
-  url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator',
-  datePublished: '2026-08-04',
-  dateModified: '2026-11-02',
-  author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, item: { '@id': 'https://www.parcelgoglobal.com', name: 'Home' } },
+        { '@type': 'ListItem', position: 2, item: { '@id': 'https://www.parcelgoglobal.com/blog', name: 'Blog' } },
+        { '@type': 'ListItem', position: 3, item: { '@id': 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator', name: 'International Shipping Cost Calculator' } },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      headline: "International Shipping Cost Calculator: How Pricing Actually Works (2026)",
+      url: 'https://www.parcelgoglobal.com/blog/international-shipping-cost-calculator',
+      datePublished: '2026-08-04',
+      dateModified: '2026-12-01',
+      author: { '@type': 'Organization', name: 'ParcelGo Global' },
+      publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How is international shipping cost calculated?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'International courier charges are based on Chargeable Weight, which is the higher of actual gross weight or volumetric weight ((Length × Width × Height in cm) / 5000), plus fuel surcharge and destination zone rates.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I get an instant international shipping quote from India?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Measure your parcel dimensions and weight, check the destination country rate slab, and request a door-to-door express quote from ParcelGo Global for USA, UK, UAE, Canada, Singapore, and 200+ countries.',
+          },
+        },
+      ],
+    },
+  ],
 }
 
 export default function BlogInternationalShippingCalculatorPage() {

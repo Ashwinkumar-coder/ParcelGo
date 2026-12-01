@@ -10,13 +10,46 @@ export const metadata: Metadata = {
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: "Customs Duty Calculator: How It Works and What You'll Actually Pay",
-  url: 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india',
-  datePublished: '2026-08-04',
-  dateModified: '2026-08-04',
-  author: { '@type': 'Organization', name: 'ParcelGo Global' },
-  publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, item: { '@id': 'https://www.parcelgoglobal.com', name: 'Home' } },
+        { '@type': 'ListItem', position: 2, item: { '@id': 'https://www.parcelgoglobal.com/blog', name: 'Blog' } },
+        { '@type': 'ListItem', position: 3, item: { '@id': 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india', name: 'Customs Duty Calculator India' } },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      headline: "Customs Duty Calculator: How It Works and What You'll Actually Pay",
+      url: 'https://www.parcelgoglobal.com/blog/customs-duty-calculator-india',
+      datePublished: '2026-08-04',
+      dateModified: '2026-12-01',
+      author: { '@type': 'Organization', name: 'ParcelGo Global' },
+      publisher: { '@type': 'Organization', name: 'ParcelGo Global', logo: { '@type': 'ImageObject', url: 'https://www.parcelgoglobal.com/logo.svg' } },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How is customs duty calculated on parcels entering India?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Indian customs duty is calculated on the CIF value (Cost + Insurance + Freight) using Basic Customs Duty (BCD), Social Welfare Surcharge (SWS, typically 10% of BCD), and Integrated GST (IGST) based on the item HS code.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Are gifts or personal items exempt from customs duty in India?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Personal courier imports and gifts are generally subject to customs assessment and applicable IGST/BCD in India unless specifically exempted under current CBIC notifications.',
+          },
+        },
+      ],
+    },
+  ],
 }
 
 export default function BlogCustomsDutyCalculatorIndiaPage() {

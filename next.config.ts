@@ -214,6 +214,18 @@ const nextConfig: NextConfig = {
       }, */
     ]
   },
+  async headers() {
+    return [
+      {
+        source: '/sitemap.xml',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+      {
+        source: '/sitemap-0.xml',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+    ]
+  },
   async rewrites() {
     return [
       {
