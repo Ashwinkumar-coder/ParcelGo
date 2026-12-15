@@ -89,7 +89,7 @@ export const airlines: AirlineInfo[] = [
     portalUrl: 'https://www.goindigo.in/baggage/delayed-baggage.html',
     holdDays: 45,
     description: 'Lost baggage or left personal belongings on an IndiGo flight? Official IndiGo lost property contact, baggage claim guidelines, and doorstep delivery by ParcelGo Global.',
-    metaTitle: 'IndiGo Lost Baggage & Left Onboard Property: Contact Number & Delivery | ParcelGo',
+    metaTitle: 'IndiGo Lost & Found: Baggage Tracking & Recovery',
     metaDesc: 'IndiGo baggage delay & lost property support. Official contact numbers (+91 124 617 3838), PIR tracking steps, and authorized doorstep courier recovery.',
     canonical: 'https://www.parcelgoglobal.com/airlines/indigo',
     faqs: [
@@ -113,7 +113,7 @@ export const airlines: AirlineInfo[] = [
     portalUrl: 'https://www.qatarairways.com/en/baggage/mishandled.html',
     holdDays: 90,
     description: 'Recover delayed luggage or items left on Qatar Airways flights worldwide. WorldTracer PIR status tracking, Doha Hamad hub recovery, and international doorstep courier delivery by ParcelGo Global.',
-    metaTitle: 'Qatar Airways Lost Baggage & Cabin Lost Property: Tracking & Delivery | ParcelGo',
+    metaTitle: 'Qatar Airways Lost & Found: Baggage & PIR Tracking',
     metaDesc: 'Qatar Airways lost baggage tracking with WorldTracer PIR reference. Contact numbers, Hamad Airport (DOH) recovery, and authorized worldwide courier delivery.',
     canonical: 'https://www.parcelgoglobal.com/airlines/qatar-airways',
     faqs: [
@@ -137,13 +137,21 @@ export const airlines: AirlineInfo[] = [
     portalUrl: 'https://www.britishairways.com/en-gb/information/baggage-essentials/lost-and-damaged-baggage',
     holdDays: 90,
     description: 'Track delayed British Airways baggage or recover property left on BA aircraft. Official WorldTracer reference support, London Heathrow baggage desk contacts, and doorstep courier delivery via ParcelGo Global.',
-    metaTitle: 'British Airways Lost Baggage: Contact, PIR Claim & Fast Recovery | ParcelGo',
+    metaTitle: 'British Airways Lost Baggage: Claim & Recovery (2026)',
     metaDesc: 'Lost baggage or item on British Airways? Get the official BA baggage helpline (+44 344 493 0787), WorldTracer PIR tracking, and worldwide doorstep delivery.',
     canonical: 'https://www.parcelgoglobal.com/airlines/british-airways',
     faqs: [
       {
         q: 'How do I claim property left on a British Airways aircraft?',
         a: 'British Airways deposits cabin-left items with the airport lost property handler (e.g., Smarte Carte at Heathrow). ParcelGo Global can collect verified items from Heathrow and ship them to your home address worldwide.',
+      },
+      {
+        q: 'How do I track delayed British Airways baggage with a PIR?',
+        a: 'Use your 10-character Property Irregularity Report (PIR) reference (e.g., LHRBA12345) on the British Airways WorldTracer portal or call +44 344 493 0787.',
+      },
+      {
+        q: 'Can ParcelGo Global deliver my recovered British Airways item internationally?',
+        a: 'Yes. Once your lost item is verified by the airport lost property office, ParcelGo Global collects it on your behalf and ships it door-to-door via DHL/FedEx.',
       },
     ],
   },
@@ -288,30 +296,6 @@ export const airlines: AirlineInfo[] = [
       {
         q: 'How do I track delayed baggage on Lufthansa?',
         a: 'Use your Lufthansa WorldTracer Property Irregularity Report (PIR) reference number on the official Lufthansa baggage portal. Once located at Frankfurt or Munich, ParcelGo Global can collect and deliver it to your address.',
-      },
-    ],
-  },
-  {
-    slug: 'qatar-airways',
-    iata: 'QR',
-    icao: 'QTR',
-    name: 'Qatar Airways',
-    country: 'Qatar',
-    hubAirports: ['Doha Hamad (DOH)'],
-    baggageSystem: 'WorldTracer',
-    baggagePhone: '+974 4023 0000',
-    customerCarePhone: '+974 4023 0000',
-    baggageEmail: 'baggage@qatarairways.com.qa',
-    portalUrl: 'https://www.qatarairways.com/en/baggage/mishandled-baggage.html',
-    holdDays: 90,
-    description: 'Recover delayed Qatar Airways luggage or cabin-left items via Doha Hamad International Airport (DOH). Official WorldTracer PIR support and international doorstep delivery by ParcelGo Global.',
-    metaTitle: 'Qatar Airways Lost Baggage: Doha Tracking, PIR Claim & Delivery | ParcelGo',
-    metaDesc: 'Qatar Airways lost luggage or cabin item? Get official QR baggage contacts, WorldTracer PIR tracking at Doha (DOH), and worldwide doorstep courier delivery.',
-    canonical: 'https://www.parcelgoglobal.com/airlines/qatar-airways',
-    faqs: [
-      {
-        q: 'How do I claim a lost item left on a Qatar Airways flight?',
-        a: 'Report the item immediately with your flight details and WorldTracer reference. Once Doha Hamad Airport Lost & Found confirms your item, ParcelGo Global can retrieve and ship it to you worldwide.',
       },
     ],
   },
