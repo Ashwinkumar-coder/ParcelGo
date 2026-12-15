@@ -74,6 +74,25 @@ export default function NobagPage() {
   const [formStatusColor, setFormStatusColor] = useState<string>('')
   const [isSuccess, setIsSuccess] = useState<boolean>(false)
   const [orderRef, setOrderRef] = useState<string>('')
+  const [confirmedOrder, setConfirmedOrder] = useState<{
+    orderId: string
+    paymentId: string
+    airport: string
+    airline: string
+    flightNo: string
+    pickupDate: string
+    pickupTime: string
+    mode: 'surface' | 'air'
+    weightKg: number
+    pieces: number
+    recipientName: string
+    recipientPhone: string
+    address: string
+    pincode: string
+    email: string
+    phone: string
+    totalAmount: number
+  } | null>(null)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [spinnerText, setSpinnerText] = useState<string>('')
   const [backToTopVisible, setBackToTopVisible] = useState<boolean>(false)
@@ -96,7 +115,11 @@ export default function NobagPage() {
 
   // Live Order Summary rendering
   const ordSlab = getSlab(ordWeight, ordMode)
-  const ordAmount = ordSlab ? '₹' + fmt(ordSlab.price) : '—'
+  const ordBaseFare = ordSlab ? ordSlab.price : 0
+  const ordGst = ordSlab ? Math.round(ordBaseFare * 0.18) : 0
+  const ordPlatformFee = ordSlab ? Math.round(ordBaseFare * 0.04) : 0
+  const ordTotalAmount = ordSlab ? ordBaseFare + ordGst + ordPlatformFee : 0
+  const ordAmount = ordSlab ? '₹' + fmt(ordTotalAmount) : '—'
   const isCustomQuote = !ordSlab
 
   const handleCalculatorModeChange = (mode: 'surface' | 'air') => {
@@ -144,7 +167,7 @@ export default function NobagPage() {
     const rzpKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID as string
 
     try {
-      const nbApiBase = 'https://nbapi.parcelgoglobal.com'
+      const nbApiBase = process.env.NEXT_PUBLIC_NB_API_BASE_URL || 'https://nbapi.parcelgoglobal.com'
       const orderPayload = {
         customer: {
           full_name: nameStr,
@@ -206,10 +229,18 @@ export default function NobagPage() {
         notes: {
           internal_ref: internalRef,
           case_id: String(order_id),
-          origin_airport: airport,
-          dest_zip: toPin,
+          origin_airport: airport.slice(0, 250),
+          airline: airline.trim().slice(0, 250),
+          flight_number: flightNo.trim().slice(0, 250),
+          arrival_datetime: `${pickupDate} ${pickupTime}`.slice(0, 250),
           shipment_type: ordMode,
-          chargeable_weight: `${ordWeight}kg`
+          chargeable_weight: `${ordWeight}kg`,
+          pieces_count: String(pieces),
+          recipient_name: nameStr.slice(0, 250),
+          recipient_phone: recipientPhone.trim().slice(0, 250),
+          delivery_address: toAddr.trim().slice(0, 250),
+          dest_zip: toPin.trim().slice(0, 250),
+          customer_email: email.trim().slice(0, 250),
         },
         theme: {
           color: '#0B1A2E'
@@ -236,16 +267,50 @@ export default function NobagPage() {
             })
 
             if (!verifyRes.ok) throw new Error(`Verification failed. Status: ${verifyRes.status}`)
-            
-            // Notify corporate desk fallback note
-            await fetch(`${apiBase}/cases/${order_id}/notes`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                note: `[nobag booking] Corporate Notified: Ref ${internalRef}, Total: INR ${totalWithGSTAndPlatform}`
-              })
-            }).catch(err => console.warn('Corporate note update failed:', err))
+            const verifyData = await verifyRes.json().catch(() => ({}))
 
+            if (!verifyData.email_queued) {
+              await fetch('/api/nobag/notify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  order_id: String(order_id),
+                  internal_ref: internalRef,
+                  payment_id: response.razorpay_payment_id,
+                  ...orderPayload,
+                })
+              }).catch(err => console.warn('Fallback email notify failed:', err))
+            }
+
+            if (apiBase) {
+              await fetch(`${apiBase}/cases/${order_id}/notes`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  note: `[nobag booking] Corporate Notified: Ref ${internalRef}, Total: INR ${totalWithGSTAndPlatform}`
+                })
+              }).catch(err => console.warn('Corporate note update failed:', err))
+            }
+
+            setConfirmedOrder({
+              orderId: String(order_id),
+              paymentId: response.razorpay_payment_id,
+              airport,
+              airline: airline.trim(),
+              flightNo: flightNo.trim(),
+              pickupDate,
+              pickupTime,
+              mode: ordMode,
+              weightKg: ordWeight,
+              pieces,
+              recipientName: nameStr,
+              recipientPhone: recipientPhone.trim(),
+              address: toAddr.trim(),
+              pincode: toPin.trim(),
+              email: email.trim(),
+              phone: phone.trim(),
+              totalAmount: totalWithGSTAndPlatform,
+            })
             setOrderRef(internalRef)
             setIsSuccess(true)
           } catch (verifyError: any) {
@@ -298,6 +363,7 @@ export default function NobagPage() {
     setEmail('')
     setPhone('')
     setFormStatus('')
+    setConfirmedOrder(null)
     setIsSuccess(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -537,8 +603,27 @@ export default function NobagPage() {
                 <div style={{ fontSize: '64px', color: 'var(--emerald)', marginBottom: '16px' }}>✓</div>
                 <h3 style={{ fontSize: '28px', color: 'var(--gold-bright)', marginBottom: '12px' }}>Booking Reserved Successfully</h3>
                 <p style={{ color: 'var(--mist)', fontSize: '15px', marginBottom: '24px' }}>
-                  Thank you! Your reference is <strong style={{ color: 'var(--ivory)' }}>{orderRef}</strong>. An email receipt with arrival instructions has been sent to you.
+                  Thank you! Your reference is <strong style={{ color: 'var(--ivory)' }}>{orderRef}</strong>. An email receipt with arrival instructions has been sent to <strong style={{ color: 'var(--ivory)' }}>{confirmedOrder?.email || 'your email'}</strong>.
                 </p>
+                {confirmedOrder && (
+                  <div style={{
+                    textAlign: 'left',
+                    background: 'rgba(255,255,255,0.03)',
+                    border: '1px solid var(--hairline)',
+                    padding: '20px',
+                    marginBottom: '24px',
+                    fontSize: '14px',
+                    color: 'var(--mist)',
+                    display: 'grid',
+                    gap: '8px'
+                  }}>
+                    <div><strong style={{ color: 'var(--ivory)' }}>Order ID / Payment ID:</strong> #{confirmedOrder.orderId} · {confirmedOrder.paymentId}</div>
+                    <div><strong style={{ color: 'var(--ivory)' }}>Arrival:</strong> {confirmedOrder.airport} · {confirmedOrder.airline} {confirmedOrder.flightNo} ({confirmedOrder.pickupDate} at {confirmedOrder.pickupTime})</div>
+                    <div><strong style={{ color: 'var(--ivory)' }}>Shipment:</strong> {confirmedOrder.mode === 'air' ? 'Air Express' : 'Surface'} · {confirmedOrder.weightKg} kg · {confirmedOrder.pieces} piece(s)</div>
+                    <div><strong style={{ color: 'var(--ivory)' }}>Delivery:</strong> {confirmedOrder.recipientName} ({confirmedOrder.recipientPhone}) — {confirmedOrder.address}, {confirmedOrder.pincode}</div>
+                    <div><strong style={{ color: 'var(--ivory)' }}>Total Paid:</strong> ₹{fmt(confirmedOrder.totalAmount)}</div>
+                  </div>
+                )}
                 <button type="button" className="btn btn-gold" onClick={handleResetForm}>
                   Book another shipment
                 </button>
@@ -760,6 +845,22 @@ export default function NobagPage() {
                     <span>Mode</span>
                     <span>{ordMode === 'air' ? 'Air' : 'Surface'}</span>
                   </div>
+                  {!isCustomQuote && (
+                    <>
+                      <div className="summary-line">
+                        <span>Base fare</span>
+                        <span>₹{fmt(ordBaseFare)}</span>
+                      </div>
+                      <div className="summary-line">
+                        <span>GST (18%)</span>
+                        <span>₹{fmt(ordGst)}</span>
+                      </div>
+                      <div className="summary-line">
+                        <span>Platform fee (4%)</span>
+                        <span>₹{fmt(ordPlatformFee)}</span>
+                      </div>
+                    </>
+                  )}
                   <div className="summary-total">
                     <span>Total</span>
                     <span className="v">{ordAmount}</span>
