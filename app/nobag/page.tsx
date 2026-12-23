@@ -429,9 +429,9 @@ export default function NobagPage() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div>
-              <span className="eyebrow">Airport arrival · Pan-India delivery</span>
-              <h1>Carry no <em>baggage.</em></h1>
-              <p className="lede">Landed in India with a connecting domestic flight and less baggage allowance than you started with? Or carrying a bag that isn&apos;t really yours to keep? Hand it off at arrivals — we deliver it anywhere in India.</p>
+              <span className="eyebrow">NoBag by ParcelGo · Airport-to-destination</span>
+              <h1>You fly to India. <em>Your bags take the road ahead.</em></h1>
+              <p className="lede">Arriving at Mumbai, Delhi, Bengaluru, or another approved Indian gateway and travelling onward to another city? After you collect your luggage and complete customs formalities, hand eligible bags to authorised ParcelGo staff for onward delivery.</p>
               <div className="hero-ctas">
                 <a href="#book" className="btn btn-gold">Reserve your booking</a>
                 <a href="#pricing" className="btn btn-ghost">See pricing</a>
